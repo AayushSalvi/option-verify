@@ -1,0 +1,25 @@
+FICTIONAL TEST FIXTURE. Not a real OCC memo.
+
+Information Memo #F0001
+Date: May 20, 2024
+Subject: XYZ Holdings Inc. - 2-for-1 Stock Split
+
+XYZ Holdings Inc. (XYZ) has announced a 2-for-1 stock split. Each shareholder of record
+will receive 1 additional XYZ share for each XYZ share held. The ex-distribution date is
+June 10, 2024.
+
+Contract Adjustment
+
+Effective Date: June 10, 2024
+
+Option Symbol: XYZ (unchanged)
+
+Strike Prices: Strike prices will be divided by 2. Adjusted strike prices will be rounded
+to the nearest $0.001.
+
+Number of Contracts: For each XYZ option contract held, the holder will receive 2 adjusted
+contracts.
+
+Multiplier: 100 (e.g., a premium of 1.50 yields $150)
+
+New Deliverable Per Contract: 100 XYZ Holdings Inc. Common Shares

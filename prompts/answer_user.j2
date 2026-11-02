@@ -1,0 +1,5 @@
+{% for d in documents %}[DOCUMENT id={{ d.source_id }}]
+{{ d.text }}
+[END DOCUMENT]
+{% endfor %}
+Question: {{ question }}

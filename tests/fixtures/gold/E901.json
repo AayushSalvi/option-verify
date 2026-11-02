@@ -1,0 +1,91 @@
+{
+  "event_id": "E901",
+  "ticker": "XYZ",
+  "event_type": "split_standard",
+  "memo_id": "F0001",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "2-for-1",
+      "answerable": true,
+      "evidence": "XYZ Holdings Inc. (XYZ) has announced a 2-for-1 stock split.",
+      "offsets": [
+        139,
+        199
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Deliverable Per Contract: 100 XYZ Holdings Inc. Common Shares",
+      "offsets": [
+        688,
+        753
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike prices will be divided by 2.",
+      "offsets": [
+        431,
+        466
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 2",
+      "answerable": true,
+      "evidence": "Strike prices will be divided by 2.",
+      "offsets": [
+        431,
+        466
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "Multiplier: 100",
+      "offsets": [
+        633,
+        648
+      ]
+    },
+    "contracts_per_original": {
+      "value": 2,
+      "answerable": true,
+      "evidence": "For each XYZ option contract held, the holder will receive 2 adjusted\ncontracts.",
+      "offsets": [
+        551,
+        631
+      ]
+    },
+    "new_option_symbol": {
+      "value": "XYZ",
+      "answerable": true,
+      "evidence": "Option Symbol: XYZ (unchanged)",
+      "offsets": [
+        384,
+        414
+      ]
+    },
+    "effective_date": {
+      "value": "2024-06-10",
+      "answerable": true,
+      "evidence": "Effective Date: June 10, 2024",
+      "offsets": [
+        353,
+        382
+      ]
+    }
+  },
+  "notes": "Fictional fixture. cash_in_lieu is not stated in the memo.",
+  "annotators": [
+    "fixture"
+  ],
+  "reconciled": true
+}

@@ -1,0 +1,4 @@
+{"question_id": "E901-Q1", "event_id": "E901", "qtype": "derived", "field": "adjusted_strike", "text": "An XYZ call had a $150 strike before the 2-for-1 split. What is the adjusted strike?"}
+{"question_id": "E901-Q2", "event_id": "E901", "qtype": "unanswerable", "field": "cash_in_lieu", "text": "Will holders of adjusted XYZ options receive cash in lieu of fractional shares?"}
+{"question_id": "E902-Q1", "event_id": "E902", "qtype": "lookup", "field": "new_deliverable_shares", "text": "After the adjustment, how many shares does one ABCD option contract deliver?"}
+{"question_id": "E902-Q2", "event_id": "E902", "qtype": "negative", "field": "strike_changes", "text": "Did the ABCD stock split change the strike prices of its listed options?"}

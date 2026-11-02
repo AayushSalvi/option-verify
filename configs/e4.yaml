@@ -1,0 +1,12 @@
+experiment: e4
+split: dev                      # change to test only after freeze
+models: [qwen3-8b]
+thinking: [false, true]
+evidence: [correct]
+seeds: [0, 1, 2]
+prompts:
+  p1_direct: prompts/e4_direct.txt
+  p2_cautious: prompts/e4_cautious.txt
+  p3_quote_first: prompts/e4_quote_first.txt
+prompt_user: prompts/answer_user.j2
+concurrency: 32

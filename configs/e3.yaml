@@ -1,0 +1,8 @@
+experiment: e3
+split: dev                      # thresholds are calibrated on dev, then frozen
+source_experiment: e1           # verifies cached E1 outputs, no regeneration
+evidence: [correct, correct+4]
+verifiers: [v0, v1, v2]         # add v3 (MiniCheck) only if used
+quote_match_threshold: 90       # rapidfuzz partial_ratio for V1
+e2_crosscheck: true             # also run V2 on E2 counterfactual answers
+concurrency: 32

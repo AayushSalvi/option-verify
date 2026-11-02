@@ -1,0 +1,23 @@
+FICTIONAL TEST FIXTURE. Not a real OCC memo.
+
+Information Memo #F0002
+Date: August 1, 2024
+Subject: ABCD Industries Corp. - 3-for-2 Stock Split
+
+ABCD Industries Corp. (ABCD) has announced a 3-for-2 stock split. Shareholders will receive
+1 additional ABCD share for every 2 ABCD shares held. The ex-distribution date is
+August 15, 2024.
+
+Contract Adjustment
+
+Effective Date: August 15, 2024
+
+Option Symbol: ABCD changes to ABCD1
+
+Strike Prices: No change
+
+Number of Contracts: No change
+
+Multiplier: 100 (e.g., a premium of 1.50 yields $150)
+
+New Deliverable Per Contract: 150 ABCD Industries Corp. Common Shares

@@ -1,0 +1,16 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Raw memo PDFs stay local (checksums go in data/raw/checksums.txt, which is tracked)
+data/raw/memos/
+*.pdf
+
+# Experiment runs (raw generations, caches, scored outputs)
+runs/

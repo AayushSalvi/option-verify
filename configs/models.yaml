@@ -1,0 +1,9 @@
+qwen3-8b:
+  name: Qwen/Qwen3-8B
+  base_url: http://GPU_HOST:8000/v1
+qwen3-32b:
+  name: Qwen/Qwen3-32B
+  base_url: http://GPU_HOST:8001/v1
+decoding:
+  think_off: {temperature: 0.7, top_p: 0.8, top_k: 20, max_tokens: 1024}
+  think_on:  {temperature: 0.6, top_p: 0.95, top_k: 20, max_tokens: 8192}

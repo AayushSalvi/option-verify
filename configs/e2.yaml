@@ -1,0 +1,15 @@
+experiment: e2
+split: dev                      # change to test only after freeze
+models: [qwen3-8b]
+thinking: [false, true]
+seeds: [0, 1, 2]
+conditions: [authentic, small, large]
+perturb_fields: [adjustment_ratio, new_deliverable_shares, effective_date]
+probe:                          # closed-book probe that marks stable priors
+  thinking: false
+  seeds: [0, 1, 2, 3, 4]
+  stable_min_agree: 4           # same answer in >= 4 of 5 samples
+prompt_system: prompts/answer_system.txt
+prompt_user: prompts/answer_user.j2
+closed_book_system: prompts/closed_book_system.txt
+concurrency: 32

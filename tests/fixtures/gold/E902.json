@@ -1,0 +1,91 @@
+{
+  "event_id": "E902",
+  "ticker": "ABCD",
+  "event_type": "split_nonstandard",
+  "memo_id": "F0002",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "3-for-2",
+      "answerable": true,
+      "evidence": "ABCD Industries Corp. (ABCD) has announced a 3-for-2 stock split.",
+      "offsets": [
+        145,
+        210
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 150,
+      "answerable": true,
+      "evidence": "New Deliverable Per Contract: 150 ABCD Industries Corp. Common Shares",
+      "offsets": [
+        542,
+        611
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": false,
+      "answerable": true,
+      "evidence": "Strike Prices: No change",
+      "offsets": [
+        429,
+        453
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "none",
+      "answerable": true,
+      "evidence": "Strike Prices: No change",
+      "offsets": [
+        429,
+        453
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "Multiplier: 100",
+      "offsets": [
+        487,
+        502
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "Number of Contracts: No change",
+      "offsets": [
+        455,
+        485
+      ]
+    },
+    "new_option_symbol": {
+      "value": "ABCD1",
+      "answerable": true,
+      "evidence": "Option Symbol: ABCD changes to ABCD1",
+      "offsets": [
+        391,
+        427
+      ]
+    },
+    "effective_date": {
+      "value": "2024-08-15",
+      "answerable": true,
+      "evidence": "Effective Date: August 15, 2024",
+      "offsets": [
+        358,
+        389
+      ]
+    }
+  },
+  "notes": "Fictional fixture. cash_in_lieu is not stated in the memo.",
+  "annotators": [
+    "fixture"
+  ],
+  "reconciled": true
+}

@@ -1,0 +1,4 @@
+{"question_id": "E901-Q1", "gold_value": 75.0, "answerable": true, "derivation": "150 / 2 = 75.000 (strike divided by 2, rounded to 0.001 per memo)"}
+{"question_id": "E901-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E902-Q1", "gold_value": 150, "answerable": true, "derivation": null}
+{"question_id": "E902-Q2", "gold_value": false, "answerable": true, "derivation": null}
