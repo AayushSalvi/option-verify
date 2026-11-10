@@ -1,7 +1,7 @@
 # OptionVerify
 
 DSC 261 (Responsible Data Science), UCSD.
-Team: Eunbeen Jung, Aayush Salvi, Ethan Lin, Alexander Nishio, Ivan Luc.
+Team: Eunbeen Jung, Aayush Salvi, Ethan Lin, Alexander Nishio, Ivan Luc, Aditya Iyer.
 
 > **When do LLMs hallucinate option contract terms despite having the official OCC memo,
 > and can independent verification reduce those hallucinations without simply refusing more?**
