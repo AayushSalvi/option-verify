@@ -5,10 +5,13 @@ the whole pipeline in order. When you build a phase, replace the `_todo(...)` ca
 call into the matching module (keep the logic in the module, not here).
 """
 
+import json
 from pathlib import Path
 from typing import Annotated
 
 import typer
+
+from optionverify import events
 
 app = typer.Typer(
     help="OptionVerify: LLM hallucination of OCC option contract terms, and verification.",
@@ -27,9 +30,31 @@ def _todo(phase: str) -> None:
 
 
 @app.command("check-events")
-def check_events() -> None:
+def check_events(
+    events_csv: Annotated[Path, typer.Option(help="Event list.")] = Path("data/events.csv"),
+    memos_dir: Annotated[Path, typer.Option(help="Memo PDFs.")] = Path("data/raw/memos"),
+    splits: Annotated[Path, typer.Option(help="Frozen split file.")] = Path("data/splits.json"),
+) -> None:
     """[Phase 2] Validate data/events.csv and write the frozen dev/test split (data/splits.json)."""
-    _todo("Phase 2")
+    report = events.check_events(events_csv, memos_dir)
+    written = events.resolve_splits(report, splits) if report.ok else False
+    for w in report.warnings:
+        typer.secho(f"warning: {w}", fg=typer.colors.YELLOW)
+    for e in report.errors:
+        typer.secho(f"error: {e}", fg=typer.colors.RED)
+    if not report.ok:
+        typer.secho(
+            f"check-events FAILED: {len(report.errors)} error(s); "
+            f"{len(report.events)} rows parsed",
+            fg=typer.colors.RED,
+        )
+        raise typer.Exit(code=1)
+    n_dev = sum(1 for v in json.loads(splits.read_text(encoding="utf-8")).values() if v == "dev")
+    action = "wrote" if written else "verified frozen"
+    typer.secho(
+        f"check-events OK: {len(report.events)} events; {action} {splits} ({n_dev} dev)",
+        fg=typer.colors.GREEN,
+    )
 
 
 @app.command()

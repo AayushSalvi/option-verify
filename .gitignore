@@ -8,9 +8,10 @@ dist/
 .pytest_cache/
 .ruff_cache/
 
-# Raw memo PDFs stay local (checksums go in data/raw/checksums.txt, which is tracked)
-data/raw/memos/
+# PDFs are ignored, except OCC memos: they are small (~100 KB) and committed so the
+# GPU server gets them with `git pull`.
 *.pdf
+!data/raw/memos/*.pdf
 
 # Experiment runs (raw generations, caches, scored outputs)
 runs/
