@@ -11,7 +11,10 @@ from typing import Annotated
 
 import typer
 
-from optionverify import events
+from optionverify import events, schemas
+from optionverify.gold import agreement as gold_agreement_mod
+from optionverify.gold import merge as gold_merge_mod
+from optionverify.gold import validate as gold_validate
 from optionverify.ingest import pdf_to_text
 
 app = typer.Typer(
@@ -90,28 +93,136 @@ def ingest(
         raise typer.Exit(code=1)
 
 
+EventsOpt = Annotated[Path, typer.Option(help="Event list.")]
+GoldDirOpt = Annotated[Path, typer.Option(help="Gold folder (annotations/ and reconcile/ inside).")]
+TextDirOpt = Annotated[Path, typer.Option(help="Memo text from `ov ingest`.")]
+EventOrAllArg = Annotated[str, typer.Argument(help="Event id (e.g. E007) or 'all'.")]
+
+
+def _select_events(event_id: str, events_csv: Path) -> list:
+    index, errors = gold_validate.load_event_index(events_csv)
+    if errors:
+        typer.secho(f"events.csv has errors; run `ov check-events` ({errors[0]})", fg="red")
+        raise typer.Exit(code=1)
+    if event_id == "all":
+        return [index[k] for k in sorted(index)]
+    if event_id not in index:
+        typer.secho(f"{event_id} is not in {events_csv}", fg=typer.colors.RED)
+        raise typer.Exit(code=1)
+    return [index[event_id]]
+
+
 @app.command("gold-template")
-def gold_template(event_id: EventArg) -> None:
+def gold_template(
+    event_id: EventOrAllArg,
+    annotator: Annotated[str, typer.Option(help="Annotator name, e.g. A or opus.")],
+    events_csv: EventsOpt = Path("data/events.csv"),
+    gold_dir: GoldDirOpt = Path("data/gold"),
+    force: Annotated[bool, typer.Option(help="Overwrite existing annotation files.")] = False,
+) -> None:
     """[Phase 4] Write a blank annotation JSON (all fields, value: null) for an annotator."""
-    _todo("Phase 4: gold/")
+    ann_dir = gold_dir / "annotations"
+    ann_dir.mkdir(parents=True, exist_ok=True)
+    written, kept = 0, 0
+    for event in _select_events(event_id, events_csv):
+        path = ann_dir / f"{event.event_id}.{annotator}.json"
+        if path.exists() and not force:
+            kept += 1
+            continue
+        template = gold_merge_mod.make_template(event, annotator)
+        path.write_text(json.dumps(template, indent=2) + "\n", encoding="utf-8", newline="\n")
+        written += 1
+    typer.secho(f"wrote {written} template(s) to {ann_dir}; kept {kept} existing (use --force)",
+                fg=typer.colors.GREEN)
 
 
 @app.command("validate-gold")
-def validate_gold() -> None:
+def validate_gold(
+    annotations: Annotated[bool, typer.Option(help="Check drafts, not final gold.")] = False,
+    annotator: Annotated[str | None, typer.Option(help="Only this annotator's drafts.")] = None,
+    fill_offsets: Annotated[bool, typer.Option(help="Fill missing offsets from quotes.")] = False,
+    events_csv: EventsOpt = Path("data/events.csv"),
+    gold_dir: GoldDirOpt = Path("data/gold"),
+    text_dir: TextDirOpt = Path("data/text"),
+) -> None:
     """[Phase 4] Check gold JSON: schema, evidence is an exact memo substring, offsets match."""
-    _todo("Phase 4: gold/validate.py")
+    report = gold_validate.validate_gold(
+        gold_dir, events_csv, text_dir,
+        annotations=annotations, annotator=annotator, fill=fill_offsets,
+    )
+    for w in report.warnings:
+        typer.secho(f"warning: {w}", fg=typer.colors.YELLOW)
+    for e in report.errors:
+        typer.secho(f"error: {e}", fg=typer.colors.RED)
+    what = "annotation file(s)" if annotations else "gold file(s)"
+    if not report.ok:
+        typer.secho(f"validate-gold FAILED: {len(report.errors)} error(s) in "
+                    f"{len(report.checked)} {what}", fg=typer.colors.RED)
+        raise typer.Exit(code=1)
+    typer.secho(f"validate-gold OK: {len(report.checked)} {what}, "
+                f"{len(report.warnings)} warning(s)", fg=typer.colors.GREEN)
 
 
 @app.command("gold-agreement")
-def gold_agreement() -> None:
+def gold_agreement(
+    gold_dir: GoldDirOpt = Path("data/gold"),
+    table: Annotated[Path, typer.Option(help="Agreement CSV out.")] = Path(
+        "results/tables/gold_agreement.csv"
+    ),
+) -> None:
     """[Phase 4] Per-field agreement between two annotators; list disagreements."""
-    _todo("Phase 4: gold/agreement.py")
+    annotations, errors = gold_agreement_mod.load_annotations(gold_dir / "annotations")
+    report = gold_agreement_mod.compare(annotations)
+    for e in errors + report.errors:
+        typer.secho(f"error: {e}", fg=typer.colors.RED)
+    if not report.rows:
+        typer.secho("no event has 2 valid annotations yet", fg=typer.colors.RED)
+        raise typer.Exit(code=1)
+    gold_agreement_mod.write_csv(report, table)
+    files = gold_agreement_mod.write_reconcile_files(report, annotations, gold_dir / "reconcile")
+    for fname in schemas.FieldName:
+        typer.echo(f"  {fname.value:<28} {report.rate(fname.value):6.1%}")
+    n_events = len({r["event_id"] for r in report.rows})
+    typer.secho(
+        f"agreement {report.rate():.1%} over {len(report.rows)} fields in {n_events} events; "
+        f"{len(report.disagreements)} disagreement(s) in {len(files)} reconcile file(s); "
+        f"table -> {table}",
+        fg=typer.colors.GREEN,
+    )
+    if report.skipped_events:
+        typer.echo(f"events with < 2 annotations: {report.skipped_events}")
+    if errors:
+        raise typer.Exit(code=1)
 
 
 @app.command("gold-merge")
-def gold_merge(event_id: EventArg) -> None:
+def gold_merge(
+    event_id: EventOrAllArg,
+    events_csv: EventsOpt = Path("data/events.csv"),
+    gold_dir: GoldDirOpt = Path("data/gold"),
+    text_dir: TextDirOpt = Path("data/text"),
+) -> None:
     """[Phase 4] Write the final reconciled data/gold/{event_id}.json."""
-    _todo("Phase 4: gold/")
+    annotations, errors = gold_agreement_mod.load_annotations(gold_dir / "annotations")
+    for e in errors:
+        typer.secho(f"error: {e}", fg=typer.colors.RED)
+    failed = bool(errors)
+    for event in _select_events(event_id, events_csv):
+        res_path = gold_dir / "reconcile" / f"{event.event_id}.json"
+        resolution = json.loads(res_path.read_text(encoding="utf-8")) if res_path.exists() else None
+        text = gold_validate.read_memo_text(text_dir, event.memo_id)
+        try:
+            gold = gold_merge_mod.merge_event(
+                annotations.get(event.event_id, {}), resolution, text
+            )
+        except (gold_merge_mod.MergeError, ValueError) as err:
+            typer.secho(f"error: {event.event_id}: {err}", fg=typer.colors.RED)
+            failed = True
+            continue
+        path = gold_merge_mod.write_gold(gold, gold_dir)
+        typer.echo(f"wrote {path}")
+    if failed:
+        raise typer.Exit(code=1)
 
 
 @app.command("make-questions")

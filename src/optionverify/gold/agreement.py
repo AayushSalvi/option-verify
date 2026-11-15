@@ -1,9 +1,128 @@
-"""Per-field agreement between two annotators.
+"""Per-field agreement between two annotators (`ov gold-agreement`, roadmap Phase 4).
 
-Phase 4. Command: `ov gold-agreement`.
-
-TODO
-- Compare data/gold/annotations/{event_id}.A.json vs .B.json field by field.
-- List disagreements so humans can reconcile them.
-- Save the report to results/tables/gold_agreement.csv.
+Two annotations of a field agree when their canonical values and their `answerable` flags are
+equal; evidence wording may differ. Outputs:
+- results/tables/gold_agreement.csv: one row per (event, field);
+- data/gold/reconcile/{event_id}.json: only the disagreeing fields, each with both answers and
+  a `choose` slot for the human ("<annotator>" or "custom"). Re-running keeps choices already made.
 """
+
+from __future__ import annotations
+
+import csv
+import json
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from pydantic import ValidationError
+
+from optionverify.gold.validate import ANNOTATION_NAME_RE
+from optionverify.schemas import EventGold, FieldGold, FieldName, canonical_field_value
+
+CSV_COLUMNS = [
+    "event_id", "field", "annotator_a", "value_a", "answerable_a",
+    "annotator_b", "value_b", "answerable_b", "agree",
+]
+
+
+@dataclass
+class AgreementReport:
+    rows: list[dict[str, Any]] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
+    skipped_events: list[str] = field(default_factory=list)  # fewer than 2 annotations
+
+    def rate(self, field_name: str | None = None) -> float:
+        rows = [r for r in self.rows if field_name is None or r["field"] == field_name]
+        return sum(r["agree"] for r in rows) / len(rows) if rows else float("nan")
+
+    @property
+    def disagreements(self) -> list[dict[str, Any]]:
+        return [r for r in self.rows if not r["agree"]]
+
+
+def load_annotations(ann_dir: Path) -> tuple[dict[str, dict[str, EventGold]], list[str]]:
+    """{event_id: {annotator: EventGold}} for every annotation file that passes the schema."""
+    out: dict[str, dict[str, EventGold]] = defaultdict(dict)
+    errors = []
+    for path in sorted(ann_dir.glob("E*.json")):
+        m = ANNOTATION_NAME_RE.match(path.name)
+        if not m:
+            continue
+        try:
+            out[m[1]][m[2]] = EventGold.model_validate_json(path.read_text(encoding="utf-8"))
+        except ValidationError as err:
+            errors.append(f"{path.name}: not a valid annotation ({err.error_count()} error(s)); "
+                          "run `ov validate-gold --annotations`")
+    return dict(out), errors
+
+
+def same_answer(name: FieldName, a: FieldGold, b: FieldGold) -> bool:
+    va, vb = canonical_field_value(name, a.value), canonical_field_value(name, b.value)
+    return a.answerable == b.answerable and type(va) is type(vb) and va == vb
+
+
+def compare(annotations: dict[str, dict[str, EventGold]]) -> AgreementReport:
+    report = AgreementReport()
+    for event_id in sorted(annotations):
+        by_annotator = annotations[event_id]
+        if len(by_annotator) < 2:
+            report.skipped_events.append(event_id)
+            continue
+        if len(by_annotator) > 2:
+            n = len(by_annotator)
+            report.errors.append(f"{event_id}: {n} annotators; comparing the first 2")
+        (name_a, gold_a), (name_b, gold_b) = sorted(by_annotator.items())[:2]
+        for fname in FieldName:
+            a, b = gold_a.fields[fname], gold_b.fields[fname]
+            report.rows.append({
+                "event_id": event_id, "field": fname.value,
+                "annotator_a": name_a, "value_a": a.value, "answerable_a": a.answerable,
+                "annotator_b": name_b, "value_b": b.value, "answerable_b": b.answerable,
+                "agree": same_answer(fname, a, b),
+            })
+    return report
+
+
+def write_csv(report: AgreementReport, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS, lineterminator="\n")
+        writer.writeheader()
+        for r in report.rows:
+            writer.writerow({**r, "value_a": json.dumps(r["value_a"]),
+                             "value_b": json.dumps(r["value_b"])})
+
+
+def write_reconcile_files(
+    report: AgreementReport, annotations: dict[str, dict[str, EventGold]], out_dir: Path
+) -> list[Path]:
+    """One file per event with disagreements. Existing human choices are preserved."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    by_event: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in report.disagreements:
+        by_event[r["event_id"]].append(r)
+    written = []
+    for event_id, rows in sorted(by_event.items()):
+        path = out_dir / f"{event_id}.json"
+        old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"fields": {}}
+        fields = {}
+        for r in rows:
+            prev = old["fields"].get(r["field"], {})
+            answers = {
+                name: annotations[event_id][name].fields[FieldName(r["field"])].model_dump()
+                for name in (r["annotator_a"], r["annotator_b"])
+            }
+            fields[r["field"]] = {
+                "answers": answers,
+                "choose": prev.get("choose"),  # an annotator name, or "custom"
+                "custom": prev.get("custom"),  # {"value", "answerable", "evidence"} if custom
+                "note": prev.get("note", ""),
+            }
+        path.write_text(
+            json.dumps({"event_id": event_id, "fields": fields}, indent=2) + "\n",
+            encoding="utf-8", newline="\n",
+        )
+        written.append(path)
+    return written

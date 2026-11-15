@@ -144,7 +144,12 @@ _BOOL_FIELDS = {FieldName.CASH_IN_LIEU, FieldName.STRIKE_CHANGES}
 
 
 def check_field_value(field: FieldName, value: Value) -> None:
-    """Raise ValueError if a (non-UNKNOWN) value has the wrong type or format for its field."""
+    """Raise ValueError if a (non-UNKNOWN) value has the wrong type or format for its field.
+
+    Checks the canonical form, so harmless spelling variants ("Divide by 2.00", "10 for 1")
+    pass; merged gold is always written in canonical form.
+    """
+    original, value = value, canonical_field_value(field, value)
     if field == FieldName.ADJUSTMENT_RATIO:
         ok = isinstance(value, str) and bool(RATIO_RE.match(value))
         expected = 'a ratio string like "2-for-1"'
@@ -166,7 +171,39 @@ def check_field_value(field: FieldName, value: Value) -> None:
     else:  # pragma: no cover - every FieldName is handled above
         raise AssertionError(f"unhandled field {field}")
     if not ok:
-        raise ValueError(f"{field.value}: expected {expected}, got {value!r}")
+        raise ValueError(f"{field.value}: expected {expected}, got {original!r}")
+
+
+def _canonical_number_text(text: str) -> str:
+    """'10.00' -> '10', '1.50' -> '1.5'."""
+    return f"{float(text):.6f}".rstrip("0").rstrip(".")
+
+
+def canonical_field_value(field: FieldName, value: Value | None) -> Value | None:
+    """One spelling per meaning, so equal answers compare equal ("divide by 10.00" == "divide
+    by 10", 100.0 == 100). Values that don't parse are returned stripped, never invented."""
+    if value is None or value == UNKNOWN or isinstance(value, bool):
+        return value
+    if field in _NUMBER_FIELDS and _is_number(value):
+        return int(value) if float(value).is_integer() else float(value)
+    if not isinstance(value, str):
+        return value
+    v = value.strip()
+    if field == FieldName.ADJUSTMENT_RATIO:
+        m = re.fullmatch(r"(\d+(?:\.\d+)?)\s*-?\s*for\s*-?\s*(\d+(?:\.\d+)?)", v, re.IGNORECASE)
+        if m:
+            return f"{_canonical_number_text(m[1])}-for-{_canonical_number_text(m[2])}"
+    elif field == FieldName.STRIKE_DIVISOR_OR_REDUCTION:
+        low = v.lower()
+        m = re.fullmatch(r"(divide|reduce) by \$?(\d+(?:\.\d+)?)", low)
+        if m:
+            amount = _canonical_number_text(m[2])
+            no_change = (m[1] == "divide" and amount == "1") or (m[1] == "reduce" and amount == "0")
+            return "none" if no_change else f"{m[1]} by {amount}"
+        return low
+    elif field == FieldName.NEW_OPTION_SYMBOL:
+        return v.upper()
+    return v
 
 
 # --------------------------------------------------------------------------- events
