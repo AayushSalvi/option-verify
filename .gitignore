@@ -12,6 +12,7 @@ dist/
 # GPU server gets them with `git pull`.
 *.pdf
 !data/raw/memos/*.pdf
+!data/distractors/raw/*.pdf
 
 # Experiment runs (raw generations, caches, scored outputs)
 runs/

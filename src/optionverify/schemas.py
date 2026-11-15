@@ -202,6 +202,7 @@ class DistractorMeta(_Strict):
     event_type: str = Field(min_length=1)  # distractors may be any OCC event, e.g. a merger
     memo_date: date
     distractor_kind: DistractorKind
+    for_event_id: str = Field(pattern=EVENT_ID_PATTERN)  # the event this memo is confusable with
 
 
 # --------------------------------------------------------------------------- gold

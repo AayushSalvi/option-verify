@@ -260,10 +260,12 @@ def test_model_output_ignores_extra_keys_but_needs_answer():
 
 def test_distractor_meta():
     row = {"memo_id": "55555", "ticker": "XYZ", "event_type": "merger",
-           "memo_date": "2024-05-21", "distractor_kind": "same_issuer"}
+           "memo_date": "2024-05-21", "distractor_kind": "same_issuer", "for_event_id": "E901"}
     DistractorMeta.model_validate(row)
     with pytest.raises(ValidationError):
         DistractorMeta.model_validate({**row, "distractor_kind": "random"})
+    with pytest.raises(ValidationError):
+        DistractorMeta.model_validate({k: v for k, v in row.items() if k != "for_event_id"})
 
 
 def test_scored_answer():
