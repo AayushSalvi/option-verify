@@ -1,0 +1,63 @@
+#46721
+DATE: APRIL 1, 2020
+SUBJECT: BROOKFIELD ASSET MANAGEMENT INC. – 3 FOR 2
+STOCK SPLIT
+OPTION SYMBOL: BAM
+NEW OPTION SYMBOL: BAM2
+EX-DATE: 4/02/20
+* * * CORRECTION * * *
+Brookfield Asset Management Inc. (BAM) has announced a 3 for 2 stock split. The Ex-distribution Date
+is April 2, 2020. The Payable Date is April 1, 2020. The Record Date is February 28, 2020.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all Brookfield Asset Management Inc. options
+will be adjusted as follows:
+CONTRACT ADJUSTMENT
+Effective Date: April 2, 2020
+Option Symbol: BAM changes to BAM2
+New Multiplier: 150 (e.g., for premium or strike dollar extensions 1.00 will equal $150)
+Contract Multiplier: 1
+Strike Divisor: 1.50
+New Deliverable
+Per Contract: 150 Brookfield Asset Management Inc. (BAM) Common Shares
+CUSIP: 112585104
+Old New
+Strike Strike
+20.00 13.33
+22.50 15.00
+25.00 16.67
+30.00 20.00
+35.00 23.33
+40.00 26.67
+45.00 30.00
+50.00 33.33
+55.00 36.67
+
+60.00 40.00
+65.00 43.33
+70.00 46.67
+75.00 50.00
+80.00 53.33
+85.00 56.67
+90.00 60.00
+95.00 63.33
+100.00 66.67
+These strikes reflect strikes that are active as of the publication date of this information memo and will
+be adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the ex-
+date will be adjusted using the strike divisor stated above.
+DISCLAIMER
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options or futures prepared for the convenience of market participants. OCC accepts no responsibility
+for the accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option or futures investors should independently ascertain and evaluate all
+information concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by OCC pursuant to
+OCC By-Laws, Article VI, Sections 11 and 11A. The determination to adjust futures and the nature of
+any adjustment is made by OCC pursuant to OCC By-Laws, Article XII, Sections 3, 4, or 4A, as
+applicable. For both options and futures, each adjustment decision is made on a case by case basis.
+Adjustment decisions are based on information available at the time and are subject to change as
+additional information becomes available or if there are material changes to the terms of the corporate
+event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091
+or, within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

@@ -1,0 +1,149 @@
+#36703
+DATE: MAY 6, 2015
+SUBJECT: PROSHARES ULTRA S&P500 - 2 FOR 1 STOCK SPLIT
+OPTION SYMBOL: SSO
+EX-DATE: 5/20/2015
+ProShares Ultra S&P500 (SSO) has announced a 2 for 1 stock split. The Ex-distribution Date is May
+20, 2015. The Mail Date is May 19, 2015. The Record Date is May 18, 2015.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all ProShares Ultra S&P500 options will be
+adjusted as follows:
+CONTRACT ADJUSTMENT
+Effective Date: May 20, 2015
+Option Symbol: SSO remains SSO
+New Multiplier: 100 (e.g., for premium or strike dollar extensions 1.00 will equal $100)
+Contract Multiplier: 2
+Strike Divisor: 2
+New Deliverable
+Per Contract: 100 ProShares Ultra S&P500 (SSO) Shares
+CUSIP: 74347R107
+OLD NEW
+STRIKE STRIKE
+50.00 25.00
+55.00 27.50
+60.00 30.00
+65.00 32.50
+70.00 35.00
+
+75.00 37.50
+80.00 40.00
+84.00 42.00
+85.00 42.50
+86.00 43.00
+87.00 43.50
+88.00 44.00
+89.00 44.50
+90.00 45.00
+91.00 45.50
+92.00 46.00
+93.00 46.50
+94.00 47.00
+95.00 47.50
+96.00 48.00
+97.00 48.50
+98.00 49.00
+99.00 49.50
+100.00 50.00
+101.00 50.50
+102.00 51.00
+103.00 51.50
+104.00 52.00
+105.00 52.50
+106.00 53.00
+107.00 53.50
+108.00 54.00
+109.00 54.50
+110.00 55.00
+111.00 55.50
+112.00 56.00
+113.00 56.50
+114.00 57.00
+115.00 57.50
+116.00 58.00
+117.00 58.50
+118.00 59.00
+119.00 59.50
+120.00 60.00
+121.00 60.50
+121.50 60.75
+122.00 61.00
+122.50 61.25
+123.00 61.50
+123.50 61.75
+124.00 62.00
+124.50 62.25
+
+125.00 62.50
+125.50 62.75
+126.00 63.00
+126.50 63.25
+127.00 63.50
+127.50 63.75
+128.00 64.00
+128.50 64.25
+129.00 64.50
+129.50 64.75
+130.00 65.00
+130.50 65.25
+131.00 65.50
+131.50 65.75
+132.00 66.00
+132.50 66.25
+133.00 66.50
+133.50 66.75
+134.00 67.00
+134.50 67.25
+135.00 67.50
+135.50 67.75
+136.00 68.00
+136.50 68.25
+137.00 68.50
+137.50 68.75
+138.00 69.00
+138.50 69.25
+139.00 69.50
+139.50 69.75
+140.00 70.00
+140.50 70.25
+141.00 70.50
+141.50 70.75
+142.00 71.00
+143.00 71.50
+144.00 72.00
+145.00 72.50
+146.00 73.00
+147.00 73.50
+148.00 74.00
+149.00 74.50
+150.00 75.00
+151.00 75.50
+152.00 76.00
+153.00 76.50
+154.00 77.00
+
+155.00 77.50
+160.00 80.00
+165.00 82.50
+170.00 85.00
+175.00 87.50
+180.00 90.00
+185.00 92.50
+190.00 95.00
+195.00 97.50
+200.00 100.00
+These strikes reflect strikes that are active as of the publication date of this information memo and
+will be adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the
+ex-date will be adjusted using the strike divisor stated above.
+DISCLAIMER
+T he determination to adjust options and the nature of any adjustment is made by a panel of The OCC
+Securities Committee pursuant to OCC By-Laws, Article VI, Sections 11 and 11A. The adjustment
+panel is comprised of representatives from OCC and each exchange which trades the affected option.
+The determination to adjust futures and the nature of any adjustment is made by OCC pursuant to OCC
+By-Laws, Article XII, Sections 3, 4, or 4A, as applicable. For both options and futures, each adjustment
+decision is made on a case by case basis. Adjustment decisions are based on information available at
+the time and are subject to change as additional information becomes available or if there are material
+changes to the terms of the corporate event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091
+or, within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

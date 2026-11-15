@@ -1,0 +1,68 @@
+#41055
+DATE: APRIL 28, 2017
+SUBJECT: DIREXION DAILY LATIN AMERICA BULL 3X SHARES –
+4 FOR 1 STOCK SPLIT
+OPTION SYMBOL: LBJ
+EX-DATE: 05/01/17
+*** CORRECTION ***
+Direxion Daily Latin America Bull 3X Shares (LBJ) has announced a 4 for 1 stock split. The Ex-
+distribution Date is May 1, 2017. The Payable Date is April 28, 2017. The Record Date is April 27, 2017.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all Direxion Daily Latin America Bull 3X Shares
+options will be adjusted as follows:
+CONTRACT ADJUSTMENT
+Effective Date: May 1, 2017
+Option Symbol: LBJ remains LBJ
+New Multiplier: 100 (e.g., for premium or strike dollar extensions 1.00 will equal $100)
+Contract Multiplier: 4
+Strike Divisor: 4
+New Deliverable
+Per Contract: 100 Direxion Daily Latin America Bull 3X Shares (LBJ)
+CUSIP: 25490K299
+OLD NEW
+STRIKE STRIKE
+80.00 20.00
+85.00 21.25
+90.00 22.50
+95.00 23.75
+100.00 25.00
+104.00 26.00
+105.00 26.25
+106.00 26.50
+107.00 26.75
+108.00 27.00
+109.00 27.25
+110.00 27.50
+
+111.00 27.75
+112.00 28.00
+113.00 28.25
+114.00 28.50
+115.00 28.75
+116.00 29.00
+117.00 29.25
+118.00 29.50
+119.00 29.75
+120.00 30.00
+121.00 30.25
+122.00 30.50
+123.00 30.75
+124.00 31.00
+125.00 31.25
+126.00 31.50
+These strikes reflect strikes that are active as of the publication date of this information memo and will be
+adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the ex-date will
+be adjusted using the strike divisor stated above.
+DISCLAIMER
+The determination to adjust options and the nature of any adjustment is made by a panel of The OCC
+Securities Committee pursuant to OCC By-Laws, Article VI, Sections 11 and 11A. The adjustment panel
+is comprised of representatives from OCC and each exchange which trades the affected option.
+The determination to adjust futures and the nature of any adjustment is made by OCC pursuant to OCC
+By-Laws, Article XII, Sections 3, 4, or 4A, as applicable. For both options and futures, each adjustment
+decision is made on a case by case basis. Adjustment decisions are based on information available at
+the time and are subject to change as additional information becomes available or if there are material
+changes to the terms of the corporate event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091
+or, within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

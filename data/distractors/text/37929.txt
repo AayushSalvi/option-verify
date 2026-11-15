@@ -1,0 +1,55 @@
+#37929
+DATE: DECEMBER 2, 2015
+SUBJECT: NATIONAL BANK OF GREECE S.A. – REVERSE SPLIT
+OPTION SYMBOL: NBG
+NEW SYMBOL: NBG1
+DATE: 12/3/15
+* * *UPDATE – FEE REVISED* * *
+National Bank of Greece S.A. (NBG) has announced a 1-for-15 reverse stock split. As a result of the reverse
+stock split, each NBG American Depositary Share will be converted into the right to receive approximately
+0.066667 (New) National Bank of Greece S.A. American Depositary Shares. There will be an ADR
+cancellation fee of $0.000933 per ADR (previously $0.009333 per ADR). The reverse stock split will
+become effective before the market open on December 3, 2015.
+CONTRACT ADJUSTMENT
+Effective Date: December 3, 2015
+Option Symbol: NBG changes to NBG1
+Contract
+Multiplier: 1
+Strike Divisor: 1
+New Multiplier: 100 (e.g., for premium or strike dollar extensions 1.00 will equal $100)
+New Deliverable
+Per Contract: 1) 6 (New) National Bank of Greece S.A. (NBG) American Depositary Shares
+2) Cash in lieu of approximately 0.6667 fractional NBG Shares, less $0.09
+ADR cancellation fees ($0.000933 x 100)
+NOTE: The amount of cash in lieu of fractional NBG Shares included in the
+NBG1 option deliverable may be adjusted to reflect the applicable ADR fees to
+the extent possible.
+CUSIP: NBG (New): 633643804
+PRICING
+Until the cash in lieu amount is determined, the underlying price for NBG1 will be determined as follows:
+NBG1 = 0.066667 (NBG)
+DELAYED SETTLEMENT
+
+The NBG component of the NBG1 deliverable will settle through National Securities Clearing Corporation
+(NSCC). OCC will delay settlement of the cash portion of the NBG1 deliverable until the cash in lieu of
+fractional NBG Shares is determined. Upon determination of the cash in lieu amount, OCC will require Put
+exercisers and Call assignees to deliver the appropriate cash amount.
+DISCLAIMER
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options or futures prepared for the convenience of market participants. OCC accepts no responsibility for
+the accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option or futures investors should independently ascertain and evaluate all
+information concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by a panel of The OCC
+Securities Committee pursuant to OCC By-Laws, Article VI, Sections 11 and 11A. The adjustment panel is
+comprised of representatives from OCC and each exchange which trades the affected option. The
+determination to adjust futures and the nature of any adjustment is made by OCC pursuant to OCC By-
+Laws, Article XII, Sections 3, 25, or 25A, as applicable. For both options and futures, each adjustment
+decision is made on a case by case basis. Adjustment decisions are based on information available at the
+time and are subject to change as additional information becomes available or if there are material
+changes to the terms of the corporate event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091 or,
+within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

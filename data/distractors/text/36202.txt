@@ -1,0 +1,52 @@
+#36202
+DATE: FEBRUARY 10, 2015
+SUBJECT: RYANAIR HOLDINGS PLC - CASH DISTRIBUTION
+OPTION SYMBOL: RYAAY
+NEW OPTION SYMBOL: RYAA1
+DATE: 2/11/15
+* * *CORRECTION* * *
+Ryanair Holdings plc (RYAAY) has announced a Special Cash Dividend of approximately $1.696150
+($2.145187 gross amount less 20% withholding tax, less $0.02 fee) per RYAAY American Depositary
+Share. The record date is February 13, 2015; payable date is February 27, 2015. The ex-distribution date
+for this distribution will be February 11, 2015.
+OPTIONS CONTRACT ADJUSTMENT
+EFFECTIVE DATE: February 11, 2015
+NEW MULTIPLIER: 100 (e.g., for premium extensions a premium of 1.50 equals $150; a
+strike of 60.00 yields $6,000.00).
+CONTRACT
+MULTIPLIER: 1
+STRIKE PRICES: No Change
+OPTION SYMBOL: RYAAY changes to RYAA1
+DELIVERABLE PER
+CONTRACT: 1) 100 Ryanair Holdings plc (RYAAY) American Depositary Shares
+2) Approximately $169.62 Cash
+CUSIP: 783513104
+PRICING
+Until the final cash dividend amount is determined, the underlying price for RYAA1 will be determined as
+follows:
+RYAA1 = RYAAY + 1.6962
+DELAYED SETTLEMENT
+The RYAAY component of the RYAA1 deliverable will settle through National Securities Clearing Corporation
+(NSCC). OCC will delay settlement of the cash portion of the RYAA1 deliverable until exact cash amount is
+determined. Upon determination of the exact cash amount, OCC will require Put exercisers and Call
+assignees to deliver the appropriate cash amount.
+
+DISCLAIMER
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options or futures prepared for the convenience of market participants. OCC accepts no responsibility for
+the accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option or futures investors should independently ascertain and evaluate all
+information concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by a panel of The OCC
+Securities Committee pursuant to OCC By-Laws, Article VI, Sections 11 and 11A. The adjustment panel is
+comprised of representatives from OCC and each exchange which trades the affected option. The
+determination to adjust futures and the nature of any adjustment is made by OCC pursuant to OCC By-
+Laws, Article XII, Sections 3, 4, or 4A, as applicable. For both options and futures, each adjustment
+decision is made on a case by case basis. Adjustment decisions are based on information available at the
+time and are subject to change as additional information becomes available or if there are material
+changes to the terms of the corporate event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091 or,
+within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

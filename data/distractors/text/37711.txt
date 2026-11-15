@@ -1,0 +1,161 @@
+#37711
+DATE: OCTOBER 29, 2015
+SUBJECT: PROSHARES ULTRASHORT MSCI BRAZIL CAPPED - 2
+FOR 1 STOCK SPLIT
+OPTION SYMBOL: BZQ
+EX-DATE: 11/13/15
+ProShares UltraShort MSCI Brazil Capped (BZQ) has announced a 2 for 1 stock split. The Ex-
+distribution Date is November 13, 2015. The Mail Date is November 12, 2015. The Record Date is
+November 10, 2015.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all ProShares UltraShort MSCI Brazil Capped
+options will be adjusted as follows:
+CONTRACT ADJUSTMENT
+Effective Date: November 13, 2015
+Option Symbol: BZQ remains BZQ
+New Multiplier: 100 (e.g., for premium or strike dollar extensions 1.00 will equal $100)
+Contract Multiplier: 2
+Strike Divisor: 2
+New Deliverable
+Per Contract: 100 ProShares UltraShort MSCI Brazil Capped (BZQ) Shares
+CUSIP: 74348A673
+OLD NEW
+STRIKE STRIKE
+40.00 20.00
+45.00 22.50
+50.00 25.00
+55.00 27.50
+
+60.00 30.00
+65.00 32.50
+69.00 34.50
+70.00 35.00
+71.00 35.50
+72.00 36.00
+73.00 36.50
+74.00 37.00
+75.00 37.50
+76.00 38.00
+77.00 38.50
+78.00 39.00
+79.00 39.50
+80.00 40.00
+81.00 40.50
+82.00 41.00
+83.00 41.50
+84.00 42.00
+85.00 42.50
+86.00 43.00
+87.00 43.50
+88.00 44.00
+89.00 44.50
+90.00 45.00
+92.00 46.00
+93.00 46.50
+94.00 47.00
+95.00 47.50
+96.00 48.00
+97.00 48.50
+98.00 49.00
+99.00 49.50
+100.00 50.00
+101.00 50.50
+102.00 51.00
+103.00 51.50
+104.00 52.00
+105.00 52.50
+106.00 53.00
+107.00 53.50
+108.00 54.00
+109.00 54.50
+110.00 55.00
+111.00 55.50
+112.00 56.00
+113.00 56.50
+114.00 57.00
+
+115.00 57.50
+116.00 58.00
+117.00 58.50
+118.00 59.00
+119.00 59.50
+120.00 60.00
+125.00 62.50
+129.00 64.50
+130.00 65.00
+131.00 65.50
+132.00 66.00
+133.00 66.50
+134.00 67.00
+135.00 67.50
+136.00 68.00
+137.00 68.50
+138.00 69.00
+139.00 69.50
+140.00 70.00
+141.00 70.50
+142.00 71.00
+143.00 71.50
+144.00 72.00
+145.00 72.50
+146.00 73.00
+147.00 73.50
+148.00 74.00
+149.00 74.50
+150.00 75.00
+151.00 75.50
+152.00 76.00
+153.00 76.50
+154.00 77.00
+155.00 77.50
+156.00 78.00
+157.00 78.50
+158.00 79.00
+159.00 79.50
+160.00 80.00
+161.00 80.50
+162.00 81.00
+163.00 81.50
+164.00 82.00
+165.00 82.50
+170.00 85.00
+175.00 87.50
+180.00 90.00
+
+185.00 92.50
+190.00 95.00
+195.00 97.50
+200.00 100.00
+205.00 102.50
+210.00 105.00
+215.00 107.50
+220.00 110.00
+225.00 112.50
+230.00 115.00
+235.00 117.50
+240.00 120.00
+245.00 122.50
+250.00 125.00
+255.00 127.50
+260.00 130.00
+265.00 132.50
+270.00 135.00
+275.00 137.50
+280.00 140.00
+285.00 142.50
+These strikes reflect strikes that are active as of the publication date of this information memo and
+will be adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the
+ex-date will be adjusted using the strike divisor stated above.
+DISCLAIMER
+T he determination to adjust options and the nature of any adjustment is made by a panel of The OCC
+Securities Committee pursuant to OCC By-Laws, Article VI, Sections 11 and 11A. The adjustment
+panel is comprised of representatives from OCC and each exchange which trades the affected option.
+The determination to adjust futures and the nature of any adjustment is made by OCC pursuant to OCC
+By-Laws, Article XII, Sections 3, 4, or 4A, as applicable. For both options and futures, each adjustment
+decision is made on a case by case basis. Adjustment decisions are based on information available at
+the time and are subject to change as additional information becomes available or if there are material
+changes to the terms of the corporate event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091
+or, within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

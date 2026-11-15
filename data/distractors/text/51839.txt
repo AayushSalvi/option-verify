@@ -1,0 +1,42 @@
+#51839
+Date: January 25, 2023
+Subject: Swvl Holdings Corporation - Reverse Split
+Option Symbol: SWVL
+New Symbol: SWVL1
+Date: 01/26/2023
+Swvl Holdings Corporation (SWVL) has announced a 1-for-25 reverse stock split. As a result of the
+reverse stock split, each SWVL Class A Common Share will be converted into the right to receive 0.04
+(New) Swvl Holdings Corporation Class A Common Shares. The reverse stock split will become effective
+before the market open on January 26, 2023.
+Contract Adjustment
+Effective Date: January 26, 2023
+Option Symbol: SWVL changes to SWVL1
+Contract
+Multiplier: 1
+Strike Divisor: 1
+New Multiplier: 100 (e.g., for premium or strike dollar extensions 1.00 will equal $100)
+New Deliverable
+Per Contract: 4 (New) Swvl Holdings Corporation (SWVL) Class A Common Shares
+CUSIP: SWVL (New): G86302125
+Pricing
+The underlying price for SWVL1 will be determined as follows:
+SWVL1 = 0.04 (SWVL)
+Disclaimer
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options or futures prepared for the convenience of market participants. OCC accepts no responsibility for
+the accuracy or completeness of the summary, particularly for information which may be relevant to
+
+investment decisions. Option or futures investors should independently ascertain and evaluate all
+information concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by OCC pursuant to OCC
+By-Laws, Article VI, Sections 11 and 11A. The determination to adjust futures and the nature of any
+adjustment is made by OCC pursuant to OCC By-Laws, Article XII, Sections 3, 4, or 4A, as applicable. For
+both options and futures, each adjustment decision is made on a case by case basis. Adjustment
+decisions are based on information available at the time and are subject to change as additional
+information becomes available or if there are material changes to the terms of the corporate event(s)
+occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, please email the Investor Education team at options@theocc.com.
+Clearing Member Firms of OCC may contact Member Services at 1-800-544-6091 or, within Canada, at 1-
+800-424-7320, or email memberservices@theocc.com.

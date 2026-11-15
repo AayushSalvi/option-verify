@@ -1,0 +1,79 @@
+#36513
+DATE: APRIL 8, 2015
+SUBJECT: ROSS STORES, INC. - 2 FOR 1 STOCK SPLIT
+OPTION SYMBOL: ROST
+EX-DATE: 6/12/2015
+Ross Stores, Inc. (ROST) has announced a 2 for 1 stock split. The Ex-distribution Date is June 12,
+2015. The Payable Date is June 11, 2015. The Record Date is April 22, 2015.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all Ross Stores, Inc. options will be adjusted as
+follows:
+CONTRACT ADJUSTMENT
+Effective Date: June 12, 2015
+Option Symbol: ROST remains ROST
+New Multiplier: 100 (e.g., for premium or strike dollar extensions 1.00 will equal $100)
+Contract Multiplier: 2
+Strike Divisor: 2
+New Deliverable
+Per Contract: 100 Ross Stores, Inc. (ROST) Common Shares
+CUSIP: 778296103
+OLD NEW
+STRIKE STRIKE
+32.50 16.25
+35.00 17.50
+37.50 18.75
+40.00 20.00
+42.50 21.25
+
+45.00 22.50
+47.50 23.75
+50.00 25.00
+52.50 26.25
+55.00 27.50
+57.50 28.75
+60.00 30.00
+62.50 31.25
+65.00 32.50
+67.50 33.75
+70.00 35.00
+72.50 36.25
+75.00 37.50
+77.50 38.75
+80.00 40.00
+82.50 41.25
+85.00 42.50
+87.50 43.75
+90.00 45.00
+92.50 46.25
+95.00 47.50
+97.50 48.75
+100.00 50.00
+105.00 52.50
+110.00 55.00
+115.00 57.50
+120.00 60.00
+125.00 62.50
+130.00 65.00
+135.00 67.50
+140.00 70.00
+145.00 72.50
+150.00 75.00
+155.00 77.50
+160.00 80.00
+These strikes reflect strikes that are active as of the publication date of this information memo and
+will be adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the
+ex-date will be adjusted using the strike divisor stated above.
+DISCLAIMER
+
+The determination to adjust options and the nature of any adjustment is made by a panel of The OCC
+Securities Committee pursuant to OCC By-Laws, Article VI, Sections 11 and 11A. The adjustment
+panel is comprised of representatives from OCC and each exchange which trades the affected option.
+The determination to adjust futures and the nature of any adjustment is made by OCC pursuant to OCC
+By-Laws, Article XII, Sections 3, 4, or 4A, as applicable. For both options and futures, each adjustment
+decision is made on a case by case basis. Adjustment decisions are based on information available at
+the time and are subject to change as additional information becomes available or if there are material
+changes to the terms of the corporate event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091
+or, within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

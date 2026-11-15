@@ -1,0 +1,53 @@
+#44928
+DATE: APRIL 18, 2019
+SUBJECT: ISHARES BROAD USD HIGH YIELD CORPORATE BOND ETF –
+6 FOR 5 STOCK SPLIT
+OPTION SYMBOL: USHY
+NEW OPTION SYMBOL: USHY1
+EX-DATE: 04/22/19
+* * * UPDATE * * *
+iShares Broad USD High Yield Corporate Bond ETF (USHY) has announced a 6 for 5 stock split. The
+Ex-distribution Date is April 22, 2019. The Payable Date is April 18, 2019. The Record Date is April 16,
+2019.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all iShares Broad USD High Yield Corporate
+Bond ETF options will be adjusted as follows:
+CONTRACT ADJUSTMENT
+Effective Date: April 22, 2019
+Option Symbol: USHY changes to USHY1
+New Multiplier: 120 (e.g., for premium or strike dollar extensions 1.00 will equal $120)
+Contract Multiplier: 1
+Strike Divisor: 1.20
+New Deliverable
+Per Contract: 120 iShares Broad USD High Yield Corporate Bond ETF (USHY) ETF
+CUSIP: 46435U853
+Old New
+Strike Strike
+44.00 36.67
+45.00 37.50
+46.00 38.33
+47.00 39.17
+48.00 40.00
+49.00 40.83
+
+50.00 41.67
+These strikes reflect strikes that are active as of the publication date of this information memo and will
+be adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the ex-
+date will be adjusted using the strike divisor stated above.
+DISCLAIMER
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options or futures prepared for the convenience of market participants. OCC accepts no responsibility
+for the accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option or futures investors should independently ascertain and evaluate all
+information concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by OCC pursuant to
+OCC By-Laws, Article VI, Sections 11 and 11A. The determination to adjust futures and the nature of
+any adjustment is made by OCC pursuant to OCC By-Laws, Article XII, Sections 3, 4, or 4A, as
+applicable. For both options and futures, each adjustment decision is made on a case by case basis.
+Adjustment decisions are based on information available at the time and are subject to change as
+additional information becomes available or if there are material changes to the terms of the corporate
+event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091 or,
+within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

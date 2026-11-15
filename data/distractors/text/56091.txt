@@ -1,0 +1,52 @@
+#56091
+Date: February 21, 2025
+Subject: Amplify Alternative Harvest ETF - Reverse Split
+Option Symbol: MJ
+New Symbol: MJ1
+Date: 02/21/2025
+*** Update ***
+Amplify Alternative Harvest ETF (MJ) has announced a 1-for-12 reverse stock split. As a result of the
+reverse stock split, each MJ share will be converted into the right to receive approximately 0.083333
+(New) Amplify Alternative Harvest ETF shares. The reverse stock split will become effective before the
+market open on February 21, 2025. Cash will be paid in lieu of fractional shares.
+Contract Adjustment
+Effective Date: February 21, 2025
+Option Symbol: MJ changes to MJ1
+Contract
+Multiplier: 1
+Strike Divisor: 1
+New Multiplier: 100 (e.g., for premium or strike dollar extensions 1.00 will equal $100)
+New Deliverable
+Per Contract: 1) 8 (New) Amplify Alternative Harvest ETF (MJ) Shares
+2) Cash in lieu of approximately 0.3333 fractional MJ Shares
+Note: Once determined the cash in lieu of fractional share portion of the
+option deliverable remains fixed and does not vary with price changes of any
+security.
+CUSIP: MJ (New): 032108474
+Pricing
+Until the cash in lieu amount is determined, the underlying price for MJ1 will be determined as follows:
+MJ1 = 0.083333 (MJ)
+
+Delayed Settlement
+The MJ component of the MJ1 deliverable will settle through National Securities Clearing Corporation
+(NSCC). OCC will delay settlement of the cash portion of the MJ1 deliverable until the cash in lieu of
+fractional MJ Shares is determined. Upon determination of the cash in lieu amount, OCC will require Put
+exercisers and Call assignees to deliver the appropriate cash amount.
+Disclaimer
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options or futures prepared for the convenience of market participants. OCC accepts no responsibility for
+the accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option or futures investors should independently ascertain and evaluate all
+information concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by OCC pursuant to OCC
+By-Laws, Article VI, Sections 11 and 11A. The determination to adjust futures and the nature of any
+adjustment is made by OCC pursuant to OCC By-Laws, Article XII, Sections 3, 4, or 4A, as applicable. For
+both options and futures, each adjustment decision is made on a case by case basis. Adjustment
+decisions are based on information available at the time and are subject to change as additional
+information becomes available or if there are material changes to the terms of the corporate event(s)
+occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, please email the Investor Education team at options@theocc.com.
+Clearing Member Firms of OCC may contact Member Services at 1-800-544-6091 or, within Canada, at 1-
+800-424-7320, or email memberservices@theocc.com.

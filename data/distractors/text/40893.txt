@@ -1,0 +1,57 @@
+#40893
+DATE: MARCH 27, 2017
+SUBJECT: GAFISA S.A. - REVERSE SPLIT
+OPTION SYMBOL: GFA
+NEW SYMBOL: GFA1
+DATE: 03/28/17
+* * * REPOST * * *
+Gafisa S.A. (GFA) has announced a 1-for-13.483023074 reverse stock split. As a result of the reverse
+stock split, each GFA American Depositary Share will be converted into the right to receive approximately
+0.07416734 (New) Gafisa S.A. American Depositary Shares. The reverse stock split will become effective
+before the market open on March 28, 2017.
+Note: OCC has been informed that there will be a cancellation fee of $0.05 per GFA ADS. The cash in lieu
+amount will be reduced by the amount of the GFA fee per ADS, x 100. If the cash in lieu entitlement per
+GFA1 contract is less than the applicable fees, then no cash in lieu amount will be associated with
+the GFA1 option deliverable.
+CONTRACT ADJUSTMENT
+Effective Date: March 28, 2017
+Option Symbol: GFA changes to GFA1
+Contract
+Multiplier: 1
+Strike Divisor: 1
+New Multiplier: 100 (e.g., for premium or strike dollar extensions 1.00 will equal
+$100)
+New Deliverable
+Per Contract: 1) 7 (New) Gafisa S.A. (GFA) American Depositary Shares
+2) Cash in lieu of approximately 0.416734 fractional GFA Shares,
+less $5.00 ADS cancellation fee ($0.05 x 100)
+Note: If the cash in lieu entitlement per GFA1 contract is less
+than the applicable fees, then no cash in lieu amount will be
+associated with the GFA1 option deliverable.
+CUSIP: GFA (New): 362607400
+PRICING
+Until the cash in lieu amount is determined, the underlying price for GFA1 will be determined as follows:
+
+GFA1 = 0.07416734 (GFA)
+DELAYED SETTLEMENT
+The GFA component of the GFA1 deliverable will settle through National Securities Clearing Corporation
+(NSCC). OCC will delay settlement of the cash portion of the GFA1 deliverable until the cash in lieu of
+fractional GFA Shares is determined. Upon determination of the cash in lieu amount, OCC will require Put
+exercisers and Call assignees to deliver the appropriate cash amount.
+DISCLAIMER
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options prepared for the convenience of market participants. OCC accepts no responsibility for the
+accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option investors should independently ascertain and evaluate all information
+concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by a panel of The OCC
+Securities Committee pursuant to OCC By-Laws, Article VI, Sections 11 and 11A. The adjustment panel is
+comprised of representatives from OCC and each exchange which trades the affected option. Each
+adjustment decision is made on a case by case basis. Adjustment decisions are based on information
+available at the time and are subject to change as additional information becomes available or if there are
+material changes to the terms of the corporate event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091 or,
+within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

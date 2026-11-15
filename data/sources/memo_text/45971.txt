@@ -1,0 +1,38 @@
+#45971
+DATE: NOVEMBER 12, 2019
+SUBJECT: CAESARSTONE LTD. - CASH DIVIDEND - NO ADJUSTMENT
+OPTION SYMBOL: CSTE
+Caesarstone Ltd. (CSTE) has announced a $0.12 net special dividend ($0.15 Gross - $0.03 Tax
+Withholding) per each CSTE Ordinary Share. NASDAQ has set November 19, 2019 as the ex-distribution
+date for this distribution.
+NO CONTRACT ADJUSTMENT FOR THE CSTE DIVIDEND
+Pursuant to Article VI, Section 11A of OCC’s By-laws, OCC has determined that CSTE options WILL NOT
+BE ADJUSTED FOR THE $0.12 DIVIDEND. OCC has determined that the special dividend is less than
+$0.125 and, as defined in the OCC By-Laws, no adjustment should be made.
+Article VI, Section 11A of the OCC By-Laws states:
+… with respect to events announced on or after February 1, 2009, there will be no adjustment to
+reflect (x) ordinary distributions by the issuer of the underlying security or (y) any cash dividend or
+distribution by the issuer of the underlying security if such dividend or distribution is less than
+$0.125 per share provided that, in the case of a contract that is originally listed with a unit of
+trading larger than 100 shares, the applicable threshold shall be $12.50 per contract.
+For additional guidance regarding cash dividend adjustment policies, please see OCC Information Memo
+#31917.
+DISCLAIMER
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options or futures prepared for the convenience of market participants. OCC accepts no responsibility for
+the accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option or futures investors should independently ascertain and evaluate all
+information concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by OCC pursuant to OCC
+By-Laws, Article VI, Sections 11 and 11A. The determination to adjust futures and the nature of any
+adjustment is made by OCC pursuant to OCC By-Laws, Article XII, Sections 3, 4, or 4A, as applicable. For
+both options and futures, each adjustment decision is made on a case by case basis. Adjustment
+decisions are based on information available at the time and are subject to change as additional
+information becomes available or if there are material changes to the terms of the corporate event(s)
+occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES AND
+CORRESPONDENTS ON THE ABOVE.
+
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091 or,
+within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

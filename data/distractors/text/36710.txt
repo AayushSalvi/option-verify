@@ -1,0 +1,99 @@
+#36710
+DATE: MAY 6, 2015
+SUBJECT: PROSHARES ULTRA TECHNOLOGY - 2 FOR 1 STOCK SPLIT
+OPTION SYMBOL: ROM
+EX-DATE: 5/20/2015
+ProShares Ultra Technology (ROM) has announced a 2 for 1 stock split. The Ex-distribution Date is
+May 20, 2015. The Mail Date is May 19, 2015. The Record Date is May 18, 2015.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all ProShares Ultra Technology options will be
+adjusted as follows:
+CONTRACT ADJUSTMENT
+Effective Date: May 20, 2015
+Option Symbol: ROM remains ROM
+New Multiplier: 100 (e.g., for premium or strike dollar extensions 1.00 will equal $100)
+Contract Multiplier: 2
+Strike Divisor: 2
+New Deliverable
+Per Contract: 100 ProShares Ultra Technology (ROM) Shares
+CUSIP: 74347R693
+OLD NEW
+STRIKE STRIKE
+70.00 35.00
+75.00 37.50
+80.00 40.00
+85.00 42.50
+90.00 45.00
+
+95.00 47.50
+100.00 50.00
+105.00 52.50
+110.00 55.00
+115.00 57.50
+120.00 60.00
+125.00 62.50
+130.00 65.00
+135.00 67.50
+136.00 68.00
+137.00 68.50
+138.00 69.00
+139.00 69.50
+140.00 70.00
+141.00 70.50
+142.00 71.00
+143.00 71.50
+144.00 72.00
+145.00 72.50
+146.00 73.00
+147.00 73.50
+148.00 74.00
+149.00 74.50
+150.00 75.00
+151.00 75.50
+152.00 76.00
+153.00 76.50
+154.00 77.00
+155.00 77.50
+156.00 78.00
+157.00 78.50
+158.00 79.00
+159.00 79.50
+160.00 80.00
+161.00 80.50
+162.00 81.00
+163.00 81.50
+164.00 82.00
+165.00 82.50
+166.00 83.00
+167.00 83.50
+168.00 84.00
+169.00 84.50
+170.00 85.00
+171.00 85.50
+172.00 86.00
+175.00 87.50
+
+180.00 90.00
+185.00 92.50
+190.00 95.00
+195.00 97.50
+200.00 100.00
+205.00 102.50
+210.00 105.00
+215.00 107.50
+These strikes reflect strikes that are active as of the publication date of this information memo and
+will be adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the
+ex-date will be adjusted using the strike divisor stated above.
+DISCLAIMER
+T he determination to adjust options and the nature of any adjustment is made by a panel of The OCC
+Securities Committee pursuant to OCC By-Laws, Article VI, Sections 11 and 11A. The adjustment
+panel is comprised of representatives from OCC and each exchange which trades the affected option.
+The determination to adjust futures and the nature of any adjustment is made by OCC pursuant to OCC
+By-Laws, Article XII, Sections 3, 4, or 4A, as applicable. For both options and futures, each adjustment
+decision is made on a case by case basis. Adjustment decisions are based on information available at
+the time and are subject to change as additional information becomes available or if there are material
+changes to the terms of the corporate event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091
+or, within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

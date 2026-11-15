@@ -1,0 +1,50 @@
+#36212
+DATE: FEBRUARY 11, 2015
+SUBJECT: TGC INDUSTRIES, INC. – REVERSE SPLIT AND SYMBOL/NAME
+CHANGE
+OPTION SYMBOL: TGE
+NEW SYMBOL: DWSN1
+DATE: 2/12/15
+* * * CORRECTION * * *
+TGC Industries, Inc. (TGE) has announced an anticipated 1-for-3 reverse stock split, as a condition to
+completion of a merger between TGC Industries, Inc. and Dawson Geophysical Company. At the effective
+time of the reverse split and merger, TGC Industries, Inc. will change its name and trading symbol to (New)
+Dawson Geophysical Company (DWSN). The reverse split, merger, and name and symbol change were
+approved by shareholders on February 9, 2015. As a result of the reverse stock split and name and symbol
+change, each TGE Common Share will be converted into the right to receive approximately 0.333333 (New)
+Dawson Geophysical Company (DWSN) Common Shares. Fractional shares will be rounded up to the
+nearest whole share. The reverse stock split and symbol/name change will become effective at the market
+open on February 12, 2015.
+CONTRACT ADJUSTMENT
+Effective Date: February 12, 2015
+Option Symbol: TGE changes to DWSN1
+Contract
+Multiplier: 1
+Strike Divisor: 1
+New Multiplier: 100 (e.g., for premium or strike dollar extensions 1.00 will equal $100)
+New Deliverable
+Per Contract: 34 (New) Dawson Geophysical Company (DWSN) Common Shares
+CUSIP: DWSN (New): 239360100
+PRICING
+The underlying price for DWSN1 will be determined as follows:
+DWSN1 = 0.34 (DWSN)
+DISCLAIMER
+
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options or futures prepared for the convenience of market participants. OCC accepts no responsibility for
+the accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option or futures investors should independently ascertain and evaluate all
+information concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by a panel of The OCC
+Securities Committee pursuant to OCC By-Laws, Article VI, Sections 11 and 11A. The adjustment panel is
+comprised of representatives from OCC and each exchange which trades the affected option. The
+determination to adjust futures and the nature of any adjustment is made by OCC pursuant to OCC By-
+Laws, Article XII, Sections 3, 25, or 25A, as applicable. For both options and futures, each adjustment
+decision is made on a case by case basis. Adjustment decisions are based on information available at the
+time and are subject to change as additional information becomes available or if there are material
+changes to the terms of the corporate event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091 or,
+within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

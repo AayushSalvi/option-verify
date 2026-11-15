@@ -1,0 +1,60 @@
+#40902
+DATE: MARCH 28, 2017
+SUBJECT: HEICO CORPORATION CLASS A – 5 FOR 4 STOCK
+SPLIT
+OPTION SYMBOL: HEIA
+NEW OPTION SYMBOL: HEIA1
+EX-DATE: 4/19/17
+HEICO Corporation (HEI.A) has announced a 5 for 4 stock split. The Ex-distribution Date is April 19, 2017.
+The Payable Date is April 18, 2017. The Record Date is April 7, 2017.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all HEICO Corporation Class A options will be
+adjusted as follows:
+CONTRACT ADJUSTMENT
+Effective Date: April 19, 2017
+Option Symbol: HEIA changes to HEIA1
+New Multiplier: 125 (e.g., for premium or strike dollar extensions 1.00 will equal $125)
+Contract Multiplier: 1
+Strike Divisor: 1.25
+New Deliverable
+Per Contract: 125 HEICO Corporation (HEI.A) Class A Common Shares
+CUSIP: 422806208
+OLD NEW
+STRIKE STRIKE
+30.00 24.00
+35.00 28.00
+40.00 32.00
+45.00 36.00
+50.00 40.00
+55.00 44.00
+60.00 48.00
+65.00 52.00
+
+70.00 56.00
+75.00 60.00
+80.00 64.00
+85.00 68.00
+90.00 72.00
+95.00 76.00
+100.00 80.00
+105.00 84.00
+110.00 88.00
+These strikes reflect strikes that are active as of the publication date of this information memo and will be
+adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the ex-date will
+be adjusted using the strike divisor stated above.
+DISCLAIMER
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options prepared for the convenience of market participants. OCC accepts no responsibility for the
+accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option investors should independently ascertain and evaluate all information
+concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by a panel of The OCC
+Securities Committee pursuant to OCC By-Laws, Article VI, Sections 11 and 11A. The adjustment panel is
+comprised of representatives from OCC and each exchange which trades the affected option. Each
+adjustment decision is made on a case by case basis. Adjustment decisions are based on information
+available at the time and are subject to change as additional information becomes available or if there are
+material changes to the terms of the corporate event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091 or,
+within Canada, at 1-800-424-7320, or email memberservices@theocc.com.
