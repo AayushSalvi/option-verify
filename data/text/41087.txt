@@ -1,0 +1,41 @@
+#41087
+DATE: MAY 2, 2017
+SUBJECT: COSTCO WHOLESALE CORPORATION - CASH DISTRIBUTION
+OPTION SYMBOL: COST
+DATE: 05/08/17
+Costco Wholesale Corporation (COST) has announced a Special Cash Dividend of $7.00 per COST
+Common Share. The record date is May 10, 2017; the payable date is May 26, 2017. The ex-distribution
+date for this distribution will be May 8, 2017.
+CONTRACT ADJUSTMENT
+EFFECTIVE DATE: May 8, 2017
+NEW MULTIPLIER: 100 (e.g., for premium extensions a premium of 1.50 equals $150.00;
+a strike of 175.00 yields $17,500.00).
+CONTRACT
+MULTIPLIER: 1
+STRIKE PRICES: Strike prices will be reduced by 7.00. (For example, a strike of 182.50
+will be reduced to 175.50; a strike of 170.00 will be reduced to
+163.00)
+OPTION SYMBOL: COST remains COST
+DELIVERABLE PER
+CONTRACT: 100 Costco Wholesale Corporation (COST) Common Shares
+CUSIP: 22160K105
+DISCLAIMER
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options or futures prepared for the convenience of market participants. OCC accepts no responsibility for
+the accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option or futures investors should independently ascertain and evaluate all
+information concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by a panel of The OCC
+Securities Committee pursuant to OCC By-Laws, Article VI, Sections 11 and 11A. The adjustment panel is
+comprised of representatives from OCC and each exchange which trades the affected option. The
+determination to adjust futures and the nature of any adjustment is made by OCC pursuant to OCC By-
+Laws, Article XII, Sections 3, 4, or 4A, as applicable. For both options and futures, each adjustment
+decision is made on a case by case basis. Adjustment decisions are based on information available at the
+
+time and are subject to change as additional information becomes available or if there are material
+changes to the terms of the corporate event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091 or,
+within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

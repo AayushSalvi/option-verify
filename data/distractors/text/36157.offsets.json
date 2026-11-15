@@ -1,0 +1,317 @@
+{
+ "source_id": "36157",
+ "pdf": "data/distractors/raw/36157.pdf",
+ "pdf_sha256": "f02d48e297e68260b2ae6b1729a94955283d3bd349518d64df3a7dffae2937c6",
+ "extractor": {
+  "tool": "pdfplumber",
+  "version": "0.11.10",
+  "edge_lines": 3,
+  "min_page_fraction": 0.5
+ },
+ "n_pages": 2,
+ "n_chars": 3001,
+ "pages": [
+  {
+   "page": 1,
+   "start": 0,
+   "end": 1614
+  },
+  {
+   "page": 2,
+   "start": 1616,
+   "end": 3000
+  }
+ ],
+ "lines": [
+  {
+   "page": 1,
+   "line": 0,
+   "start": 0,
+   "end": 6
+  },
+  {
+   "page": 1,
+   "line": 1,
+   "start": 7,
+   "end": 29
+  },
+  {
+   "page": 1,
+   "line": 2,
+   "start": 30,
+   "end": 91
+  },
+  {
+   "page": 1,
+   "line": 3,
+   "start": 92,
+   "end": 110
+  },
+  {
+   "page": 1,
+   "line": 4,
+   "start": 111,
+   "end": 129
+  },
+  {
+   "page": 1,
+   "line": 5,
+   "start": 130,
+   "end": 147
+  },
+  {
+   "page": 1,
+   "line": 6,
+   "start": 148,
+   "end": 157
+  },
+  {
+   "page": 1,
+   "line": 7,
+   "start": 158,
+   "end": 260
+  },
+  {
+   "page": 1,
+   "line": 8,
+   "start": 261,
+   "end": 361
+  },
+  {
+   "page": 1,
+   "line": 9,
+   "start": 362,
+   "end": 469
+  },
+  {
+   "page": 1,
+   "line": 10,
+   "start": 470,
+   "end": 566
+  },
+  {
+   "page": 1,
+   "line": 11,
+   "start": 567,
+   "end": 671
+  },
+  {
+   "page": 1,
+   "line": 12,
+   "start": 672,
+   "end": 775
+  },
+  {
+   "page": 1,
+   "line": 13,
+   "start": 776,
+   "end": 874
+  },
+  {
+   "page": 1,
+   "line": 14,
+   "start": 875,
+   "end": 976
+  },
+  {
+   "page": 1,
+   "line": 15,
+   "start": 977,
+   "end": 988
+  },
+  {
+   "page": 1,
+   "line": 16,
+   "start": 989,
+   "end": 1008
+  },
+  {
+   "page": 1,
+   "line": 17,
+   "start": 1009,
+   "end": 1028
+  },
+  {
+   "page": 1,
+   "line": 18,
+   "start": 1029,
+   "end": 1064
+  },
+  {
+   "page": 1,
+   "line": 19,
+   "start": 1065,
+   "end": 1073
+  },
+  {
+   "page": 1,
+   "line": 20,
+   "start": 1074,
+   "end": 1087
+  },
+  {
+   "page": 1,
+   "line": 21,
+   "start": 1088,
+   "end": 1105
+  },
+  {
+   "page": 1,
+   "line": 22,
+   "start": 1106,
+   "end": 1194
+  },
+  {
+   "page": 1,
+   "line": 23,
+   "start": 1195,
+   "end": 1210
+  },
+  {
+   "page": 1,
+   "line": 24,
+   "start": 1211,
+   "end": 1281
+  },
+  {
+   "page": 1,
+   "line": 25,
+   "start": 1282,
+   "end": 1304
+  },
+  {
+   "page": 1,
+   "line": 26,
+   "start": 1305,
+   "end": 1312
+  },
+  {
+   "page": 1,
+   "line": 27,
+   "start": 1313,
+   "end": 1374
+  },
+  {
+   "page": 1,
+   "line": 28,
+   "start": 1375,
+   "end": 1394
+  },
+  {
+   "page": 1,
+   "line": 29,
+   "start": 1395,
+   "end": 1405
+  },
+  {
+   "page": 1,
+   "line": 30,
+   "start": 1406,
+   "end": 1508
+  },
+  {
+   "page": 1,
+   "line": 31,
+   "start": 1509,
+   "end": 1614
+  },
+  {
+   "page": 2,
+   "line": 0,
+   "start": 1616,
+   "end": 1714
+  },
+  {
+   "page": 2,
+   "line": 1,
+   "start": 1715,
+   "end": 1812
+  },
+  {
+   "page": 2,
+   "line": 2,
+   "start": 1813,
+   "end": 1860
+  },
+  {
+   "page": 2,
+   "line": 3,
+   "start": 1861,
+   "end": 1959
+  },
+  {
+   "page": 2,
+   "line": 4,
+   "start": 1960,
+   "end": 2062
+  },
+  {
+   "page": 2,
+   "line": 5,
+   "start": 2063,
+   "end": 2156
+  },
+  {
+   "page": 2,
+   "line": 6,
+   "start": 2157,
+   "end": 2256
+  },
+  {
+   "page": 2,
+   "line": 7,
+   "start": 2257,
+   "end": 2360
+  },
+  {
+   "page": 2,
+   "line": 8,
+   "start": 2361,
+   "end": 2465
+  },
+  {
+   "page": 2,
+   "line": 9,
+   "start": 2466,
+   "end": 2565
+  },
+  {
+   "page": 2,
+   "line": 10,
+   "start": 2566,
+   "end": 2640
+  },
+  {
+   "page": 2,
+   "line": 11,
+   "start": 2641,
+   "end": 2716
+  },
+  {
+   "page": 2,
+   "line": 12,
+   "start": 2717,
+   "end": 2749
+  },
+  {
+   "page": 2,
+   "line": 13,
+   "start": 2750,
+   "end": 2834
+  },
+  {
+   "page": 2,
+   "line": 14,
+   "start": 2835,
+   "end": 2930
+  },
+  {
+   "page": 2,
+   "line": 15,
+   "start": 2931,
+   "end": 3000
+  }
+ ],
+ "removed": [],
+ "replacement_chars": 0
+}

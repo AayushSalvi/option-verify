@@ -1,0 +1,91 @@
+#44789
+DATE: MARCH 25, 2019
+SUBJECT: W.R. BERKLEY CORPORATION – 3 FOR 2 STOCK
+SPLIT
+OPTION SYMBOL: WRB
+NEW OPTION SYMBOL: WRB1
+EX-DATE: 04/03/19
+W.R. Berkley Corporation (WRB) has announced a 3 for 2 stock split. The Ex-distribution Date is April
+3, 2019. The Payable Date is April 2, 2019. The Record Date is March 14, 2019.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all W.R. Berkley Corporation options will be
+adjusted as follows:
+CONTRACT ADJUSTMENT
+Effective Date: April 3, 2019
+Option Symbol: WRB changes to WRB1
+New Multiplier: 150 (e.g., for premium or strike dollar extensions 1.00 will equal $150)
+Contract Multiplier: 1
+Strike Divisor: 1.5
+New Deliverable
+Per Contract: 150 W.R. Berkley Corporation (WRB) Common Shares
+CUSIP: 084423102
+Old New
+Strike Strike
+39.00 26.00
+39.50 26.33
+44.00 29.33
+44.50 29.67
+45.00 30.00
+
+49.00 32.67
+49.50 33.00
+50.00 33.33
+54.00 36.00
+54.50 36.33
+55.00 36.67
+59.00 39.33
+59.50 39.67
+60.00 40.00
+64.00 42.67
+64.50 43.00
+65.00 43.33
+69.00 46.00
+69.50 46.33
+70.00 46.67
+74.00 49.33
+74.50 49.67
+75.00 50.00
+79.00 52.67
+79.50 53.00
+80.00 53.33
+84.00 56.00
+84.50 56.33
+85.00 56.67
+89.00 59.33
+89.50 59.67
+90.00 60.00
+94.00 62.67
+94.50 63.00
+95.00 63.33
+99.00 66.00
+99.50 66.33
+100.00 66.67
+104.00 69.33
+104.50 69.67
+105.00 70.00
+109.00 72.67
+109.50 73.00
+110.00 73.33
+115.00 76.67
+120.00 80.00
+These strikes reflect strikes that are active as of the publication date of this information memo and will
+be adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the ex-
+date will be adjusted using the strike divisor stated above.
+DISCLAIMER
+
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options or futures prepared for the convenience of market participants. OCC accepts no responsibility
+for the accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option or futures investors should independently ascertain and evaluate all
+information concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by OCC pursuant to
+OCC By-Laws, Article VI, Sections 11 and 11A. The determination to adjust futures and the nature of
+any adjustment is made by OCC pursuant to OCC By-Laws, Article XII, Sections 3, 4, or 4A, as
+applicable. For both options and futures, each adjustment decision is made on a case by case basis.
+Adjustment decisions are based on information available at the time and are subject to change as
+additional information becomes available or if there are material changes to the terms of the corporate
+event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091
+or, within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

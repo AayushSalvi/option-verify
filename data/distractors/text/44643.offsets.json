@@ -1,0 +1,257 @@
+{
+ "source_id": "44643",
+ "pdf": "data/distractors/raw/44643.pdf",
+ "pdf_sha256": "100ed531961fad671db8c27c498f1829fc39ffb6e6abc6aa94a044a1ae76a066",
+ "extractor": {
+  "tool": "pdfplumber",
+  "version": "0.11.10",
+  "edge_lines": 3,
+  "min_page_fraction": 0.5
+ },
+ "n_pages": 2,
+ "n_chars": 2239,
+ "pages": [
+  {
+   "page": 1,
+   "start": 0,
+   "end": 1650
+  },
+  {
+   "page": 2,
+   "start": 1652,
+   "end": 2238
+  }
+ ],
+ "lines": [
+  {
+   "page": 1,
+   "line": 0,
+   "start": 0,
+   "end": 6
+  },
+  {
+   "page": 1,
+   "line": 1,
+   "start": 7,
+   "end": 30
+  },
+  {
+   "page": 1,
+   "line": 2,
+   "start": 31,
+   "end": 84
+  },
+  {
+   "page": 1,
+   "line": 3,
+   "start": 85,
+   "end": 103
+  },
+  {
+   "page": 1,
+   "line": 4,
+   "start": 104,
+   "end": 118
+  },
+  {
+   "page": 1,
+   "line": 5,
+   "start": 119,
+   "end": 215
+  },
+  {
+   "page": 1,
+   "line": 6,
+   "start": 216,
+   "end": 319
+  },
+  {
+   "page": 1,
+   "line": 7,
+   "start": 320,
+   "end": 355
+  },
+  {
+   "page": 1,
+   "line": 8,
+   "start": 356,
+   "end": 375
+  },
+  {
+   "page": 1,
+   "line": 9,
+   "start": 376,
+   "end": 405
+  },
+  {
+   "page": 1,
+   "line": 10,
+   "start": 406,
+   "end": 489
+  },
+  {
+   "page": 1,
+   "line": 11,
+   "start": 490,
+   "end": 528
+  },
+  {
+   "page": 1,
+   "line": 12,
+   "start": 529,
+   "end": 537
+  },
+  {
+   "page": 1,
+   "line": 13,
+   "start": 538,
+   "end": 551
+  },
+  {
+   "page": 1,
+   "line": 14,
+   "start": 552,
+   "end": 638
+  },
+  {
+   "page": 1,
+   "line": 15,
+   "start": 639,
+   "end": 665
+  },
+  {
+   "page": 1,
+   "line": 16,
+   "start": 666,
+   "end": 696
+  },
+  {
+   "page": 1,
+   "line": 17,
+   "start": 697,
+   "end": 712
+  },
+  {
+   "page": 1,
+   "line": 18,
+   "start": 713,
+   "end": 768
+  },
+  {
+   "page": 1,
+   "line": 19,
+   "start": 769,
+   "end": 785
+  },
+  {
+   "page": 1,
+   "line": 20,
+   "start": 786,
+   "end": 796
+  },
+  {
+   "page": 1,
+   "line": 21,
+   "start": 797,
+   "end": 899
+  },
+  {
+   "page": 1,
+   "line": 22,
+   "start": 900,
+   "end": 1005
+  },
+  {
+   "page": 1,
+   "line": 23,
+   "start": 1006,
+   "end": 1104
+  },
+  {
+   "page": 1,
+   "line": 24,
+   "start": 1105,
+   "end": 1202
+  },
+  {
+   "page": 1,
+   "line": 25,
+   "start": 1203,
+   "end": 1250
+  },
+  {
+   "page": 1,
+   "line": 26,
+   "start": 1251,
+   "end": 1350
+  },
+  {
+   "page": 1,
+   "line": 27,
+   "start": 1351,
+   "end": 1450
+  },
+  {
+   "page": 1,
+   "line": 28,
+   "start": 1451,
+   "end": 1555
+  },
+  {
+   "page": 1,
+   "line": 29,
+   "start": 1556,
+   "end": 1650
+  },
+  {
+   "page": 2,
+   "line": 0,
+   "start": 1652,
+   "end": 1748
+  },
+  {
+   "page": 2,
+   "line": 1,
+   "start": 1749,
+   "end": 1850
+  },
+  {
+   "page": 2,
+   "line": 2,
+   "start": 1851,
+   "end": 1878
+  },
+  {
+   "page": 2,
+   "line": 3,
+   "start": 1879,
+   "end": 1954
+  },
+  {
+   "page": 2,
+   "line": 4,
+   "start": 1955,
+   "end": 1987
+  },
+  {
+   "page": 2,
+   "line": 5,
+   "start": 1988,
+   "end": 2072
+  },
+  {
+   "page": 2,
+   "line": 6,
+   "start": 2073,
+   "end": 2168
+  },
+  {
+   "page": 2,
+   "line": 7,
+   "start": 2169,
+   "end": 2238
+  }
+ ],
+ "removed": [],
+ "replacement_chars": 0
+}

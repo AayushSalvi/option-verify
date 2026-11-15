@@ -1,0 +1,79 @@
+#46589
+DATE: MARCH 6, 2020
+SUBJECT: OLD DOMINION FREIGHT LINE, INC. – 3 FOR 2 STOCK
+SPLIT
+OPTION SYMBOL: ODFL
+NEW OPTION SYMBOL: ODFL1
+EX-DATE: 3/25/20
+Old Dominion Freight Line, Inc. (ODFL) has announced a 3 for 2 stock split. The Ex-distribution Date is
+March 25, 2020. The Payable Date is March 24, 2020. The Record Date is March 10, 2020.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all Old Dominion Freight Line, Inc. options will be
+adjusted as follows:
+CONTRACT ADJUSTMENT
+Effective Date: March 25, 2020
+Option Symbol: ODFL changes to ODFL1
+New Multiplier: 150 (e.g., for premium or strike dollar extensions 1.00 will equal $150)
+Contract Multiplier: 1
+Strike Divisor: 1.50
+New Deliverable
+Per Contract: 150 Old Dominion Freight Line, Inc. (ODFL) Common Shares
+CUSIP: 679580100
+Old New
+Strike Strike
+95.00 63.33
+100.00 66.67
+105.00 70.00
+110.00 73.33
+115.00 76.67
+120.00 80.00
+125.00 83.33
+130.00 86.67
+135.00 90.00
+140.00 93.33
+
+145.00 96.67
+150.00 100.00
+155.00 103.33
+160.00 106.67
+165.00 110.00
+170.00 113.33
+175.00 116.67
+180.00 120.00
+185.00 123.33
+190.00 126.67
+195.00 130.00
+200.00 133.33
+210.00 140.00
+220.00 146.67
+230.00 153.33
+240.00 160.00
+250.00 166.67
+260.00 173.33
+270.00 180.00
+280.00 186.67
+290.00 193.33
+300.00 200.00
+310.00 206.67
+320.00 213.33
+330.00 220.00
+These strikes reflect strikes that are active as of the publication date of this information memo and will be
+adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the ex-date will
+be adjusted using the strike divisor stated above.
+DISCLAIMER
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options or futures prepared for the convenience of market participants. OCC accepts no responsibility for
+the accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option or futures investors should independently ascertain and evaluate all
+information concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by OCC pursuant to OCC
+By-Laws, Article VI, Sections 11 and 11A. The determination to adjust futures and the nature of any
+adjustment is made by OCC pursuant to OCC By-Laws, Article XII, Sections 3, 4, or 4A, as applicable. For
+both options and futures, each adjustment decision is made on a case by case basis. Adjustment
+decisions are based on information available at the time and are subject to change as additional
+information becomes available or if there are material changes to the terms of the corporate event(s)
+occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091 or,
+within Canada, at 1-800-424-7320, or email memberservices@theocc.com.
