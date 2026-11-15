@@ -1,0 +1,92 @@
+{
+  "event_id": "E036",
+  "ticker": "TPL",
+  "event_type": "split_standard",
+  "memo_id": "57821",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "3-for-1",
+      "answerable": true,
+      "evidence": "has announced a 3 for 1 stock split",
+      "offsets": [
+        169,
+        204
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Deliverable\nPer Contract: 100 Texas Pacific Land Corporation (TPL) Common Shares",
+      "offsets": [
+        678,
+        762
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike Divisor: 3.00",
+      "offsets": [
+        657,
+        677
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 3",
+      "answerable": true,
+      "evidence": "Strike Divisor: 3.00",
+      "offsets": [
+        657,
+        677
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Multiplier: 100",
+      "offsets": [
+        542,
+        561
+      ]
+    },
+    "contracts_per_original": {
+      "value": 3,
+      "answerable": true,
+      "evidence": "Contract Multiplier: 3.00",
+      "offsets": [
+        631,
+        656
+      ]
+    },
+    "new_option_symbol": {
+      "value": "TPL",
+      "answerable": true,
+      "evidence": "Option Symbol: TPL remains TPL",
+      "offsets": [
+        511,
+        541
+      ]
+    },
+    "effective_date": {
+      "value": "2025-12-23",
+      "answerable": true,
+      "evidence": "Effective Date: December 23, 2025",
+      "offsets": [
+        477,
+        510
+      ]
+    }
+  },
+  "notes": "[fable] cash_in_lieu UNKNOWN: the memo does not mention cash in lieu or fractional shares at all. | [opus] Standard forward split. cash_in_lieu UNKNOWN: memo does not mention cash in lieu.",
+  "annotators": [
+    "fable",
+    "opus"
+  ],
+  "reconciled": true
+}

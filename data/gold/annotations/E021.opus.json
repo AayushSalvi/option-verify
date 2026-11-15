@@ -1,0 +1,82 @@
+{
+  "event_id": "E021",
+  "ticker": "PGR",
+  "event_type": "dividend_ordinary",
+  "memo_id": "48057",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "new_deliverable_shares": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": false,
+      "answerable": true,
+      "evidence": "PGR and 2PGR options\nWILL NOT BE ADJUSTED",
+      "offsets": [
+        435,
+        476
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "none",
+      "answerable": true,
+      "evidence": "PGR and 2PGR options\nWILL NOT BE ADJUSTED",
+      "offsets": [
+        435,
+        476
+      ]
+    },
+    "new_multiplier": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "PGR and 2PGR options\nWILL NOT BE ADJUSTED",
+      "offsets": [
+        435,
+        476
+      ]
+    },
+    "new_option_symbol": {
+      "value": "PGR",
+      "answerable": true,
+      "evidence": "PGR and 2PGR options\nWILL NOT BE ADJUSTED",
+      "offsets": [
+        435,
+        476
+      ]
+    },
+    "effective_date": {
+      "value": "2021-01-07",
+      "answerable": true,
+      "evidence": "January 7, 2021 as the ex-distribution date",
+      "offsets": [
+        246,
+        289
+      ]
+    }
+  },
+  "notes": "Ordinary dividend, NO ADJUSTMENT: memo states the options will not be adjusted. strike_changes=false / 'none' from that statement. contracts_per_original=1 and new_option_symbol (unchanged) are taken as direct consequences of 'will not be adjusted' (no change to the contract at all); a reviewer may prefer UNKNOWN for these two since the memo has no explicit contract-count or 'remains' line. new_deliverable_shares and new_multiplier UNKNOWN: memo never states a number. cash_in_lieu UNKNOWN: not mentioned. adjustment_ratio UNKNOWN: dividend. effective_date: memo has no Effective Date line (no adjustment), so per guide the stated ex-distribution date is used. $4.50 annual variable dividend. Classes PGR/2PGR; main class PGR.",
+  "annotators": [
+    "opus"
+  ],
+  "reconciled": false
+}

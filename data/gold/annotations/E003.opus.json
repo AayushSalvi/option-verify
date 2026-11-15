@@ -1,0 +1,91 @@
+{
+  "event_id": "E003",
+  "ticker": "SBUX",
+  "event_type": "split_standard",
+  "memo_id": "36445",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "2-for-1",
+      "answerable": true,
+      "evidence": "has announced a 2 for 1 stock split",
+      "offsets": [
+        155,
+        190
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "Per Contract: 100 Starbucks Corporation (SBUX) Common Shares",
+      "offsets": [
+        673,
+        733
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike Divisor: 2",
+      "offsets": [
+        639,
+        656
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 2",
+      "answerable": true,
+      "evidence": "Strike Divisor: 2",
+      "offsets": [
+        639,
+        656
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Multiplier: 100",
+      "offsets": [
+        527,
+        546
+      ]
+    },
+    "contracts_per_original": {
+      "value": 2,
+      "answerable": true,
+      "evidence": "Contract Multiplier: 2",
+      "offsets": [
+        616,
+        638
+      ]
+    },
+    "new_option_symbol": {
+      "value": "SBUX",
+      "answerable": true,
+      "evidence": "Option Symbols: SBUX remains SBUX",
+      "offsets": [
+        473,
+        506
+      ]
+    },
+    "effective_date": {
+      "value": "2015-04-09",
+      "answerable": true,
+      "evidence": "Effective Date: April 9, 2015",
+      "offsets": [
+        443,
+        472
+      ]
+    }
+  },
+  "notes": "Standard forward split. cash_in_lieu UNKNOWN: memo does not mention cash in lieu. Classes SBUX/2SBUX; main class SBUX.",
+  "annotators": [
+    "opus"
+  ],
+  "reconciled": false
+}

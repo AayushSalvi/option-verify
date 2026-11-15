@@ -1,0 +1,91 @@
+{
+  "event_id": "E004",
+  "ticker": "EXPO",
+  "event_type": "split_standard",
+  "memo_id": "36830",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "2-for-1",
+      "answerable": true,
+      "evidence": "has announced a 2 for 1 stock split",
+      "offsets": [
+        132,
+        167
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Deliverable\nPer Contract: 100 Exponent, Inc. (EXPO) Common Shares",
+      "offsets": [
+        643,
+        712
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike Divisor: 2",
+      "offsets": [
+        625,
+        642
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 2",
+      "answerable": true,
+      "evidence": "Strike Divisor: 2",
+      "offsets": [
+        625,
+        642
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Multiplier: 100",
+      "offsets": [
+        513,
+        532
+      ]
+    },
+    "contracts_per_original": {
+      "value": 2,
+      "answerable": true,
+      "evidence": "Contract Multiplier: 2",
+      "offsets": [
+        602,
+        624
+      ]
+    },
+    "new_option_symbol": {
+      "value": "EXPO",
+      "answerable": true,
+      "evidence": "Option Symbol: EXPO remains EXPO",
+      "offsets": [
+        480,
+        512
+      ]
+    },
+    "effective_date": {
+      "value": "2015-06-05",
+      "answerable": true,
+      "evidence": "Effective Date: June 5, 2015",
+      "offsets": [
+        451,
+        479
+      ]
+    }
+  },
+  "notes": "cash_in_lieu UNKNOWN: the memo does not mention cash in lieu or fractional shares at all.",
+  "annotators": [
+    "fable"
+  ],
+  "reconciled": false
+}

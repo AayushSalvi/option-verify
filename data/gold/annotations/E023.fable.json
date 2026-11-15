@@ -1,0 +1,91 @@
+{
+  "event_id": "E023",
+  "ticker": "GE",
+  "event_type": "split_reverse",
+  "memo_id": "48921",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "1-for-8",
+      "answerable": true,
+      "evidence": "has announced a 1-for-8 reverse stock split",
+      "offsets": [
+        174,
+        217
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "cash_in_lieu": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Cash will be paid in lieu of fractional GE shares.",
+      "offsets": [
+        464,
+        514
+      ]
+    },
+    "strike_changes": {
+      "value": false,
+      "answerable": true,
+      "evidence": "Strike Divisor: 1",
+      "offsets": [
+        663,
+        680
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "none",
+      "answerable": true,
+      "evidence": "Strike Divisor: 1",
+      "offsets": [
+        663,
+        680
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Multiplier: 100",
+      "offsets": [
+        681,
+        700
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "Contract\nMultiplier: 1",
+      "offsets": [
+        640,
+        662
+      ]
+    },
+    "new_option_symbol": {
+      "value": "GE1",
+      "answerable": true,
+      "evidence": "Option Symbols: GE changes to GE1",
+      "offsets": [
+        566,
+        599
+      ]
+    },
+    "effective_date": {
+      "value": "2021-08-02",
+      "answerable": true,
+      "evidence": "Effective Date: August 2, 2021",
+      "offsets": [
+        535,
+        565
+      ]
+    }
+  },
+  "notes": "new_deliverable_shares UNKNOWN per guide: the deliverable is shares plus cash ('1) 12 (New) General Electric Company (GE) Common Shares' and '2) Cash in lieu of 0.5 fractional GE Shares'), not a plain number of shares. The share component is 12.",
+  "annotators": [
+    "fable"
+  ],
+  "reconciled": false
+}

@@ -1,0 +1,88 @@
+{
+  "event_id": "E001",
+  "ticker": "COST",
+  "event_type": "dividend_special",
+  "memo_id": "36159",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "new_deliverable_shares": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "DELIVERABLE PER\nCONTRACT: 100 Costco Wholesale Corporation (COST) Common Shares",
+      "offsets": [
+        796,
+        875
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike prices will be reduced by 5.00.",
+      "offsets": [
+        597,
+        635
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "reduce by 5",
+      "answerable": true,
+      "evidence": "Strike prices will be reduced by 5.00.",
+      "offsets": [
+        597,
+        635
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "NEW MULTIPLIER: 100",
+      "offsets": [
+        436,
+        455
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "CONTRACT\nMULTIPLIER: 1",
+      "offsets": [
+        559,
+        581
+      ]
+    },
+    "new_option_symbol": {
+      "value": "COST",
+      "answerable": true,
+      "evidence": "COST remains COST\n2COST remains 2COST",
+      "offsets": [
+        758,
+        795
+      ]
+    },
+    "effective_date": {
+      "value": "2015-02-05",
+      "answerable": true,
+      "evidence": "EFFECTIVE DATE: February 5, 2015",
+      "offsets": [
+        403,
+        435
+      ]
+    }
+  },
+  "notes": "Special cash dividend. adjustment_ratio UNKNOWN (dividends have no split ratio). cash_in_lieu UNKNOWN: memo does not mention cash in lieu of fractional shares. $5.00 special dividend; strikes reduced by 5.00. Two classes (COST/2COST); main class COST.",
+  "annotators": [
+    "opus"
+  ],
+  "reconciled": false
+}

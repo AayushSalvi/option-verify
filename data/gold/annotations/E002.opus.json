@@ -1,0 +1,91 @@
+{
+  "event_id": "E002",
+  "ticker": "ROL",
+  "event_type": "split_nonstandard",
+  "memo_id": "36337",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "3-for-2",
+      "answerable": true,
+      "evidence": "has announced a 3 for 2 stock split",
+      "offsets": [
+        154,
+        189
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 150,
+      "answerable": true,
+      "evidence": "Per Contract: 150 Rollins, Inc. (ROL) Common Shares",
+      "offsets": [
+        651,
+        702
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike Divisor: 1.5",
+      "offsets": [
+        615,
+        634
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 1.5",
+      "answerable": true,
+      "evidence": "Strike Divisor: 1.5",
+      "offsets": [
+        615,
+        634
+      ]
+    },
+    "new_multiplier": {
+      "value": 150,
+      "answerable": true,
+      "evidence": "New Multiplier: 150",
+      "offsets": [
+        503,
+        522
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "Contract Multiplier: 1",
+      "offsets": [
+        592,
+        614
+      ]
+    },
+    "new_option_symbol": {
+      "value": "ROL1",
+      "answerable": true,
+      "evidence": "Option Symbol: ROL changes to ROL1",
+      "offsets": [
+        468,
+        502
+      ]
+    },
+    "effective_date": {
+      "value": "2015-03-11",
+      "answerable": true,
+      "evidence": "Effective Date: March 11, 2015",
+      "offsets": [
+        437,
+        467
+      ]
+    }
+  },
+  "notes": "Non-standard split. The memo explicitly gives a strike divisor of 1.5 (with an old/new strike table) AND a new multiplier of 150 with an increased deliverable, so strike_changes=true even though the guide's typical non-standard pattern says strikes are unchanged; the memo wins. Contract Multiplier: 1. cash_in_lieu UNKNOWN: not mentioned.",
+  "annotators": [
+    "opus"
+  ],
+  "reconciled": false
+}

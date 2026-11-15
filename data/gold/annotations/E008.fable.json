@@ -1,0 +1,91 @@
+{
+  "event_id": "E008",
+  "ticker": "DRYS",
+  "event_type": "split_reverse",
+  "memo_id": "38572",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "1-for-25",
+      "answerable": true,
+      "evidence": "has announced a 1-for-25 reverse stock split",
+      "offsets": [
+        140,
+        184
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 4,
+      "answerable": true,
+      "evidence": "New Deliverable\nPer Contract: 4 (New) DryShips Inc. (DRYS) Common Shares",
+      "offsets": [
+        636,
+        708
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": false,
+      "answerable": true,
+      "evidence": "Strike Divisor: 1",
+      "offsets": [
+        529,
+        546
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "none",
+      "answerable": true,
+      "evidence": "Strike Divisor: 1",
+      "offsets": [
+        529,
+        546
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Multiplier: 100",
+      "offsets": [
+        547,
+        566
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "Contract\nMultiplier: 1",
+      "offsets": [
+        506,
+        528
+      ]
+    },
+    "new_option_symbol": {
+      "value": "DRYS1",
+      "answerable": true,
+      "evidence": "Option Symbol: DRYS changes to DRYS1",
+      "offsets": [
+        469,
+        505
+      ]
+    },
+    "effective_date": {
+      "value": "2016-03-11",
+      "answerable": true,
+      "evidence": "Effective Date: March 11, 2016",
+      "offsets": [
+        438,
+        468
+      ]
+    }
+  },
+  "notes": "cash_in_lieu UNKNOWN: the memo does not mention cash in lieu or fractional shares at all.",
+  "annotators": [
+    "fable"
+  ],
+  "reconciled": false
+}

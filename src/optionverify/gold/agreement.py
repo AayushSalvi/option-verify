@@ -120,6 +120,9 @@ def write_reconcile_files(
                 "custom": prev.get("custom"),  # {"value", "answerable", "evidence"} if custom
                 "note": prev.get("note", ""),
             }
+        for name, entry in old["fields"].items():  # keep human overrides of agreed fields
+            if name not in fields and entry.get("choose"):
+                fields[name] = entry
         path.write_text(
             json.dumps({"event_id": event_id, "fields": fields}, indent=2) + "\n",
             encoding="utf-8", newline="\n",

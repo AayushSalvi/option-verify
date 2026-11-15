@@ -1,0 +1,14 @@
+{
+  "event_id": "E023",
+  "fields": {
+    "new_deliverable_shares": {
+      "choose": "custom",
+      "custom": {
+        "value": 12,
+        "answerable": true,
+        "evidence": "1) 12 (New) General Electric Company (GE) Common Shares"
+      },
+      "note": "Reviewer override: deliverable is 12 shares plus cash in lieu of 0.5 share; the share count is stated explicitly (cash-only deliverables like E019 stay UNKNOWN)."
+    }
+  }
+}

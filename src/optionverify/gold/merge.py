@@ -3,7 +3,8 @@
 Merge rule per field: if the two annotators agree (see agreement.same_answer), keep that answer
 (canonical value, first annotator's evidence). Otherwise data/gold/reconcile/{event_id}.json
 must say `choose: "<annotator>"` or `choose: "custom"` with a `custom` answer; the merge refuses
-to guess. Resolution notes are kept in the final file's `notes`.
+to guess. A `choose` on a field the annotators agreed on is a deliberate human override.
+Resolution notes are kept in the final file's `notes`.
 """
 
 from __future__ import annotations
@@ -51,11 +52,13 @@ def merge_event(
 
     for fname in FieldName:
         a, b = gold_a.fields[fname], gold_b.fields[fname]
-        if same_answer(fname, a, b):
+        agreed = same_answer(fname, a, b)
+        pick = choices.get(fname.value) or {}
+        who = pick.get("choose")
+        if agreed and not who:
             chosen = a.model_dump()
         else:
-            pick = choices.get(fname.value, {})
-            who = pick.get("choose")
+            # A disagreement needs a choice; a choice on an agreed field is a human override.
             if who in (name_a, name_b):
                 chosen = annotations[who].fields[fname].model_dump()
             elif who == "custom" and isinstance(pick.get("custom"), dict):
@@ -71,7 +74,8 @@ def merge_event(
                 continue
             if pick.get("note"):
                 notes.append(f"{fname.value}: {pick['note']}")
-            notes.append(f"{fname.value}: resolved as {who}")
+            action = "overrode agreed answer with" if agreed else "resolved as"
+            notes.append(f"{fname.value}: {action} {who}")
         chosen["value"] = canonical_field_value(fname, chosen["value"])
         fields[fname.value] = chosen
 

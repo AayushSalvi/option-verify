@@ -1,0 +1,91 @@
+{
+  "event_id": "E014",
+  "ticker": "HEI",
+  "event_type": "split_nonstandard",
+  "memo_id": "43249",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "5-for-4",
+      "answerable": true,
+      "evidence": "has announced a 5 for 4 stock split",
+      "offsets": [
+        160,
+        195
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 125,
+      "answerable": true,
+      "evidence": "New Deliverable\nPer Contract: 125 HEICO Corporation (HEI) Common Shares",
+      "offsets": [
+        641,
+        712
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike Divisor: 1.25",
+      "offsets": [
+        620,
+        640
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 1.25",
+      "answerable": true,
+      "evidence": "Strike Divisor: 1.25",
+      "offsets": [
+        620,
+        640
+      ]
+    },
+    "new_multiplier": {
+      "value": 125,
+      "answerable": true,
+      "evidence": "New Multiplier: 125",
+      "offsets": [
+        508,
+        527
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "Contract Multiplier: 1",
+      "offsets": [
+        597,
+        619
+      ]
+    },
+    "new_option_symbol": {
+      "value": "HEI2",
+      "answerable": true,
+      "evidence": "Option Symbol: HEI changes to HEI2",
+      "offsets": [
+        473,
+        507
+      ]
+    },
+    "effective_date": {
+      "value": "2018-06-28",
+      "answerable": true,
+      "evidence": "Effective Date: June 28, 2018",
+      "offsets": [
+        443,
+        472
+      ]
+    }
+  },
+  "notes": "cash_in_lieu UNKNOWN: the memo does not mention cash in lieu or fractional shares at all. Memo explicitly states 'Strike Divisor: 1.25' and lists reduced new strikes / says strikes will be adjusted using the strike divisor, so strike_changes=true and the divisor is recorded as stated, even though the guide's typical non-standard-split pattern says strikes are unchanged. Memo wins.",
+  "annotators": [
+    "fable"
+  ],
+  "reconciled": false
+}

@@ -1,0 +1,92 @@
+{
+  "event_id": "E029",
+  "ticker": "TSLA",
+  "event_type": "split_standard",
+  "memo_id": "50828",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "3-for-1",
+      "answerable": true,
+      "evidence": "has announced a 3 for 1 stock split",
+      "offsets": [
+        138,
+        173
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Deliverable\nPer Contract: 100 Tesla, Inc. (TSLA) Common Shares",
+      "offsets": [
+        643,
+        709
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike Divisor: 3.00",
+      "offsets": [
+        622,
+        642
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 3",
+      "answerable": true,
+      "evidence": "Strike Divisor: 3.00",
+      "offsets": [
+        622,
+        642
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Multiplier: 100",
+      "offsets": [
+        507,
+        526
+      ]
+    },
+    "contracts_per_original": {
+      "value": 3,
+      "answerable": true,
+      "evidence": "Contract Multiplier: 3.00",
+      "offsets": [
+        596,
+        621
+      ]
+    },
+    "new_option_symbol": {
+      "value": "TSLA",
+      "answerable": true,
+      "evidence": "Option Symbols: TSLA remains TSLA",
+      "offsets": [
+        453,
+        486
+      ]
+    },
+    "effective_date": {
+      "value": "2022-08-25",
+      "answerable": true,
+      "evidence": "Effective Date: August 25, 2022",
+      "offsets": [
+        421,
+        452
+      ]
+    }
+  },
+  "notes": "[fable] cash_in_lieu UNKNOWN: the memo does not mention cash in lieu or fractional shares at all. | [opus] Standard forward split. cash_in_lieu UNKNOWN: memo does not mention cash in lieu. Classes TSLA/2TSLA; main class TSLA.",
+  "annotators": [
+    "fable",
+    "opus"
+  ],
+  "reconciled": true
+}

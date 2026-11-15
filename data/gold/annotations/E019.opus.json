@@ -1,0 +1,91 @@
+{
+  "event_id": "E019",
+  "ticker": "CHK",
+  "event_type": "split_reverse",
+  "memo_id": "46799",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "1-for-200",
+      "answerable": true,
+      "evidence": "has announced a 1-for-200 reverse stock split",
+      "offsets": [
+        169,
+        214
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "cash_in_lieu": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Cash will be paid in lieu of fractional CHK shares.",
+      "offsets": [
+        466,
+        517
+      ]
+    },
+    "strike_changes": {
+      "value": false,
+      "answerable": true,
+      "evidence": "Strike Divisor: 1",
+      "offsets": [
+        627,
+        644
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "none",
+      "answerable": true,
+      "evidence": "Strike Divisor: 1",
+      "offsets": [
+        627,
+        644
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Multiplier: 100",
+      "offsets": [
+        645,
+        664
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "Contract\nMultiplier: 1",
+      "offsets": [
+        604,
+        626
+      ]
+    },
+    "new_option_symbol": {
+      "value": "CHK1",
+      "answerable": true,
+      "evidence": "Option Symbol: CHK changes to CHK1",
+      "offsets": [
+        569,
+        603
+      ]
+    },
+    "effective_date": {
+      "value": "2020-04-15",
+      "answerable": true,
+      "evidence": "Effective Date: April 15, 2020",
+      "offsets": [
+        538,
+        568
+      ]
+    }
+  },
+  "notes": "Reverse split. new_deliverable_shares UNKNOWN: the new deliverable is 'Cash in lieu of 0.5 fractional CHK Shares' only (no whole shares), which is not a plain number of shares. cash_in_lieu true (stated explicitly). Strike Divisor: 1 so strikes unchanged ('none').",
+  "annotators": [
+    "opus"
+  ],
+  "reconciled": false
+}

@@ -1,0 +1,92 @@
+{
+  "event_id": "E010",
+  "ticker": "HEI",
+  "event_type": "split_nonstandard",
+  "memo_id": "40901",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "5-for-4",
+      "answerable": true,
+      "evidence": "has announced a 5 for 4 stock split",
+      "offsets": [
+        161,
+        196
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 125,
+      "answerable": true,
+      "evidence": "New Deliverable\nPer Contract: 125 HEICO Corporation (HEI) Common Shares",
+      "offsets": [
+        645,
+        716
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike Divisor: 1.25",
+      "offsets": [
+        624,
+        644
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 1.25",
+      "answerable": true,
+      "evidence": "Strike Divisor: 1.25",
+      "offsets": [
+        624,
+        644
+      ]
+    },
+    "new_multiplier": {
+      "value": 125,
+      "answerable": true,
+      "evidence": "New Multiplier: 125",
+      "offsets": [
+        512,
+        531
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "Contract Multiplier: 1",
+      "offsets": [
+        601,
+        623
+      ]
+    },
+    "new_option_symbol": {
+      "value": "HEI1",
+      "answerable": true,
+      "evidence": "Option Symbol: HEI changes to HEI1",
+      "offsets": [
+        477,
+        511
+      ]
+    },
+    "effective_date": {
+      "value": "2017-04-19",
+      "answerable": true,
+      "evidence": "Effective Date: April 19, 2017",
+      "offsets": [
+        446,
+        476
+      ]
+    }
+  },
+  "notes": "[fable] cash_in_lieu UNKNOWN: the memo does not mention cash in lieu or fractional shares at all. Memo explicitly states 'Strike Divisor: 1.25' and lists reduced new strikes / says strikes will be adjusted using the strike divisor, so strike_changes=true and the divisor is recorded as stated, even though the guide's typical non-standard-split pattern says strikes are unchanged. Memo wins. | [opus] Non-standard split. The memo explicitly gives a strike divisor of 1.25 (with an old/new strike table) AND a new multiplier of 125 with an increased deliverable, so strike_changes=true even though the guide's typical non-standard pattern says strikes are unchanged; the memo wins. Contract Multiplier: 1. cash_in_lieu UNKNOWN: not mentioned.",
+  "annotators": [
+    "fable",
+    "opus"
+  ],
+  "reconciled": true
+}

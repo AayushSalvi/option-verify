@@ -1,0 +1,91 @@
+{
+  "event_id": "E018",
+  "ticker": "ODFL",
+  "event_type": "split_nonstandard",
+  "memo_id": "46589",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "3-for-2",
+      "answerable": true,
+      "evidence": "has announced a 3 for 2 stock split",
+      "offsets": [
+        191,
+        226
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 150,
+      "answerable": true,
+      "evidence": "New Deliverable\nPer Contract: 150 Old Dominion Freight Line, Inc. (ODFL) Common Shares",
+      "offsets": [
+        692,
+        778
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike Divisor: 1.50",
+      "offsets": [
+        671,
+        691
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 1.5",
+      "answerable": true,
+      "evidence": "Strike Divisor: 1.50",
+      "offsets": [
+        671,
+        691
+      ]
+    },
+    "new_multiplier": {
+      "value": 150,
+      "answerable": true,
+      "evidence": "New Multiplier: 150",
+      "offsets": [
+        559,
+        578
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "Contract Multiplier: 1",
+      "offsets": [
+        648,
+        670
+      ]
+    },
+    "new_option_symbol": {
+      "value": "ODFL1",
+      "answerable": true,
+      "evidence": "Option Symbol: ODFL changes to ODFL1",
+      "offsets": [
+        522,
+        558
+      ]
+    },
+    "effective_date": {
+      "value": "2020-03-25",
+      "answerable": true,
+      "evidence": "Effective Date: March 25, 2020",
+      "offsets": [
+        491,
+        521
+      ]
+    }
+  },
+  "notes": "cash_in_lieu UNKNOWN: the memo does not mention cash in lieu or fractional shares at all. Memo explicitly states 'Strike Divisor: 1.50' and lists reduced new strikes / says strikes will be adjusted using the strike divisor, so strike_changes=true and the divisor is recorded as stated, even though the guide's typical non-standard-split pattern says strikes are unchanged. Memo wins.",
+  "annotators": [
+    "fable"
+  ],
+  "reconciled": false
+}

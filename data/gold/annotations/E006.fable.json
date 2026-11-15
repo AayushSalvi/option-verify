@@ -1,0 +1,91 @@
+{
+  "event_id": "E006",
+  "ticker": "NKE",
+  "event_type": "split_standard",
+  "memo_id": "37971",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "2-for-1",
+      "answerable": true,
+      "evidence": "has announced a 2 for 1 stock split",
+      "offsets": [
+        132,
+        167
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Deliverable\nPer Contract: 100 NIKE, Inc. (NKE) Class B Common Shares",
+      "offsets": [
+        630,
+        702
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike Divisor: 2",
+      "offsets": [
+        612,
+        629
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 2",
+      "answerable": true,
+      "evidence": "Strike Divisor: 2",
+      "offsets": [
+        612,
+        629
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Multiplier: 100",
+      "offsets": [
+        500,
+        519
+      ]
+    },
+    "contracts_per_original": {
+      "value": 2,
+      "answerable": true,
+      "evidence": "Contract Multiplier: 2",
+      "offsets": [
+        589,
+        611
+      ]
+    },
+    "new_option_symbol": {
+      "value": "NKE",
+      "answerable": true,
+      "evidence": "Option Symbols: NKE remains NKE",
+      "offsets": [
+        450,
+        481
+      ]
+    },
+    "effective_date": {
+      "value": "2015-12-24",
+      "answerable": true,
+      "evidence": "Effective Date: December 24, 2015",
+      "offsets": [
+        416,
+        449
+      ]
+    }
+  },
+  "notes": "cash_in_lieu UNKNOWN: the memo does not mention cash in lieu or fractional shares at all.",
+  "annotators": [
+    "fable"
+  ],
+  "reconciled": false
+}

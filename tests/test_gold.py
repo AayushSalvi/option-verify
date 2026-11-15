@@ -163,6 +163,20 @@ def test_consistency_warnings_flag_unusual_labels():
     assert any("contradicts strike rule" in x for x in w)
 
 
+def test_nonstandard_split_pattern_matches_real_occ_memos():
+    # Real 2015-2025 memos: 3-for-2 -> strike divisor 1.5, deliverable 150, multiplier 150.
+    g = final_gold("E902")
+    f = g["fields"]
+    f["strike_changes"]["value"] = True
+    f["strike_divisor_or_reduction"]["value"] = "divide by 1.50"
+    f["new_multiplier"]["value"] = 150
+    assert consistency_warnings(EventGold.model_validate(g)) == []
+    # The (fictional) fixture memo uses the old convention: flagged, but only as warnings.
+    w = consistency_warnings(EventGold.model_validate(final_gold("E902")))
+    assert any("strike usually changes" in x for x in w)
+    assert any("multiplier usually equals 100 x ratio" in x for x in w)
+
+
 # --------------------------------------------------------------------------- canonical values
 
 
@@ -237,6 +251,23 @@ def test_merge_requires_resolution_then_produces_valid_gold(ws):
     assert gold.fields[FieldName.NEW_MULTIPLIER].value == 100
     assert gold.reconciled and gold.annotators == ["A", "B"]
     assert "memo says 100" in gold.notes
+
+
+def test_human_override_of_an_agreed_field(ws):
+    annotations = two_annotators(ws)  # A and B agree on everything
+    text = (ws / "text" / "F0001.txt").read_text(encoding="utf-8")
+    override = {"fields": {"cash_in_lieu": {"choose": "custom", "note": "reviewer decision",
+                                            "custom": {"value": UNKNOWN, "answerable": False}}}}
+    gold = merge_event(annotations["E901"], override, text)
+    assert "cash_in_lieu: overrode agreed answer with custom" in gold.notes
+    # Re-running the agreement keeps an override on a field that has no disagreement.
+    out = ws / "gold" / "reconcile"
+    out.mkdir()
+    (out / "E901.json").write_text(json.dumps(override), encoding="utf-8")
+    annotations = two_annotators(ws, new_multiplier=10)
+    write_reconcile_files(compare(annotations), annotations, out)
+    kept = json.loads((out / "E901.json").read_text(encoding="utf-8"))["fields"]
+    assert set(kept) == {"new_multiplier", "cash_in_lieu"}
 
 
 def test_merge_custom_answer_gets_offsets(ws):

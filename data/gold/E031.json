@@ -1,0 +1,92 @@
+{
+  "event_id": "E031",
+  "ticker": "WMT",
+  "event_type": "split_standard",
+  "memo_id": "54057",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "3-for-1",
+      "answerable": true,
+      "evidence": "has announced a 3 for 1 stock split",
+      "offsets": [
+        139,
+        174
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Deliverable\nPer Contract: 100 Walmart Inc. (WMT) Common Shares",
+      "offsets": [
+        649,
+        715
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike Divisor: 3.00",
+      "offsets": [
+        628,
+        648
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 3",
+      "answerable": true,
+      "evidence": "Strike Divisor: 3.00",
+      "offsets": [
+        628,
+        648
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Multiplier: 100",
+      "offsets": [
+        513,
+        532
+      ]
+    },
+    "contracts_per_original": {
+      "value": 3,
+      "answerable": true,
+      "evidence": "Contract Multiplier: 3.00",
+      "offsets": [
+        602,
+        627
+      ]
+    },
+    "new_option_symbol": {
+      "value": "WMT",
+      "answerable": true,
+      "evidence": "Option Symbols: WMT remains WMT",
+      "offsets": [
+        463,
+        494
+      ]
+    },
+    "effective_date": {
+      "value": "2024-02-26",
+      "answerable": true,
+      "evidence": "Effective Date: February 26, 2024",
+      "offsets": [
+        429,
+        462
+      ]
+    }
+  },
+  "notes": "[fable] cash_in_lieu UNKNOWN: the memo does not mention cash in lieu or fractional shares at all. | [opus] Standard forward split. cash_in_lieu UNKNOWN: memo does not mention cash in lieu. Classes WMT/2WMT; main class WMT.",
+  "annotators": [
+    "fable",
+    "opus"
+  ],
+  "reconciled": true
+}

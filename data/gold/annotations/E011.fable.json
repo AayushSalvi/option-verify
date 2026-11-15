@@ -1,0 +1,88 @@
+{
+  "event_id": "E011",
+  "ticker": "COST",
+  "event_type": "dividend_special",
+  "memo_id": "41087",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "new_deliverable_shares": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "DELIVERABLE PER\nCONTRACT: 100 Costco Wholesale Corporation (COST) Common Shares",
+      "offsets": [
+        746,
+        825
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike prices will be reduced by 7.00.",
+      "offsets": [
+        568,
+        606
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "reduce by 7",
+      "answerable": true,
+      "evidence": "Strike prices will be reduced by 7.00.",
+      "offsets": [
+        568,
+        606
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "NEW MULTIPLIER: 100",
+      "offsets": [
+        407,
+        426
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "CONTRACT\nMULTIPLIER: 1",
+      "offsets": [
+        530,
+        552
+      ]
+    },
+    "new_option_symbol": {
+      "value": "COST",
+      "answerable": true,
+      "evidence": "OPTION SYMBOL: COST remains COST",
+      "offsets": [
+        713,
+        745
+      ]
+    },
+    "effective_date": {
+      "value": "2017-05-08",
+      "answerable": true,
+      "evidence": "EFFECTIVE DATE: May 8, 2017",
+      "offsets": [
+        379,
+        406
+      ]
+    }
+  },
+  "notes": "cash_in_lieu UNKNOWN: the memo does not mention cash in lieu or fractional shares at all. adjustment_ratio UNKNOWN: cash dividend, no ratio.",
+  "annotators": [
+    "fable"
+  ],
+  "reconciled": false
+}

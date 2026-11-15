@@ -1,0 +1,79 @@
+{
+  "event_id": "E021",
+  "ticker": "PGR",
+  "event_type": "dividend_ordinary",
+  "memo_id": "48057",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "new_deliverable_shares": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": false,
+      "answerable": true,
+      "evidence": "WILL NOT BE ADJUSTED",
+      "offsets": [
+        456,
+        476
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "none",
+      "answerable": true,
+      "evidence": "WILL NOT BE ADJUSTED",
+      "offsets": [
+        456,
+        476
+      ]
+    },
+    "new_multiplier": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "contracts_per_original": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "new_option_symbol": {
+      "value": "PGR",
+      "answerable": true,
+      "evidence": "OPTION SYMBOLS: PGR/2PGR",
+      "offsets": [
+        100,
+        124
+      ]
+    },
+    "effective_date": {
+      "value": "2021-01-07",
+      "answerable": true,
+      "evidence": "has set January 7, 2021 as the ex-distribution date",
+      "offsets": [
+        238,
+        289
+      ]
+    }
+  },
+  "notes": "Ordinary dividend, memo says options WILL NOT BE ADJUSTED. No 'Effective Date' line: effective_date is the ex-distribution date stated in the memo (per guide). adjustment_ratio UNKNOWN (dividend, no ratio). new_deliverable_shares, new_multiplier, contracts_per_original and cash_in_lieu are UNKNOWN because the memo never mentions deliverable, multiplier, number of contracts or cash in lieu. strike_changes=false/'none' rests on the no-adjustment statement. new_option_symbol is the symbol in the header (options not adjusted); the memo has no explicit 'remains' line.",
+  "annotators": [
+    "fable"
+  ],
+  "reconciled": false
+}

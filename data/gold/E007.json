@@ -1,0 +1,83 @@
+{
+  "event_id": "E007",
+  "ticker": "SHO",
+  "event_type": "dividend_ordinary",
+  "memo_id": "38136",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "new_deliverable_shares": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": false,
+      "answerable": true,
+      "evidence": "WILL NOT BE ADJUSTED",
+      "offsets": [
+        698,
+        718
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "none",
+      "answerable": true,
+      "evidence": "WILL NOT BE ADJUSTED",
+      "offsets": [
+        698,
+        718
+      ]
+    },
+    "new_multiplier": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "SHO OPTIONS WILL NOT BE ADJUSTED FOR THE $1.26 DIVIDEND",
+      "offsets": [
+        686,
+        741
+      ]
+    },
+    "new_option_symbol": {
+      "value": "SHO",
+      "answerable": true,
+      "evidence": "OPTION SYMBOL: SHO",
+      "offsets": [
+        103,
+        121
+      ]
+    },
+    "effective_date": {
+      "value": "2015-12-29",
+      "answerable": true,
+      "evidence": "has set December 29, 2015 as the ex-distribution date",
+      "offsets": [
+        453,
+        506
+      ]
+    }
+  },
+  "notes": "contracts_per_original: Reviewer: 'WILL NOT BE ADJUSTED' fixes the contract count at 1, the same basis both annotators used for strike_changes=false; no outside knowledge needed. | contracts_per_original: resolved as opus | [fable] Ordinary dividend, memo says options WILL NOT BE ADJUSTED. No 'Effective Date' line: effective_date is the ex-distribution date stated in the memo (per guide). adjustment_ratio UNKNOWN (dividend, no ratio). new_deliverable_shares, new_multiplier, contracts_per_original and cash_in_lieu are UNKNOWN because the memo never mentions deliverable, multiplier, number of contracts or cash in lieu. strike_changes=false/'none' rests on the no-adjustment statement. new_option_symbol is the symbol in the header (options not adjusted); the memo has no explicit 'remains' line. | [opus] Ordinary dividend, NO ADJUSTMENT: memo states the options will not be adjusted. strike_changes=false / 'none' from that statement. contracts_per_original=1 and new_option_symbol (unchanged) are taken as direct consequences of 'will not be adjusted' (no change to the contract at all); a reviewer may prefer UNKNOWN for these two since the memo has no explicit contract-count or 'remains' line. new_deliverable_shares and new_multiplier UNKNOWN: memo never states a number. cash_in_lieu UNKNOWN: not mentioned. adjustment_ratio UNKNOWN: dividend. effective_date: memo has no Effective Date line (no adjustment), so per guide the stated ex-distribution date is used. $1.26 dividend payable in cash or shares (elective) was still deemed ordinary.",
+  "annotators": [
+    "fable",
+    "opus"
+  ],
+  "reconciled": true
+}

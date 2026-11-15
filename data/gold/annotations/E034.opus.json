@@ -1,0 +1,91 @@
+{
+  "event_id": "E034",
+  "ticker": "APG",
+  "event_type": "split_nonstandard",
+  "memo_id": "56604",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "3-for-2",
+      "answerable": true,
+      "evidence": "has announced a 3 for 2 stock split",
+      "offsets": [
+        170,
+        205
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 150,
+      "answerable": true,
+      "evidence": "Per Contract: 150 APi Group Corporation (APG) Common Shares",
+      "offsets": [
+        669,
+        728
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike Divisor: 1.50",
+      "offsets": [
+        632,
+        652
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 1.5",
+      "answerable": true,
+      "evidence": "Strike Divisor: 1.50",
+      "offsets": [
+        632,
+        652
+      ]
+    },
+    "new_multiplier": {
+      "value": 150,
+      "answerable": true,
+      "evidence": "New Multiplier: 150",
+      "offsets": [
+        520,
+        539
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "Contract Multiplier: 1",
+      "offsets": [
+        609,
+        631
+      ]
+    },
+    "new_option_symbol": {
+      "value": "APG1",
+      "answerable": true,
+      "evidence": "Option Symbol: APG changes to APG1",
+      "offsets": [
+        485,
+        519
+      ]
+    },
+    "effective_date": {
+      "value": "2025-07-01",
+      "answerable": true,
+      "evidence": "Effective Date: July 1, 2025",
+      "offsets": [
+        456,
+        484
+      ]
+    }
+  },
+  "notes": "Non-standard split. The memo explicitly gives a strike divisor of 1.50 (with an old/new strike table) AND a new multiplier of 150 with an increased deliverable, so strike_changes=true even though the guide's typical non-standard pattern says strikes are unchanged; the memo wins. Contract Multiplier: 1. cash_in_lieu UNKNOWN: not mentioned.",
+  "annotators": [
+    "opus"
+  ],
+  "reconciled": false
+}

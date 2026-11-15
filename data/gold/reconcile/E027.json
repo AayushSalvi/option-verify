@@ -1,0 +1,27 @@
+{
+  "event_id": "E027",
+  "fields": {
+    "contracts_per_original": {
+      "answers": {
+        "fable": {
+          "value": "UNKNOWN",
+          "answerable": false,
+          "evidence": null,
+          "offsets": null
+        },
+        "opus": {
+          "value": 1,
+          "answerable": true,
+          "evidence": "ARCH/1ARCH OPTIONS\nWILL NOT BE ADJUSTED",
+          "offsets": [
+            421,
+            460
+          ]
+        }
+      },
+      "choose": "opus",
+      "custom": null,
+      "note": "Reviewer: 'WILL NOT BE ADJUSTED' fixes the contract count at 1, the same basis both annotators used for strike_changes=false; no outside knowledge needed."
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "event_id": "E028",
+  "ticker": "AMZN",
+  "event_type": "split_standard",
+  "memo_id": "50496",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "20-for-1",
+      "answerable": true,
+      "evidence": "has announced a 20 for 1 stock split",
+      "offsets": [
+        147,
+        183
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Deliverable\nPer Contract: 100 Amazon.com, Inc. (AMZN) Common Shares",
+      "offsets": [
+        667,
+        738
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike Divisor: 20.00",
+      "offsets": [
+        645,
+        666
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 20",
+      "answerable": true,
+      "evidence": "Strike Divisor: 20.00",
+      "offsets": [
+        645,
+        666
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Multiplier: 100",
+      "offsets": [
+        529,
+        548
+      ]
+    },
+    "contracts_per_original": {
+      "value": 20,
+      "answerable": true,
+      "evidence": "Contract Multiplier: 20.00",
+      "offsets": [
+        618,
+        644
+      ]
+    },
+    "new_option_symbol": {
+      "value": "AMZN",
+      "answerable": true,
+      "evidence": "Option Symbol: AMZN remains AMZN",
+      "offsets": [
+        456,
+        488
+      ]
+    },
+    "effective_date": {
+      "value": "2022-06-06",
+      "answerable": true,
+      "evidence": "Effective Date: June 6, 2022",
+      "offsets": [
+        427,
+        455
+      ]
+    }
+  },
+  "notes": "cash_in_lieu UNKNOWN: the memo does not mention cash in lieu or fractional shares at all.",
+  "annotators": [
+    "fable"
+  ],
+  "reconciled": false
+}

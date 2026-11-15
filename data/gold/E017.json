@@ -1,0 +1,92 @@
+{
+  "event_id": "E017",
+  "ticker": "RAD",
+  "event_type": "split_reverse",
+  "memo_id": "44894",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "1-for-20",
+      "answerable": true,
+      "evidence": "has announced a 1-for-20 reverse stock split",
+      "offsets": [
+        151,
+        195
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 5,
+      "answerable": true,
+      "evidence": "New Deliverable\nPer Contract: 5 (New) Rite Aid Corporation (RAD) Common Shares",
+      "offsets": [
+        654,
+        732
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": false,
+      "answerable": true,
+      "evidence": "Strike Divisor: 1",
+      "offsets": [
+        547,
+        564
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "none",
+      "answerable": true,
+      "evidence": "Strike Divisor: 1",
+      "offsets": [
+        547,
+        564
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Multiplier: 100",
+      "offsets": [
+        565,
+        584
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "Contract\nMultiplier: 1",
+      "offsets": [
+        524,
+        546
+      ]
+    },
+    "new_option_symbol": {
+      "value": "RAD1",
+      "answerable": true,
+      "evidence": "Option Symbol: RAD changes to RAD1",
+      "offsets": [
+        489,
+        523
+      ]
+    },
+    "effective_date": {
+      "value": "2019-04-22",
+      "answerable": true,
+      "evidence": "Effective Date: April 22, 2019",
+      "offsets": [
+        458,
+        488
+      ]
+    }
+  },
+  "notes": "[fable] cash_in_lieu UNKNOWN: the memo does not mention cash in lieu or fractional shares at all. | [opus] Reverse split. Strike Divisor: 1 so strikes unchanged ('none'). cash_in_lieu UNKNOWN: memo does not mention cash in lieu (deliverable is a whole 5 new shares).",
+  "annotators": [
+    "fable",
+    "opus"
+  ],
+  "reconciled": true
+}

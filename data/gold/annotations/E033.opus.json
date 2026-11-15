@@ -1,0 +1,91 @@
+{
+  "event_id": "E033",
+  "ticker": "SPCE",
+  "event_type": "split_reverse",
+  "memo_id": "54726",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "1-for-20",
+      "answerable": true,
+      "evidence": "has announced a 1-for-20 reverse stock split",
+      "offsets": [
+        176,
+        220
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 5,
+      "answerable": true,
+      "evidence": "Per Contract: 5 (New) Virgin Galactic Holdings, Inc. (SPCE) Common Shares",
+      "offsets": [
+        706,
+        779
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": false,
+      "answerable": true,
+      "evidence": "Strike Divisor: 1",
+      "offsets": [
+        583,
+        600
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "none",
+      "answerable": true,
+      "evidence": "Strike Divisor: 1",
+      "offsets": [
+        583,
+        600
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Multiplier: 100",
+      "offsets": [
+        601,
+        620
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "Contract\nMultiplier: 1",
+      "offsets": [
+        560,
+        582
+      ]
+    },
+    "new_option_symbol": {
+      "value": "SPCE1",
+      "answerable": true,
+      "evidence": "Option Symbol: SPCE changes to SPCE1",
+      "offsets": [
+        523,
+        559
+      ]
+    },
+    "effective_date": {
+      "value": "2024-06-17",
+      "answerable": true,
+      "evidence": "Effective Date: June 17, 2024",
+      "offsets": [
+        493,
+        522
+      ]
+    }
+  },
+  "notes": "Reverse split. Strike Divisor: 1 so strikes unchanged ('none'). cash_in_lieu UNKNOWN: memo does not mention cash in lieu (deliverable is a whole 5 new shares).",
+  "annotators": [
+    "opus"
+  ],
+  "reconciled": false
+}

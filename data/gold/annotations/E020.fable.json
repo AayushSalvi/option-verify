@@ -1,0 +1,88 @@
+{
+  "event_id": "E020",
+  "ticker": "COST",
+  "event_type": "dividend_special",
+  "memo_id": "47876",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "new_deliverable_shares": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "DELIVERABLE PER\nCONTRACT: 100 Costco Wholesale Corporation (COST) Common Shares",
+      "offsets": [
+        789,
+        868
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike prices will be reduced by 10.00.",
+      "offsets": [
+        601,
+        640
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "reduce by 10",
+      "answerable": true,
+      "evidence": "Strike prices will be reduced by 10.00.",
+      "offsets": [
+        601,
+        640
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "NEW MULTIPLIER: 100",
+      "offsets": [
+        440,
+        459
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "CONTRACT\nMULTIPLIER: 1",
+      "offsets": [
+        563,
+        585
+      ]
+    },
+    "new_option_symbol": {
+      "value": "COST",
+      "answerable": true,
+      "evidence": "OPTION SYMBOLS: COST remains COST",
+      "offsets": [
+        735,
+        768
+      ]
+    },
+    "effective_date": {
+      "value": "2020-12-01",
+      "answerable": true,
+      "evidence": "EFFECTIVE DATE: December 1, 2020",
+      "offsets": [
+        407,
+        439
+      ]
+    }
+  },
+  "notes": "cash_in_lieu UNKNOWN: the memo does not mention cash in lieu or fractional shares at all. adjustment_ratio UNKNOWN: cash dividend, no ratio.",
+  "annotators": [
+    "fable"
+  ],
+  "reconciled": false
+}

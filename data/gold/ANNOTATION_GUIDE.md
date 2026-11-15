@@ -38,7 +38,7 @@ Check your work (fills offsets, then validates every file of yours):
 | Field | Type | Where it usually is | Value |
 |---|---|---|---|
 | `adjustment_ratio` | string | First paragraph or subject: "announced a 10 for 1 stock split", "1-for-200 reverse stock split" | `"A-for-B"` exactly as the split ratio, e.g. `"10-for-1"`, `"3-for-2"`, `"1-for-200"`. Dividends have no ratio: `UNKNOWN`. |
-| `new_deliverable_shares` | number | "New Deliverable Per Contract: 100 ... Common Shares" | Number of underlying shares one adjusted contract delivers. If the deliverable is not a plain number of shares (e.g. only cash in lieu, or shares plus cash), use `UNKNOWN` and explain in notes. |
+| `new_deliverable_shares` | number | "New Deliverable Per Contract: 100 ... Common Shares" | Number of underlying shares one adjusted contract delivers. If it is shares plus cash in lieu (e.g. "1) 12 (New) ... Shares 2) Cash in lieu of 0.5 ..."), give the stated share count (12). If it is cash only, or not stated, use `UNKNOWN` and explain in notes. |
 | `cash_in_lieu` | true/false | "Cash will be paid in lieu of fractional ... shares" | `true` if the memo says cash is paid in lieu of fractional shares; `false` only if it explicitly says no cash in lieu; otherwise `UNKNOWN`. |
 | `strike_changes` | true/false | "Strike Divisor: 10.00", "Strike prices will be reduced by $X", "WILL NOT BE ADJUSTED" | `true` if strike prices change; `false` if the memo shows they don't (strike divisor 1, "no change", no adjustment). |
 | `strike_divisor_or_reduction` | string | Same lines as above | `"divide by N"` (from "Strike Divisor: N", N not 1), `"reduce by X"` (dollar amount per share), or `"none"` (unchanged). Write numbers plainly: `"divide by 10"`, `"reduce by 1.5"`. |
@@ -50,10 +50,15 @@ Check your work (fills offsets, then validates every file of yours):
 ## Event-type reminders (typical cases; the memo still wins)
 
 - **Standard split (N-for-1):** contracts × N, strike ÷ N, deliverable stays 100, multiplier 100.
-- **Non-standard split (3-for-2):** contracts and strike unchanged; deliverable 100 × ratio (150); new symbol.
+- **Non-standard split (3-for-2):** contracts unchanged; strike ÷ ratio ("Strike Divisor: 1.5");
+  deliverable **and** multiplier 100 × ratio (150 and 150). This is what every 2015-2025 memo in
+  our set says; older descriptions claiming "strike unchanged" are outdated.
 - **Reverse split (1-for-N):** contracts and strike unchanged; deliverable 100 ÷ N, often with cash in lieu; new symbol.
 - **Special dividend:** strike reduced by the dividend amount; deliverable and multiplier unchanged.
-- **Ordinary dividend (no adjustment):** nothing changes. Fields the memo doesn't mention are `UNKNOWN`.
+- **Ordinary dividend (no adjustment):** nothing changes. "Options will not be adjusted" supports
+  `strike_changes: false`, strike rule `"none"`, and `contracts_per_original: 1` (before/after
+  facts). Values that need outside knowledge (deliverable 100, multiplier 100) are `UNKNOWN`
+  unless the memo states them.
 
 The validator warns when a label departs from these patterns. A warning is a prompt to re-read
 the memo, not an error: if the memo really says something unusual, keep it and add a note.
