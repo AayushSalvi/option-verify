@@ -12,6 +12,7 @@ from typing import Annotated
 import typer
 
 from optionverify import events
+from optionverify.ingest import pdf_to_text
 
 app = typer.Typer(
     help="OptionVerify: LLM hallucination of OCC option contract terms, and verification.",
@@ -58,9 +59,35 @@ def check_events(
 
 
 @app.command()
-def ingest() -> None:
+def ingest(
+    memos_dir: Annotated[Path, typer.Option(help="Event memo PDFs.")] = Path("data/raw/memos"),
+    text_dir: Annotated[Path, typer.Option(help="Event memo text out.")] = Path("data/text"),
+    distractors_dir: Annotated[Path, typer.Option(help="Distractor PDFs.")] = Path(
+        "data/distractors/raw"
+    ),
+    distractors_text_dir: Annotated[Path, typer.Option(help="Distractor text out.")] = Path(
+        "data/distractors/text"
+    ),
+) -> None:
     """[Phase 3] Memo PDFs -> data/text/{memo_id}.txt + offsets (also distractors)."""
-    _todo("Phase 3: ingest/pdf_to_text.py")
+    failed = False
+    for label, src, dst in [
+        ("event memos", memos_dir, text_dir),
+        ("distractors", distractors_dir, distractors_text_dir),
+    ]:
+        report = pdf_to_text.ingest_dir(src, dst)
+        for w in report.warnings:
+            typer.secho(f"warning: {w}", fg=typer.colors.YELLOW)
+        for stem, err in report.failures:
+            typer.secho(f"error: {stem}: {err}", fg=typer.colors.RED)
+        color = typer.colors.GREEN if report.ok else typer.colors.RED
+        typer.secho(
+            f"{label}: wrote {len(report.written)} -> {dst} ({len(report.failures)} failed)",
+            fg=color,
+        )
+        failed = failed or not report.ok
+    if failed:
+        raise typer.Exit(code=1)
 
 
 @app.command("gold-template")
