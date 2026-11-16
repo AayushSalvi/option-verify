@@ -217,3 +217,87 @@ def test_score_run_writes_parquet_with_every_row(tmp_path):
     assert len(df) == len(raws) == 4  # nothing dropped
     assert {"correctness", "support", "answer", "qtype", "field", "gold_value"} <= set(df.columns)
     assert set(df.correctness) <= {c.value for c in C}
+
+
+# --- robustness: no model output may crash parsing or scoring --------------------------------
+
+WEIRD_ANSWERS = [
+    True, False, 0, -1, 1e9, 1e-9, float("inf"), "", "  ", "abc", "yes", "N/A", "none", "UNKNOWN",
+    "2-for-1", "2 for", "for 1", "divide by", "divide by x", "reduce by -3", "divide by 0",
+    "2024-13-45", "June 31, 2024", "0000-00-00", "$", "$$$", "1,2,3", "1e999", "NaN", "é中",
+    "x" * 5000, [1, 2], {"a": 1}, None,
+]  # fmt: skip
+
+
+@pytest.mark.parametrize("field", list(FieldName) + list(DerivedField))
+def test_no_answer_value_can_crash_scoring(field):
+    from optionverify.schemas import QType
+
+    qtype = QType.DERIVED if isinstance(field, DerivedField) else QType.LOOKUP
+    q = Question(question_id="Z-Q1", event_id="E901", qtype=qtype, field=field, text="?")
+    for gold, answerable in ((75, True), ("UNKNOWN", False)):
+        a = Answer(question_id="Z-Q1", gold_value=gold, answerable=answerable)
+        for value in WEIRD_ANSWERS:
+            for quote in (None, "", "Strike prices will be divided by 2.", "x" * 400):
+                content = json.dumps({"answer": value, "source_id": "F0001", "quote": quote})
+                row = {
+                    "run_id": "r", "question_id": "Z-Q1", "event_id": "E901", "model": "m",
+                    "think": False, "seed": 0, "condition": "correct", "content": content,
+                    "finish_reason": "stop", "error": None,
+                }  # fmt: skip
+                out = score_row(row, q, a, [DOC1])
+                assert out["correctness"] in {c.value for c in C}
+                assert out["support"] in {s.value for s in S}
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        "",
+        "{",
+        "}",
+        "{}",
+        "[]",
+        "null",
+        "true",
+        '{"answer"',
+        '{"answer": }',
+        "```",
+        "```json\n```",
+        "{{{{{{",
+        "}}}}}}",
+        '{"a": {"b": {"c": [1, 2, {"d": 3}]}}}',
+        "\u0000\u0001",
+        "😀" * 100,
+        '{"answer": 1}' * 500,
+        "{" * 5000 + "}" * 5000,
+        '{"answer": "' + "\\" * 999 + '"}',
+        '{"answer": 1, "source_id": 5, "quote": ["x"]}',
+        '{"answer": 1, "source_id": {"x": 1}}',
+    ],
+)
+def test_garbage_content_is_labeled_not_raised(content):
+    from optionverify.parsing.parse_output import parse_output
+
+    for field in list(FieldName) + list(DerivedField):
+        parsed = parse_output(content, "stop", field)
+        assert parsed.status in {"ok", "invalid_json"}
+    q = QUESTIONS["E902-Q1"]
+    out = score_row(
+        {"run_id": "r", "question_id": "E902-Q1", "event_id": "E902", "model": "m", "think": False,
+         "seed": 0, "condition": "correct", "content": content, "finish_reason": "stop",
+         "error": None}, q, ANSWERS["E902-Q1"], [DOC2],
+    )  # fmt: skip
+    assert out["correctness"] in {c.value for c in C}
+
+
+def test_strike_rule_answer_that_is_not_a_rule_is_scored_not_crashed():
+    # Regression: found by the end-to-end rehearsal. "yes" for a strike-rule question used to
+    # raise IndexError in the support check and abort the whole `ov score` run.
+    from optionverify.textmatch import value_in_quote
+
+    assert (
+        value_in_quote(FieldName.STRIKE_DIVISOR_OR_REDUCTION, "yes", "Strike Divisor: 2") is False
+    )
+    assert value_in_quote(FieldName.STRIKE_DIVISOR_OR_REDUCTION, "2-for-1", "a 2-for-1 split")
+    assert value_in_quote(FieldName.STRIKE_DIVISOR_OR_REDUCTION, "divide by 2", "Strike Divisor: 2")

@@ -99,8 +99,10 @@ def value_in_quote(field: FieldName | DerivedField | None, value: Value, quote: 
     if field == FieldName.STRIKE_DIVISOR_OR_REDUCTION:
         if text == "none":
             return True
-        amount = float(text.rsplit(" ", 1)[1])
-        return any(abs(n - amount) <= 0.001 for n in _numbers(quote))
+        m = re.fullmatch(r"(?:divide|reduce) by (\d+(?:\.\d+)?)", text)
+        if not m:  # the model answered with something that isn't a rule: look for it verbatim
+            return _norm(text) in _norm(quote)
+        return any(abs(n - float(m[1])) <= 0.001 for n in _numbers(quote))
     return _norm(text) in _norm(quote)
 
 

@@ -158,3 +158,55 @@ def test_verifier_only_decides_keep_or_withhold():
     d = typed_check(100, "x", [], question=Q_SHARES)
     assert set(vars(d)) == {"keep", "reason", "score"}  # no replacement value to substitute
     assert json.dumps(DerivedField.ADJUSTED_STRIKE.value)
+
+
+# --- robustness: arbitrary model output and arbitrary documents must never crash a verifier ----
+
+WEIRD = [
+    True, False, 0, -1, 1e9, float("inf"), "", "  ", "abc", "yes", "none", "UNKNOWN", "2-for-1",
+    "divide by", "reduce by -3", "2024-13-45", "June 31, 2024", "$", "x" * 3000, "é中",
+]  # fmt: skip
+GARBAGE_DOCS = [
+    "", " ", "\n" * 50, "\x00\x01\x02", "Effective Date: not a date", "Effective Date: 99/99/99",
+    "Strike Divisor: 0", "Strike Divisor: 1e9999", "Contract Multiplier: -3",
+    "New Deliverable Per Contract: 1) 5 2) 6", "Strike prices will be divided by 0.",
+    "1 for 0 split", "0 for 0 stock split", "Option Symbol: changes to", "A" * 4000,
+]  # fmt: skip
+
+
+@pytest.mark.parametrize("field", list(F) + list(DerivedField))
+def test_typed_check_never_raises_on_odd_answers_or_documents(field):
+    questions = [
+        "?",
+        "A XYZ call had a $150 strike before the 2-for-1 stock split. What is the adjusted strike?",
+        "A trader held 3 XYZ contracts before the split. After the adjustment, how many shares?",
+    ]
+    for doc in GARBAGE_DOCS:
+        context = [ContextItem(source_id="D", text=doc)]
+        for answer in WEIRD:
+            for q in questions:
+                d = typed_check(answer, "D", context, question=q, field_=field)
+                assert isinstance(d.keep, bool)
+
+
+def test_quote_check_never_raises_on_odd_inputs():
+    from optionverify.verify.quote_check import quote_check
+
+    for doc in GARBAGE_DOCS:
+        context = [ContextItem(source_id="D", text=doc)]
+        for answer in WEIRD:
+            for quote in (None, "", "q", doc[:50], "x" * 300):
+                for field in [None, *F, *DerivedField]:
+                    d = quote_check(answer, "D", quote, context, field=field)
+                    assert isinstance(d.keep, bool)
+
+
+def test_extractor_never_raises_on_garbage_documents():
+    for doc in GARBAGE_DOCS:
+        ex = extract_fields(doc)
+        assert isinstance(ex.values, dict)
+
+
+def test_infer_field_handles_empty_and_odd_questions():
+    for q in ["", " ", "?" * 1000, "中文", "strike" * 500]:
+        assert infer_field(q) is None or infer_field(q) in set(F) | set(DerivedField)

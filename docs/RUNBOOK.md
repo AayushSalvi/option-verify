@@ -1,0 +1,102 @@
+# Runbook: from a GPU to E1 / E3 results
+
+Everything below the "Server" step has been rehearsed end to end against a fake vLLM server
+(`uv run pytest tests/test_end_to_end.py`), over real HTTP, on the real data. What the rehearsal
+cannot tell you is how a real model scores. Run all commands from the repo root.
+
+## 0. Once per machine
+
+```bash
+git pull
+uv sync --extra agent          # core deps + LangGraph (agent only); plain `uv sync` skips it
+uv run pytest -q               # expect everything green before touching a GPU
+```
+
+## 1. Server (on the GPU machine)
+
+vLLM needs compute capability >= 7.0 (A100 / H100 are fine; a GTX 1080 Ti is not).
+
+```bash
+scripts/serve_8b.sh                            # Qwen3-8B on :8000, bf16 on 24 GB+
+MODEL=Qwen/Qwen3-8B-AWQ scripts/serve_8b.sh    # only if the GPU has < ~20 GB free
+TP=2 scripts/serve_32b.sh                      # Qwen3-32B on :8001, 2 GPUs (or 1x80 GB, tight)
+```
+
+Edit `configs/models.yaml`: replace `GPU_HOST` in each `base_url`, and make `name:` equal the
+checkpoint you actually serve (`name` is part of every cache key, so a quantized run can never
+be mistaken for a bf16 one). If 32B is not available, delete `qwen3-32b` from
+`models:` in `configs/e1.yaml` and say so in the write-up.
+
+## 2. Go / no-go
+
+```bash
+uv run python scripts/preflight.py --models-used qwen3-8b          # add ,qwen3-32b if used
+uv run python scripts/smoke_test.py --model qwen3-8b               # PASS = reasoning empty off, non-empty on
+uv run python scripts/check_tool_calling.py --model qwen3-8b --trials 10   # agent go/no-go
+```
+
+Stop here if any of these fail. Paste the output to whoever is debugging.
+
+## 3. E1 pilot on dev (8B, 1 seed), then score
+
+Make a one-seed copy of the config so the pilot does not use the full grid:
+
+```bash
+sed 's/seeds: \[0, 1, 2\]/seeds: [0]/; s/models: \[qwen3-8b, qwen3-32b\]/models: [qwen3-8b]/' \
+  configs/e1.yaml > configs/e1_pilot.yaml
+uv run ov run --config configs/e1_pilot.yaml --split dev --limit 5     # 5 questions: sanity
+uv run ov run --config configs/e1_pilot.yaml --split dev               # full dev pilot
+uv run ov score --run runs/e1/<run_id>                                 # -> scored.parquet
+```
+
+Then read about 20 outputs per cell by hand (`raw.jsonl`, `scored.parquet`) and fix the prompt,
+parser or normalization if the labels are wrong. Target: < 5% scorer mistakes. **Tune on dev
+only.** Reruns are free: finished requests come from the disk cache (`runs/cache/`).
+
+## 4. Freeze, then the full E1 run on test
+
+```bash
+git tag freeze-v1 && git push origin freeze-v1      # prompts, parser, scorer, verifier rules frozen
+uv run ov run --config configs/e1.yaml --split test
+uv run ov score --run runs/e1/<run_id>
+```
+
+Up to ~5,800 requests for the full grid (3 seeds, 2 models); thinking-mode requests are long.
+The run is resumable: if it dies, rerun the same command.
+
+## 5. E3 (no GPU needed)
+
+```bash
+uv run ov verify --run runs/e1/<run_id>             # V0/V1/V2 verdicts -> verdicts.parquet
+uv run ov e3-report --run runs/e1/<run_id>          # results/tables/e3_*.csv
+```
+
+## 6. Agent extension (optional)
+
+```bash
+uv run ov run-agent --split dev --model qwen3-8b --seeds 0 --limit 20   # tiny first
+uv run ov run-agent --split dev --model qwen3-8b --seeds 0
+uv run ov score --run runs/agent/<run_id>
+uv run ov agent-report --agent runs/agent/<run_id> --baseline runs/e1/<e1_run_id> \
+    --baseline-condition correct+4
+```
+
+## 7. What is NOT runnable yet
+
+| Piece | State |
+|---|---|
+| E2 run + closed-book probe | Counterfactual memos exist (`data/counterfactual/`, `ov make-counterfactuals`), but `ov run` only runs E1. The E2 grid, probe and adoption labels still need building. |
+| E4 prompts | `ov run` only runs E1. |
+| `ov analyze` (figures) | Stub. Metrics and CIs exist as tables (`e3-report`, `agent-report`); the plotting code does not. |
+| V3 MiniCheck | Optional, not started. |
+
+## Troubleshooting
+
+| Symptom | Likely cause |
+|---|---|
+| `preflight`: server serves X, config expects Y | `name:` in `configs/models.yaml` differs from the served checkpoint |
+| `ov run` rows all have `error` | server down / wrong port; fix and rerun (errors are retried, successes are cached) |
+| many `truncated` in thinking mode | hit `max_tokens` (8192); report it, do not raise the limit mid-experiment |
+| `reasoning_content` empty with thinking on | vLLM started without `--reasoning-parser qwen3` (older vLLM: `deepseek_r1`) |
+| `ov run-agent` tool calls missing | server not started with `--enable-auto-tool-choice --tool-call-parser hermes` |
+| `Disk quota exceeded` | `pip cache purge`; keep model files out of $HOME |

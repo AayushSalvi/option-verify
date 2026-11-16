@@ -26,6 +26,8 @@ uv run ov --help        # lists every pipeline command, tagged with its phase
 
 vLLM runs on the GPU server, not locally (Phase 8).
 
+> **Running on a GPU?** See [`docs/RUNBOOK.md`](docs/RUNBOOK.md) for the exact command order.
+
 ## How the pipeline fits together
 
 ```
