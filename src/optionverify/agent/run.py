@@ -44,6 +44,9 @@ def run_agent(
         "status": state["status"],
         "reason": state["reason"],
         "steps": state["steps"],
-        "tool_calls": [{"name": t["name"], "arguments": t["arguments"]} for t in state["tool_log"]],
+        "tool_calls": [
+            {"name": t["name"], "arguments": t["arguments"], "result": t["result"]}
+            for t in state["tool_log"]
+        ],
         "context_source_ids": [d.source_id for d in state["docs"]],
     }

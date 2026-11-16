@@ -15,6 +15,7 @@ from typing import Any
 
 import pandas as pd
 
+from optionverify.contexts.build import load_corpus
 from optionverify.parsing.parse_output import ParsedAnswer, parse_output
 from optionverify.schemas import (
     UNKNOWN,
@@ -110,6 +111,12 @@ def score_row(
         completion_tokens=row.get("completion_tokens"),
         reasoning_tokens=row.get("reasoning_tokens"),
     )
+    if "status" in row:  # agent rows carry their own trace summary
+        out.update(
+            agent_status=row["status"],
+            agent_steps=row.get("steps"),
+            tool_calls_json=json.dumps(row.get("tool_calls", [])),
+        )
     return out
 
 
@@ -132,17 +139,26 @@ def score_run(run_dir: Path, data_dir: Path = Path("data")) -> Path:
         r["question_id"]: Answer.model_validate(r)
         for r in _read_jsonl(data_dir / "questions" / "answers.jsonl")
     }
+    contexts_path = data_dir / "contexts" / f"{exp}.jsonl"
     contexts = {
         (r["question_id"], r["condition"]): [ContextItem.model_validate(i) for i in r["items"]]
-        for r in _read_jsonl(data_dir / "contexts" / f"{exp}.jsonl")
+        for r in (_read_jsonl(contexts_path) if contexts_path.exists() else [])
     }
+    memo_texts: dict[str, str] | None = None  # loaded only if an agent row needs it
+
+    def context_for(raw: dict[str, Any]) -> list[ContextItem]:
+        nonlocal memo_texts
+        key = (raw["question_id"], raw["condition"])
+        if key in contexts:
+            return contexts[key]
+        if "context_source_ids" not in raw:  # E1 rows must match a built context
+            raise KeyError(f"no context built for {key}")
+        if memo_texts is None:
+            memo_texts = load_corpus(data_dir).texts
+        return [ContextItem(source_id=i, text=memo_texts[i]) for i in raw["context_source_ids"]]
+
     rows = [
-        score_row(
-            raw,
-            questions[raw["question_id"]],
-            answers[raw["question_id"]],
-            contexts[(raw["question_id"], raw["condition"])],
-        )
+        score_row(raw, questions[raw["question_id"]], answers[raw["question_id"]], context_for(raw))
         for raw in _read_jsonl(run_dir / "raw.jsonl")
     ]
     out = run_dir / "scored.parquet"

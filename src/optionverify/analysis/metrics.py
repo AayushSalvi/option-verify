@@ -80,11 +80,16 @@ METRICS: dict[str, RatioMetric] = {
 
 
 def event_counts(df: pd.DataFrame, metric: RatioMetric, cluster: str = "event_id") -> pd.DataFrame:
-    """Per-cluster numerator and denominator counts (one row per event)."""
-    num = metric.num(df).astype(int)
-    den = metric.den(df).astype(int)
-    # The numerator only counts rows that are also in the denominator.
-    counts = pd.DataFrame({cluster: df[cluster], "num": num * den, "den": den})
+    """Per-cluster numerator and denominator counts (one row per event).
+
+    Boolean masks count rows (the numerator only counts rows also in the denominator);
+    numeric columns are summed, for count-valued metrics such as tool calls per question."""
+    num, den = metric.num(df), metric.den(df)
+    if num.dtype == bool:
+        num = num & den.astype(bool)
+    counts = pd.DataFrame(
+        {cluster: df[cluster], "num": num.astype(float), "den": den.astype(float)}
+    )
     return counts.groupby(cluster, sort=True).sum()
 
 

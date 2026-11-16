@@ -11,6 +11,7 @@ from typing import Annotated
 
 import typer
 
+from optionverify import config as config_mod
 from optionverify import events, schemas
 from optionverify.contexts import build as contexts_build
 from optionverify.gold import agreement as gold_agreement_mod
@@ -288,6 +289,69 @@ def run(
     )
     if summary["errors"]:
         raise typer.Exit(code=1)
+
+
+@app.command("run-agent")
+def run_agent_cmd(
+    split: Annotated[str, typer.Option(help="dev or test (test only after freeze).")] = "dev",
+    model: Annotated[str, typer.Option(help="Key in configs/models.yaml.")] = "qwen3-8b",
+    models: Annotated[Path, typer.Option(help="Model endpoints and decoding.")] = Path(
+        "configs/models.yaml"
+    ),
+    think: Annotated[bool, typer.Option(help="Enable thinking.")] = False,
+    seeds: Annotated[str, typer.Option(help="Comma-separated seeds.")] = "0",
+    limit: Annotated[int | None, typer.Option(help="Only the first N questions.")] = None,
+    concurrency: Annotated[int, typer.Option(help="Parallel questions.")] = 4,
+) -> None:
+    """[Agent] Run the tool-using agent over a split -> runs/agent/{run_id}/raw.jsonl."""
+    from optionverify.agent import eval as agent_eval  # needs: uv sync --extra agent
+    from optionverify.agent.graph import load_system_prompt
+    from optionverify.agent.llm import OpenAIChatLLM
+    from optionverify.agent.run import make_toolbox
+
+    cfg = config_mod.load_models_config(models)
+    ep = cfg.models[model]
+    split_map = json.loads(Path("data/splits.json").read_text(encoding="utf-8"))
+    qs = [
+        q for q in inference_run.read_questions(Path("data/questions/questions.jsonl"))
+        if split_map[q.event_id] == split
+    ]  # fmt: skip
+    seed_list = [int(s) for s in seeds.split(",")]
+    summary = agent_eval.run_agent_eval(
+        qs,
+        lambda seed: OpenAIChatLLM(ep.base_url, ep.name, cfg.decoding_for(think), think, seed),
+        make_toolbox(),
+        model_key=model, think=think, seeds=seed_list, split=split,
+        system_prompt=load_system_prompt(), limit=limit, concurrency=concurrency,
+    )  # fmt: skip
+    typer.secho(
+        f"run-agent {summary['run_id']}: {summary['total']} rows ({summary['new']} new, "
+        f"{summary['errors']} errors) {summary['statuses']} -> {summary['path']}",
+        fg=typer.colors.RED if summary["errors"] else typer.colors.GREEN,
+    )
+
+
+@app.command("agent-report")
+def agent_report(
+    agent: Annotated[Path, typer.Option(help="Scored agent run, runs/agent/<id>.")],
+    baseline: Annotated[Path | None, typer.Option(help="Scored E1 run to compare to.")] = None,
+    baseline_condition: Annotated[str, typer.Option()] = "correct+4",
+    baseline_model: Annotated[str | None, typer.Option()] = None,
+    baseline_think: Annotated[bool | None, typer.Option()] = None,
+    out_dir: Annotated[Path, typer.Option()] = Path("results/tables"),
+) -> None:
+    """[Agent] Tool-use metrics and risk-coverage comparison vs. single-pass E1."""
+    import pandas as pd
+
+    from optionverify.analysis import agent_report as report
+
+    base = None
+    if baseline is not None:
+        base = report.load_baseline(baseline, baseline_condition, baseline_model, baseline_think)
+    tables = report.build_report(pd.read_parquet(agent / "scored.parquet"), base)
+    for p in report.write_report(tables, out_dir):
+        typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
+    typer.echo(tables["operating_points"].round(3).to_string(index=False))
 
 
 @app.command()
