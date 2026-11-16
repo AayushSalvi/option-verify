@@ -110,13 +110,14 @@ def is_supported(
     source_id: str | None,
     quote: str | None,
     context: list[ContextItem],
+    threshold: float = THRESHOLD,
 ) -> bool:
     """Full support check. Derived answers (a computed strike, say) are never printed in a
     memo, so for them the quote only has to support the rule: the value check is skipped."""
     if not source_id or not quote:
         return False
     doc = next((d for d in context if d.source_id == source_id), None)
-    if doc is None or not quote_in_document(quote, doc.text):
+    if doc is None or not quote_in_document(quote, doc.text, threshold):
         return False
     if isinstance(field, DerivedField):
         return True

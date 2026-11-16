@@ -13,7 +13,7 @@ from collections.abc import Collection
 from dataclasses import dataclass
 
 from optionverify.schemas import UNKNOWN, ContextItem, DerivedField, FieldName, Value
-from optionverify.textmatch import is_supported, quote_in_document
+from optionverify.textmatch import THRESHOLD, is_supported, quote_in_document
 
 
 @dataclass(frozen=True)
@@ -31,6 +31,7 @@ def quote_check(
     *,
     field: FieldName | DerivedField | None = None,
     computed_values: Collection[Value] = (),
+    threshold: float = THRESHOLD,
 ) -> VerifierDecision:
     """V1. `computed_values` are results a calculator tool returned in this run: such a value
     never appears verbatim in a memo, so only the quote itself has to be real."""
@@ -41,10 +42,10 @@ def quote_check(
     doc = next((d for d in context if d.source_id == source_id), None)
     if doc is None:
         return VerifierDecision(False, f"source {source_id} was not in context")
-    if not quote_in_document(quote, doc.text):
+    if not quote_in_document(quote, doc.text, threshold):
         return VerifierDecision(False, "quote not found in cited document")
     if any(answer == v and type(answer) is type(v) for v in computed_values):
         return VerifierDecision(True, "computed value; quote verified")
-    if not is_supported(field, answer, source_id, quote, context):
+    if not is_supported(field, answer, source_id, quote, context, threshold):
         return VerifierDecision(False, "answer value not in quote")
     return VerifierDecision(True, "supported")

@@ -365,9 +365,37 @@ def score(
 
 
 @app.command()
-def verify(run_dir: RunOpt) -> None:
-    """[Phase 14] Apply E3 verifiers (V0/V1/V2) to cached E1 outputs."""
-    _todo("Phase 14: verify/")
+def verify(
+    run_dir: RunOpt,
+    config: Annotated[Path, typer.Option(help="E3 config.")] = Path("configs/e3.yaml"),
+    data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
+) -> None:
+    """[Phase 14] Apply E3 verifiers (V0/V1/V2) to cached E1 outputs -> verdicts.parquet."""
+    from optionverify.verify import run as verify_run
+
+    cfg = config_mod.load_experiment_config(config)
+    out = verify_run.verify_run(
+        run_dir,
+        verifiers=list(cfg.verifiers),
+        conditions=[e.value for e in cfg.evidence],
+        quote_match_threshold=cfg.quote_match_threshold,
+        data_dir=data_dir,
+    )
+    typer.secho(f"verify OK -> {out}", fg=typer.colors.GREEN)
+
+
+@app.command("e3-report")
+def e3_report(
+    run_dir: RunOpt,
+    out_dir: Annotated[Path, typer.Option()] = Path("results/tables"),
+) -> None:
+    """[Phase 14] E3 tables with event-clustered CIs (run `ov verify` and `ov score` first)."""
+    from optionverify.analysis import e3_report as report
+
+    tables = report.build_tables(report.load_verified(run_dir))
+    for p in report.write_tables(tables, out_dir):
+        typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
+    typer.echo(tables["operating"].round(3).to_string(index=False))
 
 
 @app.command()
