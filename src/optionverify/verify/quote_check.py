@@ -20,6 +20,7 @@ from optionverify.textmatch import is_supported, quote_in_document
 class VerifierDecision:
     keep: bool
     reason: str
+    score: float | None = None  # V2 reports 1.0 (matches memo) or 0.0
 
 
 def quote_check(
