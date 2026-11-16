@@ -16,6 +16,7 @@ from optionverify.gold import agreement as gold_agreement_mod
 from optionverify.gold import merge as gold_merge_mod
 from optionverify.gold import validate as gold_validate
 from optionverify.ingest import pdf_to_text
+from optionverify.questions import generate as questions_generate
 
 app = typer.Typer(
     help="OptionVerify: LLM hallucination of OCC option contract terms, and verification.",
@@ -48,8 +49,7 @@ def check_events(
         typer.secho(f"error: {e}", fg=typer.colors.RED)
     if not report.ok:
         typer.secho(
-            f"check-events FAILED: {len(report.errors)} error(s); "
-            f"{len(report.events)} rows parsed",
+            f"check-events FAILED: {len(report.errors)} error(s); {len(report.events)} rows parsed",
             fg=typer.colors.RED,
         )
         raise typer.Exit(code=1)
@@ -132,8 +132,10 @@ def gold_template(
         template = gold_merge_mod.make_template(event, annotator)
         path.write_text(json.dumps(template, indent=2) + "\n", encoding="utf-8", newline="\n")
         written += 1
-    typer.secho(f"wrote {written} template(s) to {ann_dir}; kept {kept} existing (use --force)",
-                fg=typer.colors.GREEN)
+    typer.secho(
+        f"wrote {written} template(s) to {ann_dir}; kept {kept} existing (use --force)",
+        fg=typer.colors.GREEN,
+    )
 
 
 @app.command("validate-gold")
@@ -147,8 +149,12 @@ def validate_gold(
 ) -> None:
     """[Phase 4] Check gold JSON: schema, evidence is an exact memo substring, offsets match."""
     report = gold_validate.validate_gold(
-        gold_dir, events_csv, text_dir,
-        annotations=annotations, annotator=annotator, fill=fill_offsets,
+        gold_dir,
+        events_csv,
+        text_dir,
+        annotations=annotations,
+        annotator=annotator,
+        fill=fill_offsets,
     )
     for w in report.warnings:
         typer.secho(f"warning: {w}", fg=typer.colors.YELLOW)
@@ -156,11 +162,15 @@ def validate_gold(
         typer.secho(f"error: {e}", fg=typer.colors.RED)
     what = "annotation file(s)" if annotations else "gold file(s)"
     if not report.ok:
-        typer.secho(f"validate-gold FAILED: {len(report.errors)} error(s) in "
-                    f"{len(report.checked)} {what}", fg=typer.colors.RED)
+        typer.secho(
+            f"validate-gold FAILED: {len(report.errors)} error(s) in {len(report.checked)} {what}",
+            fg=typer.colors.RED,
+        )
         raise typer.Exit(code=1)
-    typer.secho(f"validate-gold OK: {len(report.checked)} {what}, "
-                f"{len(report.warnings)} warning(s)", fg=typer.colors.GREEN)
+    typer.secho(
+        f"validate-gold OK: {len(report.checked)} {what}, {len(report.warnings)} warning(s)",
+        fg=typer.colors.GREEN,
+    )
 
 
 @app.command("gold-agreement")
@@ -212,9 +222,7 @@ def gold_merge(
         resolution = json.loads(res_path.read_text(encoding="utf-8")) if res_path.exists() else None
         text = gold_validate.read_memo_text(text_dir, event.memo_id)
         try:
-            gold = gold_merge_mod.merge_event(
-                annotations.get(event.event_id, {}), resolution, text
-            )
+            gold = gold_merge_mod.merge_event(annotations.get(event.event_id, {}), resolution, text)
         except (gold_merge_mod.MergeError, ValueError) as err:
             typer.secho(f"error: {event.event_id}: {err}", fg=typer.colors.RED)
             failed = True
@@ -226,9 +234,15 @@ def gold_merge(
 
 
 @app.command("make-questions")
-def make_questions() -> None:
+def make_questions(
+    gold_dir: Annotated[Path, typer.Option(help="Reconciled gold records.")] = Path("data/gold"),
+    out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path("data/questions"),
+    seed: Annotated[int, typer.Option(help="Seed for paraphrases and derived inputs.")] = 0,
+) -> None:
     """[Phase 6] Write questions.jsonl and answers.jsonl (separate files)."""
-    _todo("Phase 6: questions/generate.py")
+    q_path, a_path = questions_generate.make_questions(gold_dir, out_dir, seed)
+    n = sum(1 for _ in q_path.open(encoding="utf-8"))
+    typer.secho(f"make-questions OK: {n} questions -> {q_path}, {a_path}", fg=typer.colors.GREEN)
 
 
 @app.command("build-contexts")

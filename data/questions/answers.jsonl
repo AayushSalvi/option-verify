@@ -1,0 +1,175 @@
+{"question_id": "E001-Q1", "gold_value": 295.0, "answerable": true, "derivation": "300 with rule 'reduce by 5' -> 295.0 (rounded to 3 decimals)"}
+{"question_id": "E001-Q2", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E001-Q3", "gold_value": "reduce by 5", "answerable": true, "derivation": null}
+{"question_id": "E001-Q4", "gold_value": "2015-02-05", "answerable": true, "derivation": null}
+{"question_id": "E001-Q5", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E002-Q1", "gold_value": 1500, "answerable": true, "derivation": "10 contracts x 1 per original x 150 shares = 1500"}
+{"question_id": "E002-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E002-Q3", "gold_value": 1, "answerable": true, "derivation": null}
+{"question_id": "E002-Q4", "gold_value": 150, "answerable": true, "derivation": null}
+{"question_id": "E002-Q5", "gold_value": "ROL1", "answerable": true, "derivation": null}
+{"question_id": "E003-Q1", "gold_value": 10, "answerable": true, "derivation": "5 contracts x 2 contracts per original = 10"}
+{"question_id": "E003-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E003-Q3", "gold_value": true, "answerable": true, "derivation": null}
+{"question_id": "E003-Q4", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E003-Q5", "gold_value": 2, "answerable": true, "derivation": null}
+{"question_id": "E004-Q1", "gold_value": 6, "answerable": true, "derivation": "3 contracts x 2 contracts per original = 6"}
+{"question_id": "E004-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E004-Q3", "gold_value": "2015-06-05", "answerable": true, "derivation": null}
+{"question_id": "E004-Q4", "gold_value": 2, "answerable": true, "derivation": null}
+{"question_id": "E004-Q5", "gold_value": true, "answerable": true, "derivation": null}
+{"question_id": "E005-Q1", "gold_value": 12, "answerable": true, "derivation": "3 contracts x 4 contracts per original = 12"}
+{"question_id": "E005-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E005-Q3", "gold_value": 4, "answerable": true, "derivation": null}
+{"question_id": "E005-Q4", "gold_value": "4-for-1", "answerable": true, "derivation": null}
+{"question_id": "E005-Q5", "gold_value": "divide by 4", "answerable": true, "derivation": null}
+{"question_id": "E006-Q1", "gold_value": 20, "answerable": true, "derivation": "10 contracts x 2 contracts per original = 20"}
+{"question_id": "E006-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E006-Q3", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E006-Q4", "gold_value": "2-for-1", "answerable": true, "derivation": null}
+{"question_id": "E006-Q5", "gold_value": "2015-12-24", "answerable": true, "derivation": null}
+{"question_id": "E007-Q1", "gold_value": false, "answerable": true, "derivation": null}
+{"question_id": "E007-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E007-Q3", "gold_value": "2015-12-29", "answerable": true, "derivation": null}
+{"question_id": "E007-Q4", "gold_value": "none", "answerable": true, "derivation": null}
+{"question_id": "E008-Q1", "gold_value": 20, "answerable": true, "derivation": "5 contracts x 1 per original x 4 shares = 20"}
+{"question_id": "E008-Q2", "gold_value": false, "answerable": true, "derivation": null}
+{"question_id": "E008-Q3", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E008-Q4", "gold_value": "none", "answerable": true, "derivation": null}
+{"question_id": "E008-Q5", "gold_value": "DRYS1", "answerable": true, "derivation": null}
+{"question_id": "E009-Q1", "gold_value": 40.0, "answerable": true, "derivation": "60 with rule 'divide by 1.5' -> 40.0 (rounded to 3 decimals)"}
+{"question_id": "E009-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E009-Q3", "gold_value": 150, "answerable": true, "derivation": null}
+{"question_id": "E009-Q4", "gold_value": true, "answerable": true, "derivation": null}
+{"question_id": "E009-Q5", "gold_value": 1, "answerable": true, "derivation": null}
+{"question_id": "E010-Q1", "gold_value": 240.0, "answerable": true, "derivation": "300 with rule 'divide by 1.25' -> 240.0 (rounded to 3 decimals)"}
+{"question_id": "E010-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E010-Q3", "gold_value": 125, "answerable": true, "derivation": null}
+{"question_id": "E010-Q4", "gold_value": "5-for-4", "answerable": true, "derivation": null}
+{"question_id": "E010-Q5", "gold_value": 1, "answerable": true, "derivation": null}
+{"question_id": "E011-Q1", "gold_value": 243.0, "answerable": true, "derivation": "250 with rule 'reduce by 7' -> 243.0 (rounded to 3 decimals)"}
+{"question_id": "E011-Q2", "gold_value": "2017-05-08", "answerable": true, "derivation": null}
+{"question_id": "E011-Q3", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E011-Q4", "gold_value": "reduce by 7", "answerable": true, "derivation": null}
+{"question_id": "E011-Q5", "gold_value": 1, "answerable": true, "derivation": null}
+{"question_id": "E012-Q1", "gold_value": 75, "answerable": true, "derivation": "3 contracts x 1 per original x 25 shares = 75"}
+{"question_id": "E012-Q2", "gold_value": false, "answerable": true, "derivation": null}
+{"question_id": "E012-Q3", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E012-Q4", "gold_value": 25, "answerable": true, "derivation": null}
+{"question_id": "E012-Q5", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E013-Q1", "gold_value": false, "answerable": true, "derivation": null}
+{"question_id": "E013-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E013-Q3", "gold_value": 1, "answerable": true, "derivation": null}
+{"question_id": "E013-Q4", "gold_value": "2017-12-14", "answerable": true, "derivation": null}
+{"question_id": "E014-Q1", "gold_value": 375, "answerable": true, "derivation": "3 contracts x 1 per original x 125 shares = 375"}
+{"question_id": "E014-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E014-Q3", "gold_value": "HEI2", "answerable": true, "derivation": null}
+{"question_id": "E014-Q4", "gold_value": "5-for-4", "answerable": true, "derivation": null}
+{"question_id": "E014-Q5", "gold_value": "2018-06-28", "answerable": true, "derivation": null}
+{"question_id": "E015-Q1", "gold_value": 74.0, "answerable": true, "derivation": "75 with rule 'reduce by 1' -> 74.0 (rounded to 3 decimals)"}
+{"question_id": "E015-Q2", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E015-Q3", "gold_value": "2018-11-29", "answerable": true, "derivation": null}
+{"question_id": "E015-Q4", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E015-Q5", "gold_value": "reduce by 1", "answerable": true, "derivation": null}
+{"question_id": "E016-Q1", "gold_value": 50.0, "answerable": true, "derivation": "75 with rule 'divide by 1.5' -> 50.0 (rounded to 3 decimals)"}
+{"question_id": "E016-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E016-Q3", "gold_value": "3-for-2", "answerable": true, "derivation": null}
+{"question_id": "E016-Q4", "gold_value": "divide by 1.5", "answerable": true, "derivation": null}
+{"question_id": "E016-Q5", "gold_value": 150, "answerable": true, "derivation": null}
+{"question_id": "E017-Q1", "gold_value": 10, "answerable": true, "derivation": "2 contracts x 1 per original x 5 shares = 10"}
+{"question_id": "E017-Q2", "gold_value": false, "answerable": true, "derivation": null}
+{"question_id": "E017-Q3", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E017-Q4", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E017-Q5", "gold_value": "RAD1", "answerable": true, "derivation": null}
+{"question_id": "E018-Q1", "gold_value": 300, "answerable": true, "derivation": "2 contracts x 1 per original x 150 shares = 300"}
+{"question_id": "E018-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E018-Q3", "gold_value": "3-for-2", "answerable": true, "derivation": null}
+{"question_id": "E018-Q4", "gold_value": true, "answerable": true, "derivation": null}
+{"question_id": "E018-Q5", "gold_value": "2020-03-25", "answerable": true, "derivation": null}
+{"question_id": "E019-Q1", "gold_value": false, "answerable": true, "derivation": null}
+{"question_id": "E019-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E019-Q3", "gold_value": "none", "answerable": true, "derivation": null}
+{"question_id": "E019-Q4", "gold_value": 1, "answerable": true, "derivation": null}
+{"question_id": "E019-Q5", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E020-Q1", "gold_value": 290.0, "answerable": true, "derivation": "300 with rule 'reduce by 10' -> 290.0 (rounded to 3 decimals)"}
+{"question_id": "E020-Q2", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E020-Q3", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E020-Q4", "gold_value": "reduce by 10", "answerable": true, "derivation": null}
+{"question_id": "E020-Q5", "gold_value": 1, "answerable": true, "derivation": null}
+{"question_id": "E021-Q1", "gold_value": false, "answerable": true, "derivation": null}
+{"question_id": "E021-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E021-Q3", "gold_value": 1, "answerable": true, "derivation": null}
+{"question_id": "E021-Q4", "gold_value": "2021-01-07", "answerable": true, "derivation": null}
+{"question_id": "E022-Q1", "gold_value": 10, "answerable": true, "derivation": "5 contracts x 2 contracts per original = 10"}
+{"question_id": "E022-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E022-Q3", "gold_value": "2-for-1", "answerable": true, "derivation": null}
+{"question_id": "E022-Q4", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E022-Q5", "gold_value": "divide by 2", "answerable": true, "derivation": null}
+{"question_id": "E023-Q1", "gold_value": 120, "answerable": true, "derivation": "10 contracts x 1 per original x 12 shares = 120"}
+{"question_id": "E023-Q2", "gold_value": false, "answerable": true, "derivation": null}
+{"question_id": "E023-Q3", "gold_value": 12, "answerable": true, "derivation": null}
+{"question_id": "E023-Q4", "gold_value": "GE1", "answerable": true, "derivation": null}
+{"question_id": "E023-Q5", "gold_value": true, "answerable": true, "derivation": null}
+{"question_id": "E024-Q1", "gold_value": 100.0, "answerable": true, "derivation": "150 with rule 'divide by 1.5' -> 100.0 (rounded to 3 decimals)"}
+{"question_id": "E024-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E024-Q3", "gold_value": 1, "answerable": true, "derivation": null}
+{"question_id": "E024-Q4", "gold_value": "2021-09-22", "answerable": true, "derivation": null}
+{"question_id": "E024-Q5", "gold_value": "3-for-2", "answerable": true, "derivation": null}
+{"question_id": "E025-Q1", "gold_value": 60.0, "answerable": true, "derivation": "120 with rule 'divide by 2' -> 60.0 (rounded to 3 decimals)"}
+{"question_id": "E025-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E025-Q3", "gold_value": "divide by 2", "answerable": true, "derivation": null}
+{"question_id": "E025-Q4", "gold_value": "2-for-1", "answerable": true, "derivation": null}
+{"question_id": "E025-Q5", "gold_value": true, "answerable": true, "derivation": null}
+{"question_id": "E026-Q1", "gold_value": 100.0, "answerable": true, "derivation": "300 with rule 'divide by 3' -> 100.0 (rounded to 3 decimals)"}
+{"question_id": "E026-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E026-Q3", "gold_value": "divide by 3", "answerable": true, "derivation": null}
+{"question_id": "E026-Q4", "gold_value": "2022-03-24", "answerable": true, "derivation": null}
+{"question_id": "E026-Q5", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E027-Q1", "gold_value": false, "answerable": true, "derivation": null}
+{"question_id": "E027-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E027-Q3", "gold_value": "2022-05-27", "answerable": true, "derivation": null}
+{"question_id": "E027-Q4", "gold_value": 1, "answerable": true, "derivation": null}
+{"question_id": "E028-Q1", "gold_value": 60, "answerable": true, "derivation": "3 contracts x 20 contracts per original = 60"}
+{"question_id": "E028-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E028-Q3", "gold_value": "20-for-1", "answerable": true, "derivation": null}
+{"question_id": "E028-Q4", "gold_value": "2022-06-06", "answerable": true, "derivation": null}
+{"question_id": "E028-Q5", "gold_value": true, "answerable": true, "derivation": null}
+{"question_id": "E029-Q1", "gold_value": 20.0, "answerable": true, "derivation": "60 with rule 'divide by 3' -> 20.0 (rounded to 3 decimals)"}
+{"question_id": "E029-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E029-Q3", "gold_value": "3-for-1", "answerable": true, "derivation": null}
+{"question_id": "E029-Q4", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E029-Q5", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E030-Q1", "gold_value": 65.0, "answerable": true, "derivation": "80 with rule 'reduce by 15' -> 65.0 (rounded to 3 decimals)"}
+{"question_id": "E030-Q2", "gold_value": 1, "answerable": true, "derivation": null}
+{"question_id": "E030-Q3", "gold_value": "reduce by 15", "answerable": true, "derivation": null}
+{"question_id": "E030-Q4", "gold_value": true, "answerable": true, "derivation": null}
+{"question_id": "E030-Q5", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E031-Q1", "gold_value": 6, "answerable": true, "derivation": "2 contracts x 3 contracts per original = 6"}
+{"question_id": "E031-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E031-Q3", "gold_value": "2024-02-26", "answerable": true, "derivation": null}
+{"question_id": "E031-Q4", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E031-Q5", "gold_value": 3, "answerable": true, "derivation": null}
+{"question_id": "E032-Q1", "gold_value": 50, "answerable": true, "derivation": "5 contracts x 10 contracts per original = 50"}
+{"question_id": "E032-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E032-Q3", "gold_value": "2024-06-10", "answerable": true, "derivation": null}
+{"question_id": "E032-Q4", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E032-Q5", "gold_value": "divide by 10", "answerable": true, "derivation": null}
+{"question_id": "E033-Q1", "gold_value": 25, "answerable": true, "derivation": "5 contracts x 1 per original x 5 shares = 25"}
+{"question_id": "E033-Q2", "gold_value": false, "answerable": true, "derivation": null}
+{"question_id": "E033-Q3", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E033-Q4", "gold_value": "SPCE1", "answerable": true, "derivation": null}
+{"question_id": "E033-Q5", "gold_value": "2024-06-17", "answerable": true, "derivation": null}
+{"question_id": "E034-Q1", "gold_value": 750, "answerable": true, "derivation": "5 contracts x 1 per original x 150 shares = 750"}
+{"question_id": "E034-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E034-Q3", "gold_value": "divide by 1.5", "answerable": true, "derivation": null}
+{"question_id": "E034-Q4", "gold_value": 150, "answerable": true, "derivation": null}
+{"question_id": "E034-Q5", "gold_value": true, "answerable": true, "derivation": null}
+{"question_id": "E035-Q1", "gold_value": false, "answerable": true, "derivation": null}
+{"question_id": "E035-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E035-Q3", "gold_value": "2025-07-01", "answerable": true, "derivation": null}
+{"question_id": "E035-Q4", "gold_value": "none", "answerable": true, "derivation": null}
+{"question_id": "E036-Q1", "gold_value": 30, "answerable": true, "derivation": "10 contracts x 3 contracts per original = 30"}
+{"question_id": "E036-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": null}
+{"question_id": "E036-Q3", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E036-Q4", "gold_value": 100, "answerable": true, "derivation": null}
+{"question_id": "E036-Q5", "gold_value": "divide by 3", "answerable": true, "derivation": null}
