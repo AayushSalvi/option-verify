@@ -291,6 +291,25 @@ def run(
         raise typer.Exit(code=1)
 
 
+@app.command("make-counterfactuals")
+def make_counterfactuals(
+    data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
+    n_events: Annotated[int, typer.Option(help="Events to perturb (about half well-known).")] = 15,
+    seed: Annotated[int, typer.Option()] = 0,
+) -> None:
+    """[Phase 13] Edit memos into consistent counterfactuals -> data/counterfactual/."""
+    from optionverify.counterfactual import perturb
+
+    result = perturb.make_counterfactuals(data_dir, n_events=n_events, seed=seed)
+    typer.secho(
+        f"make-counterfactuals OK: {result['variants']} variants for {len(result['events'])} "
+        f"events -> {result['path']}",
+        fg=typer.colors.GREEN,
+    )
+    for problem in result["rejected"]:
+        typer.secho(f"rejected: {problem}", fg=typer.colors.YELLOW)
+
+
 @app.command("run-agent")
 def run_agent_cmd(
     split: Annotated[str, typer.Option(help="dev or test (test only after freeze).")] = "dev",

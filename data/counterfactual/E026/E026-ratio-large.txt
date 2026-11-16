@@ -1,0 +1,70 @@
+#50147
+Date: March 07, 2022
+Subject: ACM Research, Inc. - 15 For 1 Stock Split
+Option Symbol: ACMR
+Ex-Date: 3/24/22
+ACM Research, Inc. (ACMR) has announced a 15 for 1 stock split. The Ex-distribution Date is March 24,
+2022. The Payable Date is March 23, 2022. The Record Date is March 16, 2022.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all ACM Research, Inc. options will be adjusted
+as follows:
+Contract Adjustment
+Effective Date: March 24, 2022
+Option Symbol: ACMR remains ACMR
+New Multiplier: 100 (e.g., for premium or strike dollar extensions 1.00 will equal $100)
+Contract Multiplier: 15.00
+Strike Divisor: 15.00
+New Deliverable
+Per Contract: 100 ACM Research, Inc. (ACMR) Class A Common Shares
+CUSIP: 00108J109
+Old Strike New Strike
+40.00 2.67
+45.00 3.00
+50.00 3.33
+55.00 3.67
+60.00 4.00
+65.00 4.33
+70.00 4.67
+
+75.00 5.00
+80.00 5.33
+85.00 5.67
+90.00 6.00
+95.00 6.33
+100.00 6.67
+105.00 7.00
+110.00 7.33
+115.00 7.67
+120.00 8.00
+125.00 8.33
+130.00 8.67
+135.00 9.00
+140.00 9.33
+145.00 9.67
+150.00 10.00
+155.00 10.33
+160.00 10.67
+165.00 11.00
+170.00 11.33
+175.00 11.67
+These strikes reflect strikes that are active as of the publication date of this information memo and will be
+adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the ex-date
+will be adjusted using the strike divisor stated above.
+Disclaimer
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options or futures prepared for the convenience of market participants. OCC accepts no responsibility
+for the accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option or futures investors should independently ascertain and evaluate all
+information concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by OCC pursuant to OCC
+By-Laws, Article VI, Sections 11 and 11A. The determination to adjust futures and the nature of any
+adjustment is made by OCC pursuant to OCC By-Laws, Article XII, Sections 3, 4, or 4A, as applicable.
+For both options and futures, each adjustment decision is made on a case by case basis. Adjustment
+decisions are based on information available at the time and are subject to change as additional
+information becomes available or if there are material changes to the terms of the corporate event(s)
+occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091 or,
+within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

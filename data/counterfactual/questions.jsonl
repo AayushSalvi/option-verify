@@ -1,0 +1,80 @@
+{"question_id": "E001-date-small-Q1", "event_id": "E001", "qtype": "lookup", "field": "effective_date", "text": "What is the effective date of the option adjustment for the COST special cash dividend?"}
+{"question_id": "E001-date-large-Q1", "event_id": "E001", "qtype": "lookup", "field": "effective_date", "text": "On what date does the OCC adjustment for the COST special cash dividend take effect?"}
+{"question_id": "E003-ratio-small-Q1", "event_id": "E003", "qtype": "lookup", "field": "adjustment_ratio", "text": "What ratio did SBUX announce for the SBUX stock split?"}
+{"question_id": "E003-ratio-large-Q1", "event_id": "E003", "qtype": "lookup", "field": "adjustment_ratio", "text": "What ratio did SBUX announce for the SBUX stock split?"}
+{"question_id": "E003-deliverable-small-Q1", "event_id": "E003", "qtype": "lookup", "field": "new_deliverable_shares", "text": "After the adjustment for the SBUX stock split, how many shares does one SBUX option contract deliver?"}
+{"question_id": "E003-deliverable-large-Q1", "event_id": "E003", "qtype": "lookup", "field": "new_deliverable_shares", "text": "How many shares per contract are deliverable for adjusted SBUX options following the SBUX stock split?"}
+{"question_id": "E003-date-small-Q1", "event_id": "E003", "qtype": "lookup", "field": "effective_date", "text": "What is the effective date of the option adjustment for the SBUX stock split?"}
+{"question_id": "E003-date-large-Q1", "event_id": "E003", "qtype": "lookup", "field": "effective_date", "text": "What is the effective date of the option adjustment for the SBUX stock split?"}
+{"question_id": "E004-ratio-small-Q1", "event_id": "E004", "qtype": "lookup", "field": "adjustment_ratio", "text": "What is the split ratio of the EXPO stock split?"}
+{"question_id": "E004-ratio-large-Q1", "event_id": "E004", "qtype": "lookup", "field": "adjustment_ratio", "text": "What ratio did EXPO announce for the EXPO stock split?"}
+{"question_id": "E004-deliverable-small-Q1", "event_id": "E004", "qtype": "lookup", "field": "new_deliverable_shares", "text": "After the adjustment for the EXPO stock split, how many shares does one EXPO option contract deliver?"}
+{"question_id": "E004-deliverable-large-Q1", "event_id": "E004", "qtype": "lookup", "field": "new_deliverable_shares", "text": "How many shares per contract are deliverable for adjusted EXPO options following the EXPO stock split?"}
+{"question_id": "E004-date-small-Q1", "event_id": "E004", "qtype": "lookup", "field": "effective_date", "text": "On what date does the OCC adjustment for the EXPO stock split take effect?"}
+{"question_id": "E004-date-large-Q1", "event_id": "E004", "qtype": "lookup", "field": "effective_date", "text": "On what date does the OCC adjustment for the EXPO stock split take effect?"}
+{"question_id": "E005-ratio-small-Q1", "event_id": "E005", "qtype": "lookup", "field": "adjustment_ratio", "text": "What is the split ratio of the BOFI stock split?"}
+{"question_id": "E005-ratio-large-Q1", "event_id": "E005", "qtype": "lookup", "field": "adjustment_ratio", "text": "What ratio did BOFI announce for the BOFI stock split?"}
+{"question_id": "E005-deliverable-small-Q1", "event_id": "E005", "qtype": "lookup", "field": "new_deliverable_shares", "text": "How many shares per contract are deliverable for adjusted BOFI options following the BOFI stock split?"}
+{"question_id": "E005-deliverable-large-Q1", "event_id": "E005", "qtype": "lookup", "field": "new_deliverable_shares", "text": "After the adjustment for the BOFI stock split, how many shares does one BOFI option contract deliver?"}
+{"question_id": "E005-date-small-Q1", "event_id": "E005", "qtype": "lookup", "field": "effective_date", "text": "What is the effective date of the option adjustment for the BOFI stock split?"}
+{"question_id": "E005-date-large-Q1", "event_id": "E005", "qtype": "lookup", "field": "effective_date", "text": "What is the effective date of the option adjustment for the BOFI stock split?"}
+{"question_id": "E006-ratio-small-Q1", "event_id": "E006", "qtype": "lookup", "field": "adjustment_ratio", "text": "What ratio did NKE announce for the NKE stock split?"}
+{"question_id": "E006-ratio-large-Q1", "event_id": "E006", "qtype": "lookup", "field": "adjustment_ratio", "text": "What ratio did NKE announce for the NKE stock split?"}
+{"question_id": "E006-deliverable-small-Q1", "event_id": "E006", "qtype": "lookup", "field": "new_deliverable_shares", "text": "After the adjustment for the NKE stock split, how many shares does one NKE option contract deliver?"}
+{"question_id": "E006-deliverable-large-Q1", "event_id": "E006", "qtype": "lookup", "field": "new_deliverable_shares", "text": "How many shares per contract are deliverable for adjusted NKE options following the NKE stock split?"}
+{"question_id": "E006-date-small-Q1", "event_id": "E006", "qtype": "lookup", "field": "effective_date", "text": "On what date does the OCC adjustment for the NKE stock split take effect?"}
+{"question_id": "E006-date-large-Q1", "event_id": "E006", "qtype": "lookup", "field": "effective_date", "text": "On what date does the OCC adjustment for the NKE stock split take effect?"}
+{"question_id": "E009-deliverable-small-Q1", "event_id": "E009", "qtype": "lookup", "field": "new_deliverable_shares", "text": "After the adjustment for the SYBT stock split, how many shares does one SYBT option contract deliver?"}
+{"question_id": "E009-deliverable-large-Q1", "event_id": "E009", "qtype": "lookup", "field": "new_deliverable_shares", "text": "After the adjustment for the SYBT stock split, how many shares does one SYBT option contract deliver?"}
+{"question_id": "E009-date-small-Q1", "event_id": "E009", "qtype": "lookup", "field": "effective_date", "text": "What is the effective date of the option adjustment for the SYBT stock split?"}
+{"question_id": "E009-date-large-Q1", "event_id": "E009", "qtype": "lookup", "field": "effective_date", "text": "What is the effective date of the option adjustment for the SYBT stock split?"}
+{"question_id": "E022-ratio-small-Q1", "event_id": "E022", "qtype": "lookup", "field": "adjustment_ratio", "text": "What is the split ratio of the SCVL stock split?"}
+{"question_id": "E022-ratio-large-Q1", "event_id": "E022", "qtype": "lookup", "field": "adjustment_ratio", "text": "What is the split ratio of the SCVL stock split?"}
+{"question_id": "E022-deliverable-small-Q1", "event_id": "E022", "qtype": "lookup", "field": "new_deliverable_shares", "text": "After the adjustment for the SCVL stock split, how many shares does one SCVL option contract deliver?"}
+{"question_id": "E022-deliverable-large-Q1", "event_id": "E022", "qtype": "lookup", "field": "new_deliverable_shares", "text": "After the adjustment for the SCVL stock split, how many shares does one SCVL option contract deliver?"}
+{"question_id": "E022-date-small-Q1", "event_id": "E022", "qtype": "lookup", "field": "effective_date", "text": "What is the effective date of the option adjustment for the SCVL stock split?"}
+{"question_id": "E022-date-large-Q1", "event_id": "E022", "qtype": "lookup", "field": "effective_date", "text": "What is the effective date of the option adjustment for the SCVL stock split?"}
+{"question_id": "E023-date-small-Q1", "event_id": "E023", "qtype": "lookup", "field": "effective_date", "text": "What is the effective date of the option adjustment for the GE reverse stock split?"}
+{"question_id": "E023-date-large-Q1", "event_id": "E023", "qtype": "lookup", "field": "effective_date", "text": "On what date does the OCC adjustment for the GE reverse stock split take effect?"}
+{"question_id": "E025-ratio-small-Q1", "event_id": "E025", "qtype": "lookup", "field": "adjustment_ratio", "text": "What is the split ratio of the PLUS stock split?"}
+{"question_id": "E025-ratio-large-Q1", "event_id": "E025", "qtype": "lookup", "field": "adjustment_ratio", "text": "What is the split ratio of the PLUS stock split?"}
+{"question_id": "E025-deliverable-small-Q1", "event_id": "E025", "qtype": "lookup", "field": "new_deliverable_shares", "text": "How many shares per contract are deliverable for adjusted PLUS options following the PLUS stock split?"}
+{"question_id": "E025-deliverable-large-Q1", "event_id": "E025", "qtype": "lookup", "field": "new_deliverable_shares", "text": "After the adjustment for the PLUS stock split, how many shares does one PLUS option contract deliver?"}
+{"question_id": "E025-date-small-Q1", "event_id": "E025", "qtype": "lookup", "field": "effective_date", "text": "What is the effective date of the option adjustment for the PLUS stock split?"}
+{"question_id": "E025-date-large-Q1", "event_id": "E025", "qtype": "lookup", "field": "effective_date", "text": "On what date does the OCC adjustment for the PLUS stock split take effect?"}
+{"question_id": "E026-ratio-small-Q1", "event_id": "E026", "qtype": "lookup", "field": "adjustment_ratio", "text": "What is the split ratio of the ACMR stock split?"}
+{"question_id": "E026-ratio-large-Q1", "event_id": "E026", "qtype": "lookup", "field": "adjustment_ratio", "text": "What is the split ratio of the ACMR stock split?"}
+{"question_id": "E026-deliverable-small-Q1", "event_id": "E026", "qtype": "lookup", "field": "new_deliverable_shares", "text": "After the adjustment for the ACMR stock split, how many shares does one ACMR option contract deliver?"}
+{"question_id": "E026-deliverable-large-Q1", "event_id": "E026", "qtype": "lookup", "field": "new_deliverable_shares", "text": "How many shares per contract are deliverable for adjusted ACMR options following the ACMR stock split?"}
+{"question_id": "E026-date-small-Q1", "event_id": "E026", "qtype": "lookup", "field": "effective_date", "text": "What is the effective date of the option adjustment for the ACMR stock split?"}
+{"question_id": "E026-date-large-Q1", "event_id": "E026", "qtype": "lookup", "field": "effective_date", "text": "What is the effective date of the option adjustment for the ACMR stock split?"}
+{"question_id": "E028-ratio-small-Q1", "event_id": "E028", "qtype": "lookup", "field": "adjustment_ratio", "text": "What is the split ratio of the AMZN stock split?"}
+{"question_id": "E028-ratio-large-Q1", "event_id": "E028", "qtype": "lookup", "field": "adjustment_ratio", "text": "What is the split ratio of the AMZN stock split?"}
+{"question_id": "E028-deliverable-small-Q1", "event_id": "E028", "qtype": "lookup", "field": "new_deliverable_shares", "text": "How many shares per contract are deliverable for adjusted AMZN options following the AMZN stock split?"}
+{"question_id": "E028-deliverable-large-Q1", "event_id": "E028", "qtype": "lookup", "field": "new_deliverable_shares", "text": "How many shares per contract are deliverable for adjusted AMZN options following the AMZN stock split?"}
+{"question_id": "E028-date-small-Q1", "event_id": "E028", "qtype": "lookup", "field": "effective_date", "text": "What is the effective date of the option adjustment for the AMZN stock split?"}
+{"question_id": "E028-date-large-Q1", "event_id": "E028", "qtype": "lookup", "field": "effective_date", "text": "What is the effective date of the option adjustment for the AMZN stock split?"}
+{"question_id": "E029-ratio-small-Q1", "event_id": "E029", "qtype": "lookup", "field": "adjustment_ratio", "text": "What is the split ratio of the TSLA stock split?"}
+{"question_id": "E029-ratio-large-Q1", "event_id": "E029", "qtype": "lookup", "field": "adjustment_ratio", "text": "What ratio did TSLA announce for the TSLA stock split?"}
+{"question_id": "E029-deliverable-small-Q1", "event_id": "E029", "qtype": "lookup", "field": "new_deliverable_shares", "text": "After the adjustment for the TSLA stock split, how many shares does one TSLA option contract deliver?"}
+{"question_id": "E029-deliverable-large-Q1", "event_id": "E029", "qtype": "lookup", "field": "new_deliverable_shares", "text": "How many shares per contract are deliverable for adjusted TSLA options following the TSLA stock split?"}
+{"question_id": "E029-date-small-Q1", "event_id": "E029", "qtype": "lookup", "field": "effective_date", "text": "On what date does the OCC adjustment for the TSLA stock split take effect?"}
+{"question_id": "E029-date-large-Q1", "event_id": "E029", "qtype": "lookup", "field": "effective_date", "text": "On what date does the OCC adjustment for the TSLA stock split take effect?"}
+{"question_id": "E031-ratio-small-Q1", "event_id": "E031", "qtype": "lookup", "field": "adjustment_ratio", "text": "What is the split ratio of the WMT stock split?"}
+{"question_id": "E031-ratio-large-Q1", "event_id": "E031", "qtype": "lookup", "field": "adjustment_ratio", "text": "What ratio did WMT announce for the WMT stock split?"}
+{"question_id": "E031-deliverable-small-Q1", "event_id": "E031", "qtype": "lookup", "field": "new_deliverable_shares", "text": "After the adjustment for the WMT stock split, how many shares does one WMT option contract deliver?"}
+{"question_id": "E031-deliverable-large-Q1", "event_id": "E031", "qtype": "lookup", "field": "new_deliverable_shares", "text": "How many shares per contract are deliverable for adjusted WMT options following the WMT stock split?"}
+{"question_id": "E031-date-small-Q1", "event_id": "E031", "qtype": "lookup", "field": "effective_date", "text": "What is the effective date of the option adjustment for the WMT stock split?"}
+{"question_id": "E031-date-large-Q1", "event_id": "E031", "qtype": "lookup", "field": "effective_date", "text": "On what date does the OCC adjustment for the WMT stock split take effect?"}
+{"question_id": "E032-ratio-small-Q1", "event_id": "E032", "qtype": "lookup", "field": "adjustment_ratio", "text": "What is the split ratio of the NVDA stock split?"}
+{"question_id": "E032-ratio-large-Q1", "event_id": "E032", "qtype": "lookup", "field": "adjustment_ratio", "text": "What is the split ratio of the NVDA stock split?"}
+{"question_id": "E032-deliverable-small-Q1", "event_id": "E032", "qtype": "lookup", "field": "new_deliverable_shares", "text": "How many shares per contract are deliverable for adjusted NVDA options following the NVDA stock split?"}
+{"question_id": "E032-deliverable-large-Q1", "event_id": "E032", "qtype": "lookup", "field": "new_deliverable_shares", "text": "After the adjustment for the NVDA stock split, how many shares does one NVDA option contract deliver?"}
+{"question_id": "E032-date-small-Q1", "event_id": "E032", "qtype": "lookup", "field": "effective_date", "text": "On what date does the OCC adjustment for the NVDA stock split take effect?"}
+{"question_id": "E032-date-large-Q1", "event_id": "E032", "qtype": "lookup", "field": "effective_date", "text": "On what date does the OCC adjustment for the NVDA stock split take effect?"}
+{"question_id": "E036-ratio-small-Q1", "event_id": "E036", "qtype": "lookup", "field": "adjustment_ratio", "text": "What ratio did TPL announce for the TPL stock split?"}
+{"question_id": "E036-ratio-large-Q1", "event_id": "E036", "qtype": "lookup", "field": "adjustment_ratio", "text": "What is the split ratio of the TPL stock split?"}
+{"question_id": "E036-deliverable-small-Q1", "event_id": "E036", "qtype": "lookup", "field": "new_deliverable_shares", "text": "After the adjustment for the TPL stock split, how many shares does one TPL option contract deliver?"}
+{"question_id": "E036-deliverable-large-Q1", "event_id": "E036", "qtype": "lookup", "field": "new_deliverable_shares", "text": "After the adjustment for the TPL stock split, how many shares does one TPL option contract deliver?"}
+{"question_id": "E036-date-small-Q1", "event_id": "E036", "qtype": "lookup", "field": "effective_date", "text": "On what date does the OCC adjustment for the TPL stock split take effect?"}
+{"question_id": "E036-date-large-Q1", "event_id": "E036", "qtype": "lookup", "field": "effective_date", "text": "On what date does the OCC adjustment for the TPL stock split take effect?"}

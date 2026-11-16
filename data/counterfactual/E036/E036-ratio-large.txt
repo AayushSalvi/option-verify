@@ -1,0 +1,139 @@
+#57821
+Date: December 08, 2025
+Subject: Texas Pacific Land Corporation - 15 For 1 Stock Split
+Option Symbol: TPL
+Ex-Date: 12/23/2025
+Texas Pacific Land Corporation (TPL) has announced a 15 for 1 stock split. The Ex-distribution Date is
+December 23, 2025. The Payable Date is December 22, 2025. The Record Date is December 12, 2025.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all Texas Pacific Land Corporation options will
+be adjusted as follows:
+Contract Adjustment
+Effective Date: December 23, 2025
+Option Symbol: TPL remains TPL
+New Multiplier: 100 (e.g., for premium or strike dollar extensions 1.00 will equal $100)
+Contract Multiplier: 15.00
+Strike Divisor: 15.00
+New Deliverable
+Per Contract: 100 Texas Pacific Land Corporation (TPL) Common Shares
+CUSIP: 88262P102
+Old Strike New Strike
+440.00 29.33
+460.00 30.67
+480.00 32.00
+500.00 33.33
+520.00 34.67
+540.00 36.00
+560.00 37.33
+580.00 38.67
+
+600.00 40.00
+620.00 41.33
+640.00 42.67
+660.00 44.00
+680.00 45.33
+700.00 46.67
+710.00 47.33
+720.00 48.00
+730.00 48.67
+740.00 49.33
+750.00 50.00
+760.00 50.67
+770.00 51.33
+780.00 52.00
+790.00 52.67
+800.00 53.33
+810.00 54.00
+820.00 54.67
+830.00 55.33
+840.00 56.00
+850.00 56.67
+860.00 57.33
+870.00 58.00
+880.00 58.67
+890.00 59.33
+900.00 60.00
+910.00 60.67
+920.00 61.33
+930.00 62.00
+940.00 62.67
+950.00 63.33
+960.00 64.00
+970.00 64.67
+980.00 65.33
+990.00 66.00
+1000.00 66.67
+1010.00 67.33
+1020.00 68.00
+1030.00 68.67
+1040.00 69.33
+1050.00 70.00
+1060.00 70.67
+1070.00 71.33
+1080.00 72.00
+1090.00 72.67
+1100.00 73.33
+
+1110.00 74.00
+1120.00 74.67
+1130.00 75.33
+1140.00 76.00
+1150.00 76.67
+1160.00 77.33
+1170.00 78.00
+1180.00 78.67
+1190.00 79.33
+1200.00 80.00
+1210.00 80.67
+1220.00 81.33
+1230.00 82.00
+1240.00 82.67
+1250.00 83.33
+1260.00 84.00
+1270.00 84.67
+1280.00 85.33
+1290.00 86.00
+1300.00 86.67
+1310.00 87.33
+1320.00 88.00
+1330.00 88.67
+1340.00 89.33
+1350.00 90.00
+1360.00 90.67
+1370.00 91.33
+1380.00 92.00
+1390.00 92.67
+1400.00 93.33
+1410.00 94.00
+1420.00 94.67
+1430.00 95.33
+1440.00 96.00
+1450.00 96.67
+1460.00 97.33
+1470.00 98.00
+1480.00 98.67
+1490.00 99.33
+1500.00 100.00
+1510.00 100.67
+1520.00 101.33
+These strikes reflect strikes that are active as of the publication date of this information memo and will be
+adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the ex-date
+will be adjusted using the strike divisor stated above.
+
+Disclaimer
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options or futures prepared for the convenience of market participants. OCC accepts no responsibility for
+the accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option or futures investors should independently ascertain and evaluate all
+information concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by OCC pursuant to OCC
+By-Laws, Article VI, Sections 11 and 11A. The determination to adjust futures and the nature of any
+adjustment is made by OCC pursuant to OCC By-Laws, Article XII, Sections 3, 4, or 4A, as applicable.
+For both options and futures, each adjustment decision is made on a case by case basis. Adjustment
+decisions are based on information available at the time and are subject to change as additional
+information becomes available or if there are material changes to the terms of the corporate event(s)
+occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, please email the Investor Education team at options@theocc.com.
+Clearing Member Firms of OCC may contact Member Services at 1-800-544-6091 or, within Canada, at 1-
+800-424-7320, or email memberservices@theocc.com.

@@ -1,0 +1,106 @@
+#54057
+Date: February 02, 2024
+Subject: Walmart Inc. - 15 For 1 Stock Split
+Option Symbols: WMT/2WMT
+Ex-Date: 02/26/2024
+Walmart Inc. (WMT) has announced a 15 for 1 stock split. The Ex-distribution Date is February 26, 2024.
+The Payable Date is February 23, 2024. The Record Date is February 22, 2024.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all Walmart Inc. options will be adjusted as
+follows:
+Contract Adjustment
+Effective Date: February 26, 2024
+Option Symbols: WMT remains WMT
+2WMT remains 2WMT
+New Multiplier: 100 (e.g., for premium or strike dollar extensions 1.00 will equal $100)
+Contract Multiplier: 15.00
+Strike Divisor: 15.00
+New Deliverable
+Per Contract: 100 Walmart Inc. (WMT) Common Shares
+CUSIP: 931142103
+Old Strike New Strike
+65.00 4.33
+69.25 4.62
+70.00 4.67
+74.50 4.97
+75.00 5.00
+79.50 5.30
+80.00 5.33
+
+83.80 5.59
+85.00 5.67
+90.00 6.00
+90.26 6.02
+95.00 6.33
+100.00 6.67
+105.00 7.00
+105.10 7.01
+110.00 7.33
+115.00 7.67
+120.00 8.00
+125.00 8.33
+130.00 8.67
+135.00 9.00
+138.00 9.20
+139.00 9.27
+140.00 9.33
+141.00 9.40
+142.00 9.47
+143.00 9.53
+144.00 9.60
+145.00 9.67
+146.00 9.73
+147.00 9.80
+148.00 9.87
+149.00 9.93
+150.00 10.00
+152.50 10.17
+155.00 10.33
+157.50 10.50
+160.00 10.67
+162.50 10.83
+165.00 11.00
+167.50 11.17
+170.00 11.33
+172.50 11.50
+175.00 11.67
+177.50 11.83
+178.50 11.90
+180.00 12.00
+182.50 12.17
+185.00 12.33
+187.50 12.50
+190.00 12.67
+192.50 12.83
+195.00 13.00
+
+200.00 13.33
+205.00 13.67
+210.00 14.00
+215.00 14.33
+220.00 14.67
+225.00 15.00
+230.00 15.33
+235.00 15.67
+240.00 16.00
+250.00 16.67
+These strikes reflect strikes that are active as of the publication date of this information memo and will be
+adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the ex-date
+will be adjusted using the strike divisor stated above.
+Disclaimer
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options or futures prepared for the convenience of market participants. OCC accepts no responsibility for
+the accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option or futures investors should independently ascertain and evaluate all
+information concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by OCC pursuant to OCC
+By-Laws, Article VI, Sections 11 and 11A. The determination to adjust futures and the nature of any
+adjustment is made by OCC pursuant to OCC By-Laws, Article XII, Sections 3, 4, or 4A, as applicable.
+For both options and futures, each adjustment decision is made on a case by case basis. Adjustment
+decisions are based on information available at the time and are subject to change as additional
+information becomes available or if there are material changes to the terms of the corporate event(s)
+occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, please email the Investor Education team at options@theocc.com.
+Clearing Member Firms of OCC may contact Member Services at 1-800-544-6091 or, within Canada, at 1-
+800-424-7320, or email memberservices@theocc.com.

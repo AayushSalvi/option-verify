@@ -1,0 +1,112 @@
+#37971
+DATE: DECEMBER 9, 2015
+SUBJECT: NIKE, INC. - 2 FOR 1 STOCK SPLIT
+OPTION SYMBOLS: NKE/2NKE
+EX-DATE: 12/24/15
+NIKE, Inc. (NKE) has announced a 2 for 1 stock split. The Ex-distribution Date is December 24, 2015.
+The Mail Date is December 23, 2015. The Record Date is December 9, 2015.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all NIKE, Inc. options will be adjusted as
+follows:
+CONTRACT ADJUSTMENT
+Effective Date: December 24, 2015
+Option Symbols: NKE remains NKE
+2NKE remains 2NKE
+New Multiplier: 1000 (e.g., for premium or strike dollar extensions 1.00 will equal $1000)
+Contract Multiplier: 2
+Strike Divisor: 2
+New Deliverable
+Per Contract: 1000 NIKE, Inc. (NKE) Class B Common Shares
+CUSIP: 654106103
+OLD NEW
+STRIKE STRIKE
+40.00 20.00
+42.50 21.25
+45.00 22.50
+47.50 23.75
+
+50.00 25.00
+55.00 27.50
+60.00 30.00
+62.50 31.25
+65.00 32.50
+67.50 33.75
+70.00 35.00
+72.50 36.25
+75.00 37.50
+77.50 38.75
+80.00 40.00
+82.50 41.25
+85.00 42.50
+87.50 43.75
+90.00 45.00
+92.50 46.25
+95.00 47.50
+97.50 48.75
+100.00 50.00
+105.00 52.50
+110.00 55.00
+113.00 56.50
+114.00 57.00
+115.00 57.50
+116.00 58.00
+117.00 58.50
+118.00 59.00
+119.00 59.50
+120.00 60.00
+121.00 60.50
+122.00 61.00
+123.00 61.50
+124.00 62.00
+125.00 62.50
+126.00 63.00
+127.00 63.50
+128.00 64.00
+129.00 64.50
+130.00 65.00
+131.00 65.50
+132.00 66.00
+133.00 66.50
+134.00 67.00
+135.00 67.50
+136.00 68.00
+137.00 68.50
+138.00 69.00
+
+139.00 69.50
+140.00 70.00
+141.00 70.50
+142.00 71.00
+143.00 71.50
+144.00 72.00
+145.00 72.50
+146.00 73.00
+147.00 73.50
+150.00 75.00
+152.50 76.25
+155.00 77.50
+160.00 80.00
+165.00 82.50
+170.00 85.00
+175.00 87.50
+180.00 90.00
+185.00 92.50
+190.00 95.00
+195.00 97.50
+200.00 100.00
+These strikes reflect strikes that are active as of the publication date of this information memo and
+will be adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the
+ex-date will be adjusted using the strike divisor stated above.
+DISCLAIMER
+T he determination to adjust options and the nature of any adjustment is made by a panel of The OCC
+Securities Committee pursuant to OCC By-Laws, Article VI, Sections 11 and 11A. The adjustment
+panel is comprised of representatives from OCC and each exchange which trades the affected option.
+The determination to adjust futures and the nature of any adjustment is made by OCC pursuant to OCC
+By-Laws, Article XII, Sections 3, 4, or 4A, as applicable. For both options and futures, each adjustment
+decision is made on a case by case basis. Adjustment decisions are based on information available at
+the time and are subject to change as additional information becomes available or if there are material
+changes to the terms of the corporate event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091
+or, within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

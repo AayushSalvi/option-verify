@@ -1,0 +1,53 @@
+#38905
+DATE: MAY 6, 2016
+SUBJECT: STOCK YARDS BANCORP, INC. - 3 FOR 2 STOCK SPLIT
+OPTION SYMBOL: SYBT
+NEW OPTION SYMBOL: SYBT1
+EX-DATE: 5/31/2016
+Stock Yards Bancorp, Inc. (SYBT) has announced a 3 for 2 stock split. The Ex-distribution Date is May
+31, 2016. The Payable Date is May 27, 2016. The Record Date is May 13, 2016.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all Stock Yards Bancorp, Inc. options will be
+adjusted as follows:
+CONTRACT ADJUSTMENT
+Effective Date: May 31, 2016
+Option Symbol: SYBT changes to SYBT1
+New Multiplier: 1000 (e.g., for premium or strike dollar extensions 1.00 will equal $1000)
+Contract Multiplier: 1
+Strike Divisor: 1.5
+New Deliverable
+Per Contract: 1000 Stock Yards Bancorp, Inc. (SYBT) Common Shares
+CUSIP: 861025104
+OLD NEW
+STRIKE STRIKE
+20.00 13.33
+22.50 15.00
+25.00 16.67
+30.00 20.00
+
+35.00 23.33
+40.00 26.67
+45.00 30.00
+50.00 33.33
+55.00 36.67
+These strikes reflect strikes that are active as of the publication date of this information memo and
+will be adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the
+ex-date will be adjusted using the strike divisor stated above.
+DISCLAIMER
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options or futures prepared for the convenience of market participants. OCC accepts no responsibility
+for the accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option or futures investors should independently ascertain and evaluate all
+information concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by a panel of The OCC
+Securities Committee pursuant to OCC By-Laws, Article VI, Sections 11 and 11A. The adjustment
+panel is comprised of representatives from OCC and each exchange which trades the affected option.
+The determination to adjust futures and the nature of any adjustment is made by OCC pursuant to OCC
+By-Laws, Article XII, Sections 3, 4, or 4A, as applicable. For both options and futures, each adjustment
+decision is made on a case by case basis. Adjustment decisions are based on information available at
+the time and are subject to change as additional information becomes available or if there are material
+changes to the terms of the corporate event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091
+or, within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

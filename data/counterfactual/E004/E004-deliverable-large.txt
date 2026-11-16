@@ -1,0 +1,53 @@
+#36830
+DATE: JUNE 1, 2015
+SUBJECT: EXPONENT, INC. - 2 FOR 1 STOCK SPLIT
+OPTION SYMBOL: EXPO
+EX-DATE: 6/5/2015
+Exponent, Inc. (EXPO) has announced a 2 for 1 stock split, approved by Shareholders on May 28,
+2015. The Ex-distribution Date is June 5, 2015. The Payable Date is June 4, 2015. The Record Date
+is May 28, 2015.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all Exponent, Inc. options will be adjusted as
+follows:
+CONTRACT ADJUSTMENT
+Effective Date: June 5, 2015
+Option Symbol: EXPO remains EXPO
+New Multiplier: 1000 (e.g., for premium or strike dollar extensions 1.00 will equal $1000)
+Contract Multiplier: 2
+Strike Divisor: 2
+New Deliverable
+Per Contract: 1000 Exponent, Inc. (EXPO) Common Shares
+CUSIP: 30214U102
+OLD NEW
+STRIKE STRIKE
+50.00 25.00
+55.00 27.50
+60.00 30.00
+65.00 32.50
+70.00 35.00
+
+75.00 37.50
+80.00 40.00
+85.00 42.50
+90.00 45.00
+95.00 47.50
+100.00 50.00
+105.00 52.50
+110.00 55.00
+115.00 57.50
+These strikes reflect strikes that are active as of the publication date of this information memo and
+will be adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the
+ex-date will be adjusted using the strike divisor stated above.
+DISCLAIMER
+T he determination to adjust options and the nature of any adjustment is made by a panel of The OCC
+Securities Committee pursuant to OCC By-Laws, Article VI, Sections 11 and 11A. The adjustment
+panel is comprised of representatives from OCC and each exchange which trades the affected option.
+The determination to adjust futures and the nature of any adjustment is made by OCC pursuant to OCC
+By-Laws, Article XII, Sections 3, 4, or 4A, as applicable. For both options and futures, each adjustment
+decision is made on a case by case basis. Adjustment decisions are based on information available at
+the time and are subject to change as additional information becomes available or if there are material
+changes to the terms of the corporate event(s) occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091
+or, within Canada, at 1-800-424-7320, or email memberservices@theocc.com.

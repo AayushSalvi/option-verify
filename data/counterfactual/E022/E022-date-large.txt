@@ -1,0 +1,58 @@
+#48918
+Date: June 29, 2020
+Subject: Shoe Carnival, Inc. - 2 For 1 Stock Split
+Option Symbol: SCVL
+Ex-Date: 7/20/20
+Shoe Carnival, Inc. (SCVL) has announced a 2 for 1 stock split. The Ex-distribution Date is July 20,
+2020. The Payable Date is July 19, 2020. The Record Date is July 6, 2020.
+Pursuant to Article VI, Section 11A, of OCC's By-Laws, all Shoe Carnival, Inc. options will be adjusted
+as follows:
+Contract Adjustment
+Effective Date: July 20, 2020
+Option Symbol: SCVL remains SCVL
+New Multiplier: 100 (e.g., for premium or strike dollar extensions 1.00 will equal $100)
+Contract Multiplier: 2.00
+Strike Divisor: 2.00
+New Deliverable
+Per Contract: 100 Shoe Carnival, Inc. (SCVL) Common Shares
+CUSIP: 824889109
+Old Strike New Strike
+22.50 11.25
+25.00 12.50
+30.00 15.00
+35.00 17.50
+40.00 20.00
+45.00 22.50
+50.00 25.00
+55.00 27.50
+60.00 30.00
+65.00 32.50
+70.00 35.00
+
+75.00 37.50
+80.00 40.00
+85.00 42.50
+90.00 45.00
+95.00 47.50
+100.00 50.00
+These strikes reflect strikes that are active as of the publication date of this information memo and will be
+adjusted on the ex-date. Any strikes added after the publication of this memo and prior to the ex-date
+will be adjusted using the strike divisor stated above.
+Disclaimer
+This Information Memo provides an unofficial summary of the terms of corporate events affecting listed
+options or futures prepared for the convenience of market participants. OCC accepts no responsibility
+for the accuracy or completeness of the summary, particularly for information which may be relevant to
+investment decisions. Option or futures investors should independently ascertain and evaluate all
+information concerning this corporate event(s).
+The determination to adjust options and the nature of any adjustment is made by OCC pursuant to OCC
+By-Laws, Article VI, Sections 11 and 11A. The determination to adjust futures and the nature of any
+adjustment is made by OCC pursuant to OCC By-Laws, Article XII, Sections 3, 4, or 4A, as applicable.
+For both options and futures, each adjustment decision is made on a case by case basis. Adjustment
+decisions are based on information available at the time and are subject to change as additional
+information becomes available or if there are material changes to the terms of the corporate event(s)
+occasioning the adjustment.
+ALL CLEARING MEMBERS ARE REQUESTED TO IMMEDIATELY ADVISE ALL BRANCH OFFICES
+AND CORRESPONDENTS ON THE ABOVE.
+For questions regarding this memo, call Investor Services at 1-888-678-4667 or email
+investorservices@theocc.com. Clearing Members may contact Member Services at 1-800-544-6091 or,
+within Canada, at 1-800-424-7320, or email memberservices@theocc.com.
