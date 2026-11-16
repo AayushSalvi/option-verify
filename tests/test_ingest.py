@@ -21,12 +21,21 @@ from pdf_helpers import make_pdf
 
 HEADER = "OCC Information Memo #12345"
 BODY = [
-    ["XYZ Corp. has announced a 2-for-1 stock split.", "Effective Date: June 10, 2024",
-     "Option Symbol: XYZ (unchanged)"],
-    ["Strike prices will be divided by 2.", "Adjusted strikes are rounded to $0.001.",
-     "Number of Contracts: multiply by 2"],
-    ["New Deliverable Per Contract: 100 XYZ Common Shares", "CUSIP: 000000000",
-     "Settlement: standard"],
+    [
+        "XYZ Corp. has announced a 2-for-1 stock split.",
+        "Effective Date: June 10, 2024",
+        "Option Symbol: XYZ (unchanged)",
+    ],
+    [
+        "Strike prices will be divided by 2.",
+        "Adjusted strikes are rounded to $0.001.",
+        "Number of Contracts: multiply by 2",
+    ],
+    [
+        "New Deliverable Per Contract: 100 XYZ Common Shares",
+        "CUSIP: 000000000",
+        "Settlement: standard",
+    ],
 ]
 
 
@@ -34,8 +43,17 @@ def three_page_memo():
     """3 pages of 9 lines: header, 3 body lines, a repeated mid-page line, 3 more, page footer."""
     pages = []
     for i, body in enumerate(BODY, start=1):
-        pages.append([HEADER, *body, "Multiplier: 100", f"Note {i}a", f"Note {i}b", f"Note {i}c",
-                      f"Page {i} of 3"])
+        pages.append(
+            [
+                HEADER,
+                *body,
+                "Multiplier: 100",
+                f"Note {i}a",
+                f"Note {i}b",
+                f"Note {i}c",
+                f"Page {i} of 3",
+            ]
+        )
     return pages
 
 
@@ -77,8 +95,10 @@ def test_repeated_body_lines_are_kept(pdf_path):
 
 def test_numeric_table_rows_at_page_edges_are_never_stripped():
     # Regression: strike tables ("old new") must survive even when rows repeat at page edges.
-    pages = [["Old Strike New Strike", "60.00 30.00", "intro text", "more text", "50.00 25.00"],
-             ["Old Strike New Strike", "60.00 30.00", "body text", "more body", "50.00 25.00"]]
+    pages = [
+        ["Old Strike New Strike", "60.00 30.00", "intro text", "more text", "50.00 25.00"],
+        ["Old Strike New Strike", "60.00 30.00", "body text", "more body", "50.00 25.00"],
+    ]
     text, offsets = build_text(pages)
     assert text.count("60.00 30.00") == 2 and text.count("50.00 25.00") == 2
     assert [r["text"] for r in offsets["removed"]] == ["Old Strike New Strike"] * 2
@@ -86,9 +106,15 @@ def test_numeric_table_rows_at_page_edges_are_never_stripped():
 
 @pytest.mark.parametrize(
     ("line", "stripped"),
-    [("2", True), ("Page 2 of 3", True), ("2/3", True), ("page 3", True),
-     ("100", False),  # bigger than the page count: data, not a page number
-     ("0", False), ("2.50", False)],
+    [
+        ("2", True),
+        ("Page 2 of 3", True),
+        ("2/3", True),
+        ("page 3", True),
+        ("100", False),  # bigger than the page count: data, not a page number
+        ("0", False),
+        ("2.50", False),
+    ],
 )
 def test_page_number_detection(line, stripped):
     # Each page ends with `line`; every other line is unique, so only page-number logic applies.
@@ -123,7 +149,7 @@ def test_every_line_offset_round_trips_to_its_text(pdf_path):
     text, offsets = extract_memo(pdf_path(pages))
     assert len(offsets["lines"]) == 3 * 9 - 6
     for ln in offsets["lines"]:
-        assert text[ln["start"]:ln["end"]] == pages[ln["page"] - 1][ln["line"]]
+        assert text[ln["start"] : ln["end"]] == pages[ln["page"] - 1][ln["line"]]
     for span in offsets["pages"]:
         assert span["start"] <= span["end"] <= len(text)
 
@@ -182,8 +208,17 @@ def test_cli_ingest(tmp_path):
     dist.mkdir()
     (memos / "11111.pdf").write_bytes(make_pdf(three_page_memo()))
     (dist / "22222.pdf").write_bytes(make_pdf([["Distractor memo #22222"]]))
-    args = ["ingest", "--memos-dir", str(memos), "--text-dir", str(tmp_path / "t"),
-            "--distractors-dir", str(dist), "--distractors-text-dir", str(tmp_path / "dt")]
+    args = [
+        "ingest",
+        "--memos-dir",
+        str(memos),
+        "--text-dir",
+        str(tmp_path / "t"),
+        "--distractors-dir",
+        str(dist),
+        "--distractors-text-dir",
+        str(tmp_path / "dt"),
+    ]
     result = CliRunner().invoke(app, args)
     assert result.exit_code == 0, result.output
     assert (tmp_path / "t" / "11111.txt").exists() and (tmp_path / "dt" / "22222.txt").exists()

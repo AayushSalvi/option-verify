@@ -16,6 +16,7 @@ from optionverify.contexts import build as contexts_build
 from optionverify.gold import agreement as gold_agreement_mod
 from optionverify.gold import merge as gold_merge_mod
 from optionverify.gold import validate as gold_validate
+from optionverify.inference import run as inference_run
 from optionverify.ingest import pdf_to_text
 from optionverify.questions import generate as questions_generate
 
@@ -268,9 +269,24 @@ def build_contexts(
 def run(
     config: Annotated[Path, typer.Option(help="Experiment config, e.g. configs/e1.yaml.")],
     split: Annotated[str, typer.Option(help="dev or test (test only after freeze).")] = "dev",
+    models: Annotated[Path, typer.Option(help="Model endpoints and decoding.")] = Path(
+        "configs/models.yaml"
+    ),
+    limit: Annotated[
+        int | None, typer.Option(help="Only the first N questions (smoke runs).")
+    ] = None,
 ) -> None:
     """[Phase 8] Run inference on vLLM -> runs/{exp}/{run_id}/raw.jsonl."""
-    _todo("Phase 8: inference/run.py")
+    summary = inference_run.run_experiment(config, split, models_path=models, limit=limit)
+    color = typer.colors.RED if summary["errors"] else typer.colors.GREEN
+    typer.secho(
+        f"run {summary['run_id']}: {summary['total']} requests "
+        f"({summary['cached']} cached, {summary['new']} new, {summary['errors']} errors) "
+        f"-> {summary['path']}",
+        fg=color,
+    )
+    if summary["errors"]:
+        raise typer.Exit(code=1)
 
 
 @app.command()

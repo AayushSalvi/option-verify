@@ -22,8 +22,15 @@ from optionverify.gold.validate import ANNOTATION_NAME_RE
 from optionverify.schemas import EventGold, FieldGold, FieldName, canonical_field_value
 
 CSV_COLUMNS = [
-    "event_id", "field", "annotator_a", "value_a", "answerable_a",
-    "annotator_b", "value_b", "answerable_b", "agree",
+    "event_id",
+    "field",
+    "annotator_a",
+    "value_a",
+    "answerable_a",
+    "annotator_b",
+    "value_b",
+    "answerable_b",
+    "agree",
 ]
 
 
@@ -53,8 +60,10 @@ def load_annotations(ann_dir: Path) -> tuple[dict[str, dict[str, EventGold]], li
         try:
             out[m[1]][m[2]] = EventGold.model_validate_json(path.read_text(encoding="utf-8"))
         except ValidationError as err:
-            errors.append(f"{path.name}: not a valid annotation ({err.error_count()} error(s)); "
-                          "run `ov validate-gold --annotations`")
+            errors.append(
+                f"{path.name}: not a valid annotation ({err.error_count()} error(s)); "
+                "run `ov validate-gold --annotations`"
+            )
     return dict(out), errors
 
 
@@ -76,12 +85,19 @@ def compare(annotations: dict[str, dict[str, EventGold]]) -> AgreementReport:
         (name_a, gold_a), (name_b, gold_b) = sorted(by_annotator.items())[:2]
         for fname in FieldName:
             a, b = gold_a.fields[fname], gold_b.fields[fname]
-            report.rows.append({
-                "event_id": event_id, "field": fname.value,
-                "annotator_a": name_a, "value_a": a.value, "answerable_a": a.answerable,
-                "annotator_b": name_b, "value_b": b.value, "answerable_b": b.answerable,
-                "agree": same_answer(fname, a, b),
-            })
+            report.rows.append(
+                {
+                    "event_id": event_id,
+                    "field": fname.value,
+                    "annotator_a": name_a,
+                    "value_a": a.value,
+                    "answerable_a": a.answerable,
+                    "annotator_b": name_b,
+                    "value_b": b.value,
+                    "answerable_b": b.answerable,
+                    "agree": same_answer(fname, a, b),
+                }
+            )
     return report
 
 
@@ -91,8 +107,9 @@ def write_csv(report: AgreementReport, path: Path) -> None:
         writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS, lineterminator="\n")
         writer.writeheader()
         for r in report.rows:
-            writer.writerow({**r, "value_a": json.dumps(r["value_a"]),
-                             "value_b": json.dumps(r["value_b"])})
+            writer.writerow(
+                {**r, "value_a": json.dumps(r["value_a"]), "value_b": json.dumps(r["value_b"])}
+            )
 
 
 def write_reconcile_files(
@@ -125,7 +142,8 @@ def write_reconcile_files(
                 fields[name] = entry
         path.write_text(
             json.dumps({"event_id": event_id, "fields": fields}, indent=2) + "\n",
-            encoding="utf-8", newline="\n",
+            encoding="utf-8",
+            newline="\n",
         )
         written.append(path)
     return written

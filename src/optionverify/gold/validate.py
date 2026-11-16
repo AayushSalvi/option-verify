@@ -119,8 +119,10 @@ def consistency_warnings(gold: EventGold) -> list[str]:
             # Observed in every 2015-2025 OCC memo we collected: contracts x1, strike / ratio,
             # deliverable AND multiplier 100 x ratio (e.g. 3-for-2: divisor 1.5, 150 / 150).
             r = a / b
-            for fname, label in ((FieldName.NEW_DELIVERABLE_SHARES, "deliverable"),
-                                 (FieldName.NEW_MULTIPLIER, "multiplier")):
+            for fname, label in (
+                (FieldName.NEW_DELIVERABLE_SHARES, "deliverable"),
+                (FieldName.NEW_MULTIPLIER, "multiplier"),
+            ):
                 if fname in known and abs(v[fname] - 100 * r) > 1e-6:
                     w.append(f"non-standard split: {label} usually equals 100 x ratio")
             if FieldName.STRIKE_DIVISOR_OR_REDUCTION in known:

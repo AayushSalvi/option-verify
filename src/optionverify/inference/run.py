@@ -2,11 +2,228 @@
 
 Phase 8. Command: `ov run --config configs/e1.yaml --split dev`.
 
-TODO
-- Grid = questions x conditions x models x thinking x seeds.
-- Run with the config's concurrency limit.
-- Write runs/{exp}/{run_id}/raw.jsonl plus a copy of the config (with its hash).
-
-Done when: a smoke test against the real server passes (reasoning_content empty with
-thinking off, non-empty with it on), and re-running the same config makes zero new requests.
+Grid = questions x evidence conditions x models x thinking x seeds. Each cell goes through
+the disk cache (runs/cache/responses.jsonl), so re-running a config sends zero new requests.
+Writes runs/{exp}/{run_id}/raw.jsonl (one row per grid cell, failures included with an
+`error`) plus config.yaml and meta.json. Only E1 is wired so far.
 """
+
+from __future__ import annotations
+
+import asyncio
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import jinja2
+
+from optionverify.config import (
+    E1Config,
+    ModelsConfig,
+    check_model_keys,
+    config_hash,
+    load_experiment_config,
+    load_models_config,
+)
+from optionverify.inference.client import (
+    DiskCache,
+    InferenceError,
+    Request,
+    VLLMClient,
+    request_key,
+)
+from optionverify.schemas import ContextItem, EvidenceLevel, Question
+
+# Template rendering must fail loudly on a missing variable.
+_JINJA = jinja2.Environment(undefined=jinja2.StrictUndefined, keep_trailing_newline=False)
+
+
+@dataclass(frozen=True)
+class GridItem:
+    question: Question
+    condition: EvidenceLevel
+    model_key: str
+    think: bool
+    seed: int
+    request: Request
+
+
+# --------------------------------------------------------------------------- inputs
+
+
+def read_contexts(path: Path) -> dict[tuple[str, str], list[ContextItem]]:
+    """(question_id, condition) -> ordered documents, from data/contexts/{exp}.jsonl."""
+    out: dict[tuple[str, str], list[ContextItem]] = {}
+    with path.open(encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            out[(row["question_id"], row["condition"])] = [
+                ContextItem.model_validate(i) for i in row["items"]
+            ]
+    return out
+
+
+def read_questions(path: Path) -> list[Question]:
+    with path.open(encoding="utf-8") as f:
+        return [Question.model_validate_json(line) for line in f if line.strip()]
+
+
+def render_messages(
+    cfg: E1Config, condition: EvidenceLevel, items: list[ContextItem], question: str, root: Path
+) -> list[dict[str, str]]:
+    system_file = cfg.closed_book_system if condition == EvidenceLevel.NONE else cfg.prompt_system
+    system = (root / system_file).read_text(encoding="utf-8").strip()
+    user = _JINJA.from_string((root / cfg.prompt_user).read_text(encoding="utf-8")).render(
+        documents=items, question=question
+    )
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
+
+
+# --------------------------------------------------------------------------- grid
+
+
+def build_grid(
+    cfg: E1Config,
+    models: ModelsConfig,
+    questions: list[Question],
+    contexts: dict[tuple[str, str], list[ContextItem]],
+    splits: dict[str, str],
+    split: str,
+    root: Path,
+    limit: int | None = None,
+) -> list[GridItem]:
+    chosen = sorted(
+        (q for q in questions if splits[q.event_id] == split), key=lambda q: q.question_id
+    )
+    if limit is not None:
+        chosen = chosen[:limit]
+    grid: list[GridItem] = []
+    for q in chosen:
+        for condition in cfg.evidence:
+            items = contexts[(q.question_id, condition.value)]
+            messages = render_messages(cfg, condition, items, q.text, root)
+            for model_key in cfg.models:
+                for think in cfg.thinking:
+                    for seed in cfg.seeds:
+                        req = Request(
+                            model=models.models[model_key].name,
+                            messages=messages,
+                            think=think,
+                            seed=seed,
+                            decoding=models.decoding_for(think),
+                        )
+                        grid.append(GridItem(q, condition, model_key, think, seed, req))
+    return grid
+
+
+def run_id_for(cfg: E1Config, models: ModelsConfig, split: str, limit: int | None) -> str:
+    """Deterministic: the same (config, split, decoding, limit) always lands in the same folder.
+    Endpoint URLs are excluded, so moving the server doesn't change the id."""
+    basis = {
+        "config": cfg.model_dump(mode="json"),
+        "split": split,
+        "limit": limit,
+        "models": {k: models.models[k].name for k in cfg.models},
+        "decoding": models.decoding.model_dump(mode="json"),
+    }
+    return f"{cfg.experiment}-{split}-{config_hash(basis)[:10]}"
+
+
+# --------------------------------------------------------------------------- execution
+
+
+async def _run_one(
+    item: GridItem, client: VLLMClient, sem: asyncio.Semaphore, run_id: str, chash: str
+) -> dict[str, Any]:
+    row: dict[str, Any] = {
+        "run_id": run_id,
+        "config_hash": chash,
+        "question_id": item.question.question_id,
+        "event_id": item.question.event_id,
+        "condition": item.condition.value,
+        "model": item.model_key,
+        "think": item.think,
+        "seed": item.seed,
+        "request_key": request_key(item.request),
+    }
+    async with sem:
+        try:
+            response, cached = await client.complete(item.request)
+        except InferenceError as exc:
+            return {**row, "error": str(exc), "cached": False}
+    return {
+        **row,
+        "error": None,
+        "cached": cached,
+        "content": response.content,
+        "reasoning_content": response.reasoning_content,
+        "finish_reason": response.finish_reason,
+        "prompt_tokens": response.prompt_tokens,
+        "completion_tokens": response.completion_tokens,
+        "reasoning_tokens": response.reasoning_tokens,
+    }
+
+
+async def run_grid(
+    grid: list[GridItem],
+    clients: dict[str, VLLMClient],
+    concurrency: int,
+    run_id: str,
+    chash: str,
+) -> list[dict[str, Any]]:
+    sem = asyncio.Semaphore(concurrency)
+    return await asyncio.gather(
+        *(_run_one(item, clients[item.model_key], sem, run_id, chash) for item in grid)
+    )
+
+
+def run_experiment(
+    config_path: Path,
+    split: str,
+    *,
+    models_path: Path = Path("configs/models.yaml"),
+    data_dir: Path = Path("data"),
+    runs_dir: Path = Path("runs"),
+    root: Path = Path("."),
+    limit: int | None = None,
+    clients: dict[str, VLLMClient] | None = None,
+) -> dict[str, Any]:
+    """Run (or resume) one experiment. Returns counts: total, cached, new, errors."""
+    cfg = load_experiment_config(config_path)
+    if not isinstance(cfg, E1Config):
+        raise NotImplementedError(f"ov run supports e1 only so far, got {cfg.experiment}")
+    models = load_models_config(models_path)
+    check_model_keys(cfg, models)
+
+    contexts = read_contexts(data_dir / "contexts" / f"{cfg.experiment}.jsonl")
+    questions = read_questions(data_dir / "questions" / "questions.jsonl")
+    splits = json.loads((data_dir / "splits.json").read_text(encoding="utf-8"))
+    grid = build_grid(cfg, models, questions, contexts, splits, split, root, limit)
+
+    run_id = run_id_for(cfg, models, split, limit)
+    chash = config_hash({"config": cfg.model_dump(mode="json"), "split": split, "limit": limit})
+    cache = DiskCache(runs_dir / "cache" / "responses.jsonl")
+    if clients is None:
+        clients = {k: VLLMClient(models.models[k].base_url, cache) for k in cfg.models}
+
+    rows = asyncio.run(run_grid(grid, clients, cfg.concurrency, run_id, chash))
+
+    out = runs_dir / cfg.experiment / run_id
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "raw.jsonl").open("w", encoding="utf-8") as f:
+        for row in rows:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    (out / "config.yaml").write_text(config_path.read_text(encoding="utf-8"), encoding="utf-8")
+    summary = {
+        "run_id": run_id,
+        "config_hash": chash,
+        "split": split,
+        "total": len(rows),
+        "cached": sum(1 for r in rows if r["cached"]),
+        "new": sum(1 for r in rows if not r["cached"] and not r["error"]),
+        "errors": sum(1 for r in rows if r["error"]),
+        "path": str(out),
+    }
+    (out / "meta.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return summary

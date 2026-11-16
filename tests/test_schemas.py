@@ -73,7 +73,12 @@ def test_fixture_questions_and_answers_load_and_align():
 
 def test_label_values_match_evaluation_doc():
     assert {x.value for x in CorrectnessLabel} == {
-        "correct", "hallucinated", "correct_abstain", "over_abstain", "invalid_json", "truncated"
+        "correct",
+        "hallucinated",
+        "correct_abstain",
+        "over_abstain",
+        "invalid_json",
+        "truncated",
     }
     assert SupportLabel("n/a") is SupportLabel.NA
 
@@ -185,8 +190,13 @@ def test_gold_accepts_other_valid_formats(gold_e901):
 # --------------------------------------------------------------------------- bad questions
 
 
-QUESTION = {"question_id": "Q1", "event_id": "E901", "qtype": "lookup",
-            "field": "new_multiplier", "text": "What is the multiplier?"}
+QUESTION = {
+    "question_id": "Q1",
+    "event_id": "E901",
+    "qtype": "lookup",
+    "field": "new_multiplier",
+    "text": "What is the multiplier?",
+}
 
 
 @pytest.mark.parametrize(
@@ -221,9 +231,16 @@ def test_bad_answer_raises(answer):
 # --------------------------------------------------------------------------- other records
 
 
-VARIANT = {"variant_id": "E901-ratio-small", "event_id": "E901", "source_memo_id": "F0001",
-           "field": "adjustment_ratio", "original_value": "2-for-1", "new_value": "3-for-1",
-           "magnitude": "small", "authentic": False}
+VARIANT = {
+    "variant_id": "E901-ratio-small",
+    "event_id": "E901",
+    "source_memo_id": "F0001",
+    "field": "adjustment_ratio",
+    "original_value": "2-for-1",
+    "new_value": "3-for-1",
+    "magnitude": "small",
+    "authentic": False,
+}
 
 
 def test_counterfactual_variant_loads():
@@ -259,8 +276,14 @@ def test_model_output_ignores_extra_keys_but_needs_answer():
 
 
 def test_distractor_meta():
-    row = {"memo_id": "55555", "ticker": "XYZ", "event_type": "merger",
-           "memo_date": "2024-05-21", "distractor_kind": "same_issuer", "for_event_id": "E901"}
+    row = {
+        "memo_id": "55555",
+        "ticker": "XYZ",
+        "event_type": "merger",
+        "memo_date": "2024-05-21",
+        "distractor_kind": "same_issuer",
+        "for_event_id": "E901",
+    }
     DistractorMeta.model_validate(row)
     with pytest.raises(ValidationError):
         DistractorMeta.model_validate({**row, "distractor_kind": "random"})
@@ -269,9 +292,18 @@ def test_distractor_meta():
 
 
 def test_scored_answer():
-    row = {"run_id": "r1", "question_id": "E901-Q1", "event_id": "E901", "model": "qwen3-8b",
-           "think": False, "seed": 0, "condition": "correct", "answer": None,
-           "correctness": "invalid_json", "support": "n/a"}
+    row = {
+        "run_id": "r1",
+        "question_id": "E901-Q1",
+        "event_id": "E901",
+        "model": "qwen3-8b",
+        "think": False,
+        "seed": 0,
+        "condition": "correct",
+        "answer": None,
+        "correctness": "invalid_json",
+        "support": "n/a",
+    }
     assert ScoredAnswer.model_validate(row).correctness is CorrectnessLabel.INVALID_JSON
     with pytest.raises(ValidationError):
         ScoredAnswer.model_validate({**row, "correctness": "wrong"})

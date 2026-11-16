@@ -26,13 +26,21 @@ def make_rows(counts=None):
     for etype, n in counts.items():
         for _ in range(n):
             i += 1
-            rows.append({
-                "event_id": f"E{i:03d}", "ticker": f"T{i}", "issuer": f"Issuer {i}, Inc.",
-                "event_type": etype.value, "memo_id": str(50000 + i),
-                "memo_date": "2024-05-20", "announcement_date": "2024-05-01",
-                "effective_date": "2024-06-10", "memo_url": f"https://example.invalid/{i}",
-                "well_known": "false", "split": "",
-            })
+            rows.append(
+                {
+                    "event_id": f"E{i:03d}",
+                    "ticker": f"T{i}",
+                    "issuer": f"Issuer {i}, Inc.",
+                    "event_type": etype.value,
+                    "memo_id": str(50000 + i),
+                    "memo_date": "2024-05-20",
+                    "announcement_date": "2024-05-01",
+                    "effective_date": "2024-06-10",
+                    "memo_url": f"https://example.invalid/{i}",
+                    "well_known": "false",
+                    "split": "",
+                }
+            )
     return rows
 
 
@@ -101,8 +109,10 @@ def test_header_must_match(tmp_path):
 def test_unquoted_comma_is_caught(tmp_path):
     csv_path, memos = write_dataset(tmp_path, make_rows())
     with csv_path.open("a", encoding="utf-8") as f:
-        f.write("E999,XYZ,Acme, Inc.,split_standard,59999,2024-05-20,2024-05-01,"
-                "2024-06-10,https://x,false,\n")
+        f.write(
+            "E999,XYZ,Acme, Inc.,split_standard,59999,2024-05-20,2024-05-01,"
+            "2024-06-10,https://x,false,\n"
+        )
     assert any("too many cells" in e for e in check_events(csv_path, memos).errors)
 
 
@@ -196,8 +206,15 @@ def test_csv_split_disagreeing_with_assignment_blocks_writing(tmp_path):
 def test_cli_check_events_ok_then_frozen(tmp_path):
     csv_path, memos = write_dataset(tmp_path, make_rows())
     splits = tmp_path / "splits.json"
-    args = ["check-events", "--events-csv", str(csv_path), "--memos-dir", str(memos),
-            "--splits", str(splits)]
+    args = [
+        "check-events",
+        "--events-csv",
+        str(csv_path),
+        "--memos-dir",
+        str(memos),
+        "--splits",
+        str(splits),
+    ]
     first = CliRunner().invoke(app, args)
     assert first.exit_code == 0, first.output
     assert "wrote" in first.output and splits.exists()
@@ -207,9 +224,18 @@ def test_cli_check_events_ok_then_frozen(tmp_path):
 
 def test_cli_check_events_fails_on_empty_list(tmp_path):
     csv_path, memos = write_dataset(tmp_path, [])
-    result = CliRunner().invoke(app, ["check-events", "--events-csv", str(csv_path),
-                                      "--memos-dir", str(memos),
-                                      "--splits", str(tmp_path / "s.json")])
+    result = CliRunner().invoke(
+        app,
+        [
+            "check-events",
+            "--events-csv",
+            str(csv_path),
+            "--memos-dir",
+            str(memos),
+            "--splits",
+            str(tmp_path / "s.json"),
+        ],
+    )
     assert result.exit_code == 1
     assert "FAILED" in result.output
     assert not (tmp_path / "s.json").exists()

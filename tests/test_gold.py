@@ -69,8 +69,10 @@ def test_template_is_blank_with_metadata(ws):
     t = make_template(events["E902"], "opus")
     assert (t["ticker"], t["event_type"], t["memo_id"]) == ("ABCD", "split_nonstandard", "F0002")
     assert set(t["fields"]) == {f.value for f in FieldName}
-    assert all(v == {"value": None, "answerable": None, "evidence": None, "offsets": None}
-               for v in t["fields"].values())
+    assert all(
+        v == {"value": None, "answerable": None, "evidence": None, "offsets": None}
+        for v in t["fields"].values()
+    )
     assert t["annotators"] == ["opus"] and t["reconciled"] is False
 
 
@@ -112,8 +114,10 @@ def test_valid_final_gold_passes(ws):
 @pytest.mark.parametrize(
     ("mutate", "message"),
     [
-        (lambda g: g["fields"]["new_multiplier"].update(evidence="Multiplier: 1000"),
-         "not in the memo text"),
+        (
+            lambda g: g["fields"]["new_multiplier"].update(evidence="Multiplier: 1000"),
+            "not in the memo text",
+        ),
         (lambda g: g["fields"]["new_multiplier"].update(offsets=[0, 15]), "point elsewhere"),
         (lambda g: g.update(ticker="XYZQ"), "ticker"),
         (lambda g: g.update(reconciled=False), "reconciled"),
@@ -150,7 +154,8 @@ def test_blank_template_fails_validation(ws):
 
     events, _ = load_event_index(ws / "events.csv")
     (ws / "gold/annotations/E901.A.json").write_text(
-        json.dumps(make_template(events["E901"], "A")), encoding="utf-8")
+        json.dumps(make_template(events["E901"], "A")), encoding="utf-8"
+    )
     assert not run_validate(ws, annotations=True).ok
 
 
@@ -214,8 +219,9 @@ def two_annotators(ws, **b_changes):
 
 def test_agreement_counts_and_csv(ws):
     # "divide by 2.00" vs "divide by 2" is the same answer; 10 vs 100 is not.
-    annotations = two_annotators(ws, new_multiplier=10,
-                                 strike_divisor_or_reduction="divide by 2.00")
+    annotations = two_annotators(
+        ws, new_multiplier=10, strike_divisor_or_reduction="divide by 2.00"
+    )
     report = compare(annotations)
     assert len(report.rows) == 18
     disagreements = [(r["event_id"], r["field"]) for r in report.disagreements]
@@ -246,8 +252,11 @@ def test_merge_requires_resolution_then_produces_valid_gold(ws):
     text = (ws / "text" / "F0001.txt").read_text(encoding="utf-8")
     with pytest.raises(MergeError, match="new_multiplier"):
         merge_event(annotations["E901"], None, text)
-    gold = merge_event(annotations["E901"], {"fields": {"new_multiplier": {
-        "choose": "A", "note": "memo says 100"}}}, text)
+    gold = merge_event(
+        annotations["E901"],
+        {"fields": {"new_multiplier": {"choose": "A", "note": "memo says 100"}}},
+        text,
+    )
     assert gold.fields[FieldName.NEW_MULTIPLIER].value == 100
     assert gold.reconciled and gold.annotators == ["A", "B"]
     assert "memo says 100" in gold.notes
@@ -256,8 +265,15 @@ def test_merge_requires_resolution_then_produces_valid_gold(ws):
 def test_human_override_of_an_agreed_field(ws):
     annotations = two_annotators(ws)  # A and B agree on everything
     text = (ws / "text" / "F0001.txt").read_text(encoding="utf-8")
-    override = {"fields": {"cash_in_lieu": {"choose": "custom", "note": "reviewer decision",
-                                            "custom": {"value": UNKNOWN, "answerable": False}}}}
+    override = {
+        "fields": {
+            "cash_in_lieu": {
+                "choose": "custom",
+                "note": "reviewer decision",
+                "custom": {"value": UNKNOWN, "answerable": False},
+            }
+        }
+    }
     gold = merge_event(annotations["E901"], override, text)
     assert "cash_in_lieu: overrode agreed answer with custom" in gold.notes
     # Re-running the agreement keeps an override on a field that has no disagreement.
@@ -274,8 +290,11 @@ def test_merge_custom_answer_gets_offsets(ws):
     annotations = two_annotators(ws, new_multiplier=10)
     text = (ws / "text" / "F0001.txt").read_text(encoding="utf-8")
     custom = {"value": 100, "answerable": True, "evidence": "Multiplier: 100 (e.g."}
-    gold = merge_event(annotations["E901"], {"fields": {"new_multiplier": {
-        "choose": "custom", "custom": custom}}}, text)
+    gold = merge_event(
+        annotations["E901"],
+        {"fields": {"new_multiplier": {"choose": "custom", "custom": custom}}},
+        text,
+    )
     s, e = gold.fields[FieldName.NEW_MULTIPLIER].offsets
     assert text[s:e] == "Multiplier: 100 (e.g."
 
@@ -308,8 +327,10 @@ def test_cli_gold_workflow(ws):
         save(ws, annotation(eid, "B", **({"new_multiplier": 10} if eid == "E901" else {})))
     text = ["--text-dir", str(ws / "text")]
     for who in ("A", "B"):
-        out = r.invoke(app, ["validate-gold", "--annotations", "--annotator", who,
-                             "--fill-offsets", *paths, *text])
+        out = r.invoke(
+            app,
+            ["validate-gold", "--annotations", "--annotator", who, "--fill-offsets", *paths, *text],
+        )
         assert out.exit_code == 0, out.output
     table = ws / "agreement.csv"
     out = r.invoke(app, ["gold-agreement", "--gold-dir", str(ws / "gold"), "--table", str(table)])
