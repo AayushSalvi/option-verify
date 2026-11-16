@@ -12,6 +12,7 @@ from typing import Annotated
 import typer
 
 from optionverify import events, schemas
+from optionverify.contexts import build as contexts_build
 from optionverify.gold import agreement as gold_agreement_mod
 from optionverify.gold import merge as gold_merge_mod
 from optionverify.gold import validate as gold_validate
@@ -246,9 +247,21 @@ def make_questions(
 
 
 @app.command("build-contexts")
-def build_contexts(exp: ExpOpt) -> None:
+def build_contexts(
+    exp: ExpOpt,
+    data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
+    questions: Annotated[Path, typer.Option(help="Questions file.")] = Path(
+        "data/questions/questions.jsonl"
+    ),
+    out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path("data/contexts"),
+    seed: Annotated[int, typer.Option(help="Seed for distractors and positions.")] = 0,
+) -> None:
     """[Phase 7] Build none / correct / correct+4 contexts per question."""
-    _todo("Phase 7: contexts/build.py")
+    if exp != "e1":
+        _todo(f"Phase {'13' if exp == 'e2' else '14'}: contexts for {exp}")
+    ctx, meta = contexts_build.make_contexts(data_dir, questions, out_dir, exp, seed)
+    n = sum(1 for _ in ctx.open(encoding="utf-8"))
+    typer.secho(f"build-contexts OK: {n} contexts -> {ctx}, {meta}", fg=typer.colors.GREEN)
 
 
 @app.command()

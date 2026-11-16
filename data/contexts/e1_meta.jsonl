@@ -1,0 +1,525 @@
+{"question_id": "E001-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E001-Q1", "condition": "correct", "correct_source_id": "36159", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E001-Q1", "condition": "correct+4", "correct_source_id": "36159", "correct_position": 1, "distractor_kinds": {"36157": "same_week", "36513": "lookalike", "36202": "superseded", "36161": "same_week"}}
+{"question_id": "E001-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E001-Q2", "condition": "correct", "correct_source_id": "36159", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E001-Q2", "condition": "correct+4", "correct_source_id": "36159", "correct_position": 3, "distractor_kinds": {"36513": "lookalike", "36157": "same_week", "36202": "superseded", "36161": "same_week"}}
+{"question_id": "E001-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E001-Q3", "condition": "correct", "correct_source_id": "36159", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E001-Q3", "condition": "correct+4", "correct_source_id": "36159", "correct_position": 4, "distractor_kinds": {"36202": "superseded", "36157": "same_week", "36513": "lookalike", "36161": "same_week"}}
+{"question_id": "E001-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E001-Q4", "condition": "correct", "correct_source_id": "36159", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E001-Q4", "condition": "correct+4", "correct_source_id": "36159", "correct_position": 5, "distractor_kinds": {"36157": "same_week", "36513": "lookalike", "36202": "superseded", "36161": "same_week"}}
+{"question_id": "E001-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E001-Q5", "condition": "correct", "correct_source_id": "36159", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E001-Q5", "condition": "correct+4", "correct_source_id": "36159", "correct_position": 2, "distractor_kinds": {"36202": "superseded", "36161": "same_week", "36513": "lookalike", "36157": "same_week"}}
+{"question_id": "E002-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E002-Q1", "condition": "correct", "correct_source_id": "36337", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E002-Q1", "condition": "correct+4", "correct_source_id": "36337", "correct_position": 1, "distractor_kinds": {"36328": "same_week", "36710": "lookalike", "36212": "superseded", "43914": "same_issuer"}}
+{"question_id": "E002-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E002-Q2", "condition": "correct", "correct_source_id": "36337", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E002-Q2", "condition": "correct+4", "correct_source_id": "36337", "correct_position": 5, "distractor_kinds": {"36710": "lookalike", "43914": "same_issuer", "36212": "superseded", "36328": "same_week"}}
+{"question_id": "E002-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E002-Q3", "condition": "correct", "correct_source_id": "36337", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E002-Q3", "condition": "correct+4", "correct_source_id": "36337", "correct_position": 2, "distractor_kinds": {"36342": "same_week", "43914": "same_issuer", "36710": "lookalike", "36212": "superseded"}}
+{"question_id": "E002-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E002-Q4", "condition": "correct", "correct_source_id": "36337", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E002-Q4", "condition": "correct+4", "correct_source_id": "36337", "correct_position": 3, "distractor_kinds": {"36710": "lookalike", "36328": "same_week", "36212": "superseded", "43914": "same_issuer"}}
+{"question_id": "E002-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E002-Q5", "condition": "correct", "correct_source_id": "36337", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E002-Q5", "condition": "correct+4", "correct_source_id": "36337", "correct_position": 4, "distractor_kinds": {"43914": "same_issuer", "36342": "same_week", "36212": "superseded", "36710": "lookalike"}}
+{"question_id": "E003-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E003-Q1", "condition": "correct", "correct_source_id": "36445", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E003-Q1", "condition": "correct+4", "correct_source_id": "36445", "correct_position": 1, "distractor_kinds": {"36510": "superseded", "36456": "same_week", "36448": "same_week", "38909": "same_week"}}
+{"question_id": "E003-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E003-Q2", "condition": "correct", "correct_source_id": "36445", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E003-Q2", "condition": "correct+4", "correct_source_id": "36445", "correct_position": 5, "distractor_kinds": {"36456": "same_week", "36510": "superseded", "36448": "same_week", "51510": "lookalike"}}
+{"question_id": "E003-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E003-Q3", "condition": "correct", "correct_source_id": "36445", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E003-Q3", "condition": "correct+4", "correct_source_id": "36445", "correct_position": 3, "distractor_kinds": {"36510": "superseded", "36448": "same_week", "36456": "same_week", "49633": "same_week"}}
+{"question_id": "E003-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E003-Q4", "condition": "correct", "correct_source_id": "36445", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E003-Q4", "condition": "correct+4", "correct_source_id": "36445", "correct_position": 2, "distractor_kinds": {"36510": "superseded", "36456": "same_week", "36448": "same_week", "50501": "same_week"}}
+{"question_id": "E003-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E003-Q5", "condition": "correct", "correct_source_id": "36445", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E003-Q5", "condition": "correct+4", "correct_source_id": "36445", "correct_position": 4, "distractor_kinds": {"36510": "superseded", "36456": "same_week", "36448": "same_week", "44928": "superseded"}}
+{"question_id": "E004-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E004-Q1", "condition": "correct", "correct_source_id": "36830", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E004-Q1", "condition": "correct+4", "correct_source_id": "36830", "correct_position": 4, "distractor_kinds": {"37189": "superseded", "48224": "lookalike", "43160": "same_issuer", "36838": "same_week"}}
+{"question_id": "E004-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E004-Q2", "condition": "correct", "correct_source_id": "36830", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E004-Q2", "condition": "correct+4", "correct_source_id": "36830", "correct_position": 1, "distractor_kinds": {"37189": "superseded", "48224": "lookalike", "36827": "same_week", "43160": "same_issuer"}}
+{"question_id": "E004-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E004-Q3", "condition": "correct", "correct_source_id": "36830", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E004-Q3", "condition": "correct+4", "correct_source_id": "36830", "correct_position": 3, "distractor_kinds": {"48224": "lookalike", "43160": "same_issuer", "36838": "same_week", "37189": "superseded"}}
+{"question_id": "E004-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E004-Q4", "condition": "correct", "correct_source_id": "36830", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E004-Q4", "condition": "correct+4", "correct_source_id": "36830", "correct_position": 2, "distractor_kinds": {"37189": "superseded", "48224": "lookalike", "43160": "same_issuer", "36827": "same_week"}}
+{"question_id": "E004-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E004-Q5", "condition": "correct", "correct_source_id": "36830", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E004-Q5", "condition": "correct+4", "correct_source_id": "36830", "correct_position": 5, "distractor_kinds": {"43160": "same_issuer", "37189": "superseded", "36827": "same_week", "48224": "lookalike"}}
+{"question_id": "E005-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E005-Q1", "condition": "correct", "correct_source_id": "37715", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E005-Q1", "condition": "correct+4", "correct_source_id": "37715", "correct_position": 1, "distractor_kinds": {"37713": "same_week", "37701": "superseded", "37711": "same_week", "36448": "same_week"}}
+{"question_id": "E005-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E005-Q2", "condition": "correct", "correct_source_id": "37715", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E005-Q2", "condition": "correct+4", "correct_source_id": "37715", "correct_position": 4, "distractor_kinds": {"37711": "same_week", "37701": "superseded", "37713": "same_week", "53787": "same_week"}}
+{"question_id": "E005-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E005-Q3", "condition": "correct", "correct_source_id": "37715", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E005-Q3", "condition": "correct+4", "correct_source_id": "37715", "correct_position": 5, "distractor_kinds": {"37711": "same_week", "37701": "superseded", "37713": "same_week", "55592": "lookalike"}}
+{"question_id": "E005-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E005-Q4", "condition": "correct", "correct_source_id": "37715", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E005-Q4", "condition": "correct+4", "correct_source_id": "37715", "correct_position": 2, "distractor_kinds": {"37701": "superseded", "37713": "same_week", "37711": "same_week", "42333": "superseded"}}
+{"question_id": "E005-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E005-Q5", "condition": "correct", "correct_source_id": "37715", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E005-Q5", "condition": "correct+4", "correct_source_id": "37715", "correct_position": 3, "distractor_kinds": {"37711": "same_week", "37701": "superseded", "37713": "same_week", "41107": "superseded"}}
+{"question_id": "E006-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E006-Q1", "condition": "correct", "correct_source_id": "37971", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E006-Q1", "condition": "correct+4", "correct_source_id": "37971", "correct_position": 3, "distractor_kinds": {"37929": "superseded", "37975": "same_week", "51659": "lookalike", "37973": "same_week"}}
+{"question_id": "E006-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E006-Q2", "condition": "correct", "correct_source_id": "37971", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E006-Q2", "condition": "correct+4", "correct_source_id": "37971", "correct_position": 4, "distractor_kinds": {"37975": "same_week", "37929": "superseded", "51659": "lookalike", "37973": "same_week"}}
+{"question_id": "E006-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E006-Q3", "condition": "correct", "correct_source_id": "37971", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E006-Q3", "condition": "correct+4", "correct_source_id": "37971", "correct_position": 1, "distractor_kinds": {"51659": "lookalike", "37975": "same_week", "37929": "superseded", "37973": "same_week"}}
+{"question_id": "E006-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E006-Q4", "condition": "correct", "correct_source_id": "37971", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E006-Q4", "condition": "correct+4", "correct_source_id": "37971", "correct_position": 2, "distractor_kinds": {"37929": "superseded", "51659": "lookalike", "37975": "same_week", "37973": "same_week"}}
+{"question_id": "E006-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E006-Q5", "condition": "correct", "correct_source_id": "37971", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E006-Q5", "condition": "correct+4", "correct_source_id": "37971", "correct_position": 5, "distractor_kinds": {"37929": "superseded", "37975": "same_week", "51659": "lookalike", "37973": "same_week"}}
+{"question_id": "E007-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E007-Q1", "condition": "correct", "correct_source_id": "38136", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E007-Q1", "condition": "correct+4", "correct_source_id": "38136", "correct_position": 4, "distractor_kinds": {"36703": "lookalike", "38135": "same_week", "38154": "superseded", "38134": "same_week"}}
+{"question_id": "E007-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E007-Q2", "condition": "correct", "correct_source_id": "38136", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E007-Q2", "condition": "correct+4", "correct_source_id": "38136", "correct_position": 1, "distractor_kinds": {"36703": "lookalike", "38135": "same_week", "38154": "superseded", "38134": "same_week"}}
+{"question_id": "E007-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E007-Q3", "condition": "correct", "correct_source_id": "38136", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E007-Q3", "condition": "correct+4", "correct_source_id": "38136", "correct_position": 2, "distractor_kinds": {"38134": "same_week", "36703": "lookalike", "38154": "superseded", "38135": "same_week"}}
+{"question_id": "E007-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E007-Q4", "condition": "correct", "correct_source_id": "38136", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E007-Q4", "condition": "correct+4", "correct_source_id": "38136", "correct_position": 3, "distractor_kinds": {"36703": "lookalike", "38135": "same_week", "38154": "superseded", "38134": "same_week"}}
+{"question_id": "E008-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E008-Q1", "condition": "correct", "correct_source_id": "38572", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E008-Q1", "condition": "correct+4", "correct_source_id": "38572", "correct_position": 5, "distractor_kinds": {"38577": "same_week", "39487": "same_issuer", "38627": "superseded", "38573": "same_week"}}
+{"question_id": "E008-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E008-Q2", "condition": "correct", "correct_source_id": "38572", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E008-Q2", "condition": "correct+4", "correct_source_id": "38572", "correct_position": 1, "distractor_kinds": {"38627": "superseded", "38577": "same_week", "39487": "same_issuer", "38573": "same_week"}}
+{"question_id": "E008-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E008-Q3", "condition": "correct", "correct_source_id": "38572", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E008-Q3", "condition": "correct+4", "correct_source_id": "38572", "correct_position": 2, "distractor_kinds": {"39487": "same_issuer", "38627": "superseded", "38573": "same_week", "38577": "same_week"}}
+{"question_id": "E008-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E008-Q4", "condition": "correct", "correct_source_id": "38572", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E008-Q4", "condition": "correct+4", "correct_source_id": "38572", "correct_position": 5, "distractor_kinds": {"39487": "same_issuer", "38627": "superseded", "38577": "same_week", "38573": "same_week"}}
+{"question_id": "E008-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E008-Q5", "condition": "correct", "correct_source_id": "38572", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E008-Q5", "condition": "correct+4", "correct_source_id": "38572", "correct_position": 4, "distractor_kinds": {"39487": "same_issuer", "38627": "superseded", "38577": "same_week", "38573": "same_week"}}
+{"question_id": "E009-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E009-Q1", "condition": "correct", "correct_source_id": "38905", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E009-Q1", "condition": "correct+4", "correct_source_id": "38905", "correct_position": 3, "distractor_kinds": {"38901": "same_week", "39673": "lookalike", "38932": "superseded", "38909": "same_week"}}
+{"question_id": "E009-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E009-Q2", "condition": "correct", "correct_source_id": "38905", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E009-Q2", "condition": "correct+4", "correct_source_id": "38905", "correct_position": 5, "distractor_kinds": {"38932": "superseded", "38909": "same_week", "39673": "lookalike", "38901": "same_week"}}
+{"question_id": "E009-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E009-Q3", "condition": "correct", "correct_source_id": "38905", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E009-Q3", "condition": "correct+4", "correct_source_id": "38905", "correct_position": 4, "distractor_kinds": {"38909": "same_week", "39673": "lookalike", "38932": "superseded", "38901": "same_week"}}
+{"question_id": "E009-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E009-Q4", "condition": "correct", "correct_source_id": "38905", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E009-Q4", "condition": "correct+4", "correct_source_id": "38905", "correct_position": 2, "distractor_kinds": {"39673": "lookalike", "38909": "same_week", "38932": "superseded", "38901": "same_week"}}
+{"question_id": "E009-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E009-Q5", "condition": "correct", "correct_source_id": "38905", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E009-Q5", "condition": "correct+4", "correct_source_id": "38905", "correct_position": 3, "distractor_kinds": {"38932": "superseded", "38901": "same_week", "39673": "lookalike", "38909": "same_week"}}
+{"question_id": "E010-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E010-Q1", "condition": "correct", "correct_source_id": "40901", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E010-Q1", "condition": "correct+4", "correct_source_id": "40901", "correct_position": 1, "distractor_kinds": {"41055": "superseded", "42438": "same_issuer", "40927": "same_week", "40902": "lookalike"}}
+{"question_id": "E010-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E010-Q2", "condition": "correct", "correct_source_id": "40901", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E010-Q2", "condition": "correct+4", "correct_source_id": "40901", "correct_position": 1, "distractor_kinds": {"40893": "same_week", "41055": "superseded", "40902": "lookalike", "42438": "same_issuer"}}
+{"question_id": "E010-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E010-Q3", "condition": "correct", "correct_source_id": "40901", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E010-Q3", "condition": "correct+4", "correct_source_id": "40901", "correct_position": 3, "distractor_kinds": {"41055": "superseded", "40902": "lookalike", "40893": "same_week", "42438": "same_issuer"}}
+{"question_id": "E010-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E010-Q4", "condition": "correct", "correct_source_id": "40901", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E010-Q4", "condition": "correct+4", "correct_source_id": "40901", "correct_position": 5, "distractor_kinds": {"41055": "superseded", "40927": "same_week", "40902": "lookalike", "42438": "same_issuer"}}
+{"question_id": "E010-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E010-Q5", "condition": "correct", "correct_source_id": "40901", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E010-Q5", "condition": "correct+4", "correct_source_id": "40901", "correct_position": 4, "distractor_kinds": {"40902": "lookalike", "40927": "same_week", "42438": "same_issuer", "41055": "superseded"}}
+{"question_id": "E011-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E011-Q1", "condition": "correct", "correct_source_id": "41087", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E011-Q1", "condition": "correct+4", "correct_source_id": "41087", "correct_position": 2, "distractor_kinds": {"41169": "superseded", "41085": "same_week", "41086": "same_week", "49238": "same_week"}}
+{"question_id": "E011-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E011-Q2", "condition": "correct", "correct_source_id": "41087", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E011-Q2", "condition": "correct+4", "correct_source_id": "41087", "correct_position": 5, "distractor_kinds": {"41086": "same_week", "41169": "superseded", "41085": "same_week", "43278": "same_week"}}
+{"question_id": "E011-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E011-Q3", "condition": "correct", "correct_source_id": "41087", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E011-Q3", "condition": "correct+4", "correct_source_id": "41087", "correct_position": 4, "distractor_kinds": {"41086": "same_week", "41169": "superseded", "41085": "same_week", "49238": "same_week"}}
+{"question_id": "E011-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E011-Q4", "condition": "correct", "correct_source_id": "41087", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E011-Q4", "condition": "correct+4", "correct_source_id": "41087", "correct_position": 1, "distractor_kinds": {"41169": "superseded", "41085": "same_week", "41086": "same_week", "51351": "lookalike"}}
+{"question_id": "E011-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E011-Q5", "condition": "correct", "correct_source_id": "41087", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E011-Q5", "condition": "correct+4", "correct_source_id": "41087", "correct_position": 3, "distractor_kinds": {"41169": "superseded", "41086": "same_week", "41085": "same_week", "39487": "same_issuer"}}
+{"question_id": "E012-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E012-Q1", "condition": "correct", "correct_source_id": "41300", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E012-Q1", "condition": "correct+4", "correct_source_id": "41300", "correct_position": 2, "distractor_kinds": {"41307": "same_week", "41107": "superseded", "37412": "lookalike", "41284": "same_week"}}
+{"question_id": "E012-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E012-Q2", "condition": "correct", "correct_source_id": "41300", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E012-Q2", "condition": "correct+4", "correct_source_id": "41300", "correct_position": 2, "distractor_kinds": {"41107": "superseded", "41307": "same_week", "37412": "lookalike", "41284": "same_week"}}
+{"question_id": "E012-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E012-Q3", "condition": "correct", "correct_source_id": "41300", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E012-Q3", "condition": "correct+4", "correct_source_id": "41300", "correct_position": 4, "distractor_kinds": {"41284": "same_week", "41107": "superseded", "37412": "lookalike", "41307": "same_week"}}
+{"question_id": "E012-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E012-Q4", "condition": "correct", "correct_source_id": "41300", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E012-Q4", "condition": "correct+4", "correct_source_id": "41300", "correct_position": 1, "distractor_kinds": {"41307": "same_week", "37412": "lookalike", "41107": "superseded", "41284": "same_week"}}
+{"question_id": "E012-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E012-Q5", "condition": "correct", "correct_source_id": "41300", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E012-Q5", "condition": "correct+4", "correct_source_id": "41300", "correct_position": 3, "distractor_kinds": {"41284": "same_week", "37412": "lookalike", "41107": "superseded", "41307": "same_week"}}
+{"question_id": "E013-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E013-Q1", "condition": "correct", "correct_source_id": "42319", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E013-Q1", "condition": "correct+4", "correct_source_id": "42319", "correct_position": 5, "distractor_kinds": {"42318": "same_week", "42785": "lookalike", "42333": "superseded", "42317": "same_week"}}
+{"question_id": "E013-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E013-Q2", "condition": "correct", "correct_source_id": "42319", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E013-Q2", "condition": "correct+4", "correct_source_id": "42319", "correct_position": 3, "distractor_kinds": {"42785": "lookalike", "42318": "same_week", "42333": "superseded", "42317": "same_week"}}
+{"question_id": "E013-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E013-Q3", "condition": "correct", "correct_source_id": "42319", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E013-Q3", "condition": "correct+4", "correct_source_id": "42319", "correct_position": 1, "distractor_kinds": {"42317": "same_week", "42333": "superseded", "42785": "lookalike", "42318": "same_week"}}
+{"question_id": "E013-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E013-Q4", "condition": "correct", "correct_source_id": "42319", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E013-Q4", "condition": "correct+4", "correct_source_id": "42319", "correct_position": 4, "distractor_kinds": {"42785": "lookalike", "42317": "same_week", "42333": "superseded", "42318": "same_week"}}
+{"question_id": "E014-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E014-Q1", "condition": "correct", "correct_source_id": "43249", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E014-Q1", "condition": "correct+4", "correct_source_id": "43249", "correct_position": 5, "distractor_kinds": {"43251": "lookalike", "43278": "same_week", "43411": "superseded", "43241": "same_week"}}
+{"question_id": "E014-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E014-Q2", "condition": "correct", "correct_source_id": "43249", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E014-Q2", "condition": "correct+4", "correct_source_id": "43249", "correct_position": 2, "distractor_kinds": {"43251": "lookalike", "43411": "superseded", "43241": "same_week", "43278": "same_week"}}
+{"question_id": "E014-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E014-Q3", "condition": "correct", "correct_source_id": "43249", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E014-Q3", "condition": "correct+4", "correct_source_id": "43249", "correct_position": 1, "distractor_kinds": {"43251": "lookalike", "43411": "superseded", "43278": "same_week", "43241": "same_week"}}
+{"question_id": "E014-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E014-Q4", "condition": "correct", "correct_source_id": "43249", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E014-Q4", "condition": "correct+4", "correct_source_id": "43249", "correct_position": 2, "distractor_kinds": {"43251": "lookalike", "43411": "superseded", "43241": "same_week", "43278": "same_week"}}
+{"question_id": "E014-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E014-Q5", "condition": "correct", "correct_source_id": "43249", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E014-Q5", "condition": "correct+4", "correct_source_id": "43249", "correct_position": 4, "distractor_kinds": {"43278": "same_week", "43251": "lookalike", "43411": "superseded", "43241": "same_week"}}
+{"question_id": "E015-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E015-Q1", "condition": "correct", "correct_source_id": "44043", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E015-Q1", "condition": "correct+4", "correct_source_id": "44043", "correct_position": 3, "distractor_kinds": {"44031": "same_week", "57916": "lookalike", "44128": "superseded", "42161": "same_issuer"}}
+{"question_id": "E015-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E015-Q2", "condition": "correct", "correct_source_id": "44043", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E015-Q2", "condition": "correct+4", "correct_source_id": "44043", "correct_position": 5, "distractor_kinds": {"42161": "same_issuer", "44038": "same_week", "44128": "superseded", "57916": "lookalike"}}
+{"question_id": "E015-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E015-Q3", "condition": "correct", "correct_source_id": "44043", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E015-Q3", "condition": "correct+4", "correct_source_id": "44043", "correct_position": 1, "distractor_kinds": {"44031": "same_week", "42161": "same_issuer", "44128": "superseded", "57916": "lookalike"}}
+{"question_id": "E015-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E015-Q4", "condition": "correct", "correct_source_id": "44043", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E015-Q4", "condition": "correct+4", "correct_source_id": "44043", "correct_position": 2, "distractor_kinds": {"42161": "same_issuer", "44128": "superseded", "57916": "lookalike", "44031": "same_week"}}
+{"question_id": "E015-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E015-Q5", "condition": "correct", "correct_source_id": "44043", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E015-Q5", "condition": "correct+4", "correct_source_id": "44043", "correct_position": 4, "distractor_kinds": {"57916": "lookalike", "44128": "superseded", "42161": "same_issuer", "44038": "same_week"}}
+{"question_id": "E016-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E016-Q1", "condition": "correct", "correct_source_id": "44789", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E016-Q1", "condition": "correct+4", "correct_source_id": "44789", "correct_position": 3, "distractor_kinds": {"44803": "superseded", "44194": "lookalike", "44000": "same_issuer", "44807": "same_week"}}
+{"question_id": "E016-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E016-Q2", "condition": "correct", "correct_source_id": "44789", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E016-Q2", "condition": "correct+4", "correct_source_id": "44789", "correct_position": 5, "distractor_kinds": {"44791": "same_week", "44803": "superseded", "44000": "same_issuer", "44194": "lookalike"}}
+{"question_id": "E016-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E016-Q3", "condition": "correct", "correct_source_id": "44789", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E016-Q3", "condition": "correct+4", "correct_source_id": "44789", "correct_position": 1, "distractor_kinds": {"44000": "same_issuer", "44803": "superseded", "44807": "same_week", "44194": "lookalike"}}
+{"question_id": "E016-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E016-Q4", "condition": "correct", "correct_source_id": "44789", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E016-Q4", "condition": "correct+4", "correct_source_id": "44789", "correct_position": 3, "distractor_kinds": {"44000": "same_issuer", "44803": "superseded", "44194": "lookalike", "44791": "same_week"}}
+{"question_id": "E016-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E016-Q5", "condition": "correct", "correct_source_id": "44789", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E016-Q5", "condition": "correct+4", "correct_source_id": "44789", "correct_position": 2, "distractor_kinds": {"44000": "same_issuer", "44807": "same_week", "44803": "superseded", "44194": "lookalike"}}
+{"question_id": "E017-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E017-Q1", "condition": "correct", "correct_source_id": "44894", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E017-Q1", "condition": "correct+4", "correct_source_id": "44894", "correct_position": 5, "distractor_kinds": {"44906": "same_week", "45139": "lookalike", "44928": "superseded", "44905": "same_week"}}
+{"question_id": "E017-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E017-Q2", "condition": "correct", "correct_source_id": "44894", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E017-Q2", "condition": "correct+4", "correct_source_id": "44894", "correct_position": 4, "distractor_kinds": {"44928": "superseded", "44906": "same_week", "45139": "lookalike", "44905": "same_week"}}
+{"question_id": "E017-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E017-Q3", "condition": "correct", "correct_source_id": "44894", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E017-Q3", "condition": "correct+4", "correct_source_id": "44894", "correct_position": 1, "distractor_kinds": {"44928": "superseded", "45139": "lookalike", "44906": "same_week", "44905": "same_week"}}
+{"question_id": "E017-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E017-Q4", "condition": "correct", "correct_source_id": "44894", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E017-Q4", "condition": "correct+4", "correct_source_id": "44894", "correct_position": 4, "distractor_kinds": {"44905": "same_week", "44928": "superseded", "45139": "lookalike", "44906": "same_week"}}
+{"question_id": "E017-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E017-Q5", "condition": "correct", "correct_source_id": "44894", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E017-Q5", "condition": "correct+4", "correct_source_id": "44894", "correct_position": 5, "distractor_kinds": {"44905": "same_week", "45139": "lookalike", "44928": "superseded", "44906": "same_week"}}
+{"question_id": "E018-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E018-Q1", "condition": "correct", "correct_source_id": "46589", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E018-Q1", "condition": "correct+4", "correct_source_id": "46589", "correct_position": 3, "distractor_kinds": {"46594": "same_week", "54255": "same_issuer", "46651": "superseded", "46593": "same_week"}}
+{"question_id": "E018-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E018-Q2", "condition": "correct", "correct_source_id": "46589", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E018-Q2", "condition": "correct+4", "correct_source_id": "46589", "correct_position": 2, "distractor_kinds": {"46651": "superseded", "54255": "same_issuer", "46594": "same_week", "46593": "same_week"}}
+{"question_id": "E018-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E018-Q3", "condition": "correct", "correct_source_id": "46589", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E018-Q3", "condition": "correct+4", "correct_source_id": "46589", "correct_position": 2, "distractor_kinds": {"54255": "same_issuer", "46651": "superseded", "46593": "same_week", "46594": "same_week"}}
+{"question_id": "E018-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E018-Q4", "condition": "correct", "correct_source_id": "46589", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E018-Q4", "condition": "correct+4", "correct_source_id": "46589", "correct_position": 5, "distractor_kinds": {"46594": "same_week", "54255": "same_issuer", "46651": "superseded", "46593": "same_week"}}
+{"question_id": "E018-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E018-Q5", "condition": "correct", "correct_source_id": "46589", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E018-Q5", "condition": "correct+4", "correct_source_id": "46589", "correct_position": 4, "distractor_kinds": {"54255": "same_issuer", "46651": "superseded", "46593": "same_week", "46594": "same_week"}}
+{"question_id": "E019-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E019-Q1", "condition": "correct", "correct_source_id": "46799", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E019-Q1", "condition": "correct+4", "correct_source_id": "46799", "correct_position": 1, "distractor_kinds": {"49873": "lookalike", "46816": "same_week", "46721": "superseded", "46817": "same_week"}}
+{"question_id": "E019-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E019-Q2", "condition": "correct", "correct_source_id": "46799", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E019-Q2", "condition": "correct+4", "correct_source_id": "46799", "correct_position": 3, "distractor_kinds": {"46721": "superseded", "46817": "same_week", "49873": "lookalike", "46816": "same_week"}}
+{"question_id": "E019-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E019-Q3", "condition": "correct", "correct_source_id": "46799", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E019-Q3", "condition": "correct+4", "correct_source_id": "46799", "correct_position": 4, "distractor_kinds": {"46817": "same_week", "46721": "superseded", "49873": "lookalike", "46816": "same_week"}}
+{"question_id": "E019-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E019-Q4", "condition": "correct", "correct_source_id": "46799", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E019-Q4", "condition": "correct+4", "correct_source_id": "46799", "correct_position": 1, "distractor_kinds": {"49873": "lookalike", "46721": "superseded", "46817": "same_week", "46816": "same_week"}}
+{"question_id": "E019-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E019-Q5", "condition": "correct", "correct_source_id": "46799", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E019-Q5", "condition": "correct+4", "correct_source_id": "46799", "correct_position": 2, "distractor_kinds": {"49873": "lookalike", "46721": "superseded", "46817": "same_week", "46816": "same_week"}}
+{"question_id": "E020-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E020-Q1", "condition": "correct", "correct_source_id": "47876", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E020-Q1", "condition": "correct+4", "correct_source_id": "47876", "correct_position": 3, "distractor_kinds": {"47865": "superseded", "47878": "same_week", "47874": "same_week", "55606": "lookalike"}}
+{"question_id": "E020-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E020-Q2", "condition": "correct", "correct_source_id": "47876", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E020-Q2", "condition": "correct+4", "correct_source_id": "47876", "correct_position": 5, "distractor_kinds": {"47865": "superseded", "47874": "same_week", "47878": "same_week", "56726": "same_week"}}
+{"question_id": "E020-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E020-Q3", "condition": "correct", "correct_source_id": "47876", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E020-Q3", "condition": "correct+4", "correct_source_id": "47876", "correct_position": 1, "distractor_kinds": {"47865": "superseded", "47874": "same_week", "47878": "same_week", "44128": "superseded"}}
+{"question_id": "E020-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E020-Q4", "condition": "correct", "correct_source_id": "47876", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E020-Q4", "condition": "correct+4", "correct_source_id": "47876", "correct_position": 2, "distractor_kinds": {"47865": "superseded", "47874": "same_week", "47878": "same_week", "57916": "lookalike"}}
+{"question_id": "E020-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E020-Q5", "condition": "correct", "correct_source_id": "47876", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E020-Q5", "condition": "correct+4", "correct_source_id": "47876", "correct_position": 5, "distractor_kinds": {"47874": "same_week", "47865": "superseded", "47878": "same_week", "42318": "same_week"}}
+{"question_id": "E021-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E021-Q1", "condition": "correct", "correct_source_id": "48057", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E021-Q1", "condition": "correct+4", "correct_source_id": "48057", "correct_position": 4, "distractor_kinds": {"48048": "same_week", "47157": "lookalike", "47946": "superseded", "48056": "same_week"}}
+{"question_id": "E021-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E021-Q2", "condition": "correct", "correct_source_id": "48057", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E021-Q2", "condition": "correct+4", "correct_source_id": "48057", "correct_position": 3, "distractor_kinds": {"47157": "lookalike", "48048": "same_week", "47946": "superseded", "48056": "same_week"}}
+{"question_id": "E021-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E021-Q3", "condition": "correct", "correct_source_id": "48057", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E021-Q3", "condition": "correct+4", "correct_source_id": "48057", "correct_position": 2, "distractor_kinds": {"48048": "same_week", "47946": "superseded", "47157": "lookalike", "48056": "same_week"}}
+{"question_id": "E021-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E021-Q4", "condition": "correct", "correct_source_id": "48057", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E021-Q4", "condition": "correct+4", "correct_source_id": "48057", "correct_position": 1, "distractor_kinds": {"47157": "lookalike", "47946": "superseded", "48056": "same_week", "48048": "same_week"}}
+{"question_id": "E022-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E022-Q1", "condition": "correct", "correct_source_id": "48918", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E022-Q1", "condition": "correct+4", "correct_source_id": "48918", "correct_position": 4, "distractor_kinds": {"51839": "lookalike", "48797": "superseded", "48920": "same_week", "48911": "same_week"}}
+{"question_id": "E022-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E022-Q2", "condition": "correct", "correct_source_id": "48918", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E022-Q2", "condition": "correct+4", "correct_source_id": "48918", "correct_position": 3, "distractor_kinds": {"51839": "lookalike", "48911": "same_week", "48797": "superseded", "48920": "same_week"}}
+{"question_id": "E022-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E022-Q3", "condition": "correct", "correct_source_id": "48918", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E022-Q3", "condition": "correct+4", "correct_source_id": "48918", "correct_position": 5, "distractor_kinds": {"48920": "same_week", "51839": "lookalike", "48797": "superseded", "48911": "same_week"}}
+{"question_id": "E022-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E022-Q4", "condition": "correct", "correct_source_id": "48918", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E022-Q4", "condition": "correct+4", "correct_source_id": "48918", "correct_position": 4, "distractor_kinds": {"51839": "lookalike", "48920": "same_week", "48797": "superseded", "48911": "same_week"}}
+{"question_id": "E022-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E022-Q5", "condition": "correct", "correct_source_id": "48918", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E022-Q5", "condition": "correct+4", "correct_source_id": "48918", "correct_position": 1, "distractor_kinds": {"51839": "lookalike", "48911": "same_week", "48797": "superseded", "48920": "same_week"}}
+{"question_id": "E023-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E023-Q1", "condition": "correct", "correct_source_id": "48921", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E023-Q1", "condition": "correct+4", "correct_source_id": "48921", "correct_position": 2, "distractor_kinds": {"48919": "same_week", "48617": "superseded", "48910": "same_week", "39673": "lookalike"}}
+{"question_id": "E023-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E023-Q2", "condition": "correct", "correct_source_id": "48921", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E023-Q2", "condition": "correct+4", "correct_source_id": "48921", "correct_position": 5, "distractor_kinds": {"48919": "same_week", "48617": "superseded", "48910": "same_week", "57916": "lookalike"}}
+{"question_id": "E023-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E023-Q3", "condition": "correct", "correct_source_id": "48921", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E023-Q3", "condition": "correct+4", "correct_source_id": "48921", "correct_position": 3, "distractor_kinds": {"48617": "superseded", "48919": "same_week", "48910": "same_week", "44128": "superseded"}}
+{"question_id": "E023-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E023-Q4", "condition": "correct", "correct_source_id": "48921", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E023-Q4", "condition": "correct+4", "correct_source_id": "48921", "correct_position": 2, "distractor_kinds": {"48617": "superseded", "48919": "same_week", "48910": "same_week", "36513": "lookalike"}}
+{"question_id": "E023-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E023-Q5", "condition": "correct", "correct_source_id": "48921", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E023-Q5", "condition": "correct+4", "correct_source_id": "48921", "correct_position": 1, "distractor_kinds": {"48910": "same_week", "48617": "superseded", "48919": "same_week", "54963": "superseded"}}
+{"question_id": "E024-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E024-Q1", "condition": "correct", "correct_source_id": "49242", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E024-Q1", "condition": "correct+4", "correct_source_id": "49242", "correct_position": 3, "distractor_kinds": {"49238": "same_week", "49984": "superseded", "56607": "same_week", "36710": "lookalike"}}
+{"question_id": "E024-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E024-Q2", "condition": "correct", "correct_source_id": "49242", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E024-Q2", "condition": "correct+4", "correct_source_id": "49242", "correct_position": 4, "distractor_kinds": {"49238": "same_week", "49984": "superseded", "47878": "same_week", "56674": "lookalike"}}
+{"question_id": "E024-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E024-Q3", "condition": "correct", "correct_source_id": "49242", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E024-Q3", "condition": "correct+4", "correct_source_id": "49242", "correct_position": 5, "distractor_kinds": {"49238": "same_week", "49984": "superseded", "44928": "superseded", "37412": "lookalike"}}
+{"question_id": "E024-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E024-Q4", "condition": "correct", "correct_source_id": "49242", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E024-Q4", "condition": "correct+4", "correct_source_id": "49242", "correct_position": 1, "distractor_kinds": {"49984": "superseded", "49238": "same_week", "54361": "lookalike", "38135": "same_week"}}
+{"question_id": "E024-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E024-Q5", "condition": "correct", "correct_source_id": "49242", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E024-Q5", "condition": "correct+4", "correct_source_id": "49242", "correct_position": 3, "distractor_kinds": {"49238": "same_week", "49984": "superseded", "41086": "same_week", "37189": "superseded"}}
+{"question_id": "E025-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E025-Q1", "condition": "correct", "correct_source_id": "49642", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E025-Q1", "condition": "correct+4", "correct_source_id": "49642", "correct_position": 4, "distractor_kinds": {"54388": "lookalike", "50248": "superseded", "49635": "same_week", "49633": "same_week"}}
+{"question_id": "E025-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E025-Q2", "condition": "correct", "correct_source_id": "49642", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E025-Q2", "condition": "correct+4", "correct_source_id": "49642", "correct_position": 5, "distractor_kinds": {"50248": "superseded", "54388": "lookalike", "49635": "same_week", "49633": "same_week"}}
+{"question_id": "E025-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E025-Q3", "condition": "correct", "correct_source_id": "49642", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E025-Q3", "condition": "correct+4", "correct_source_id": "49642", "correct_position": 2, "distractor_kinds": {"49635": "same_week", "54388": "lookalike", "50248": "superseded", "49633": "same_week"}}
+{"question_id": "E025-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E025-Q4", "condition": "correct", "correct_source_id": "49642", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E025-Q4", "condition": "correct+4", "correct_source_id": "49642", "correct_position": 2, "distractor_kinds": {"50248": "superseded", "54388": "lookalike", "49633": "same_week", "49635": "same_week"}}
+{"question_id": "E025-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E025-Q5", "condition": "correct", "correct_source_id": "49642", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E025-Q5", "condition": "correct+4", "correct_source_id": "49642", "correct_position": 3, "distractor_kinds": {"54388": "lookalike", "50248": "superseded", "49635": "same_week", "49633": "same_week"}}
+{"question_id": "E026-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E026-Q1", "condition": "correct", "correct_source_id": "50147", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E026-Q1", "condition": "correct+4", "correct_source_id": "50147", "correct_position": 1, "distractor_kinds": {"50255": "superseded", "50146": "same_week", "51351": "lookalike", "54794": "superseded"}}
+{"question_id": "E026-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E026-Q2", "condition": "correct", "correct_source_id": "50147", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E026-Q2", "condition": "correct+4", "correct_source_id": "50147", "correct_position": 5, "distractor_kinds": {"50146": "same_week", "51351": "lookalike", "50255": "superseded", "43411": "superseded"}}
+{"question_id": "E026-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E026-Q3", "condition": "correct", "correct_source_id": "50147", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E026-Q3", "condition": "correct+4", "correct_source_id": "50147", "correct_position": 4, "distractor_kinds": {"51351": "lookalike", "50146": "same_week", "50255": "superseded", "36827": "same_week"}}
+{"question_id": "E026-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E026-Q4", "condition": "correct", "correct_source_id": "50147", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E026-Q4", "condition": "correct+4", "correct_source_id": "50147", "correct_position": 1, "distractor_kinds": {"50146": "same_week", "51351": "lookalike", "50255": "superseded", "47874": "same_week"}}
+{"question_id": "E026-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E026-Q5", "condition": "correct", "correct_source_id": "50147", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E026-Q5", "condition": "correct+4", "correct_source_id": "50147", "correct_position": 2, "distractor_kinds": {"50146": "same_week", "50255": "superseded", "51351": "lookalike", "37929": "superseded"}}
+{"question_id": "E027-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E027-Q1", "condition": "correct", "correct_source_id": "50473", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E027-Q1", "condition": "correct+4", "correct_source_id": "50473", "correct_position": 4, "distractor_kinds": {"55592": "lookalike", "50474": "same_week", "50667": "superseded", "39673": "lookalike"}}
+{"question_id": "E027-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E027-Q2", "condition": "correct", "correct_source_id": "50473", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E027-Q2", "condition": "correct+4", "correct_source_id": "50473", "correct_position": 5, "distractor_kinds": {"50667": "superseded", "55592": "lookalike", "50474": "same_week", "50146": "same_week"}}
+{"question_id": "E027-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E027-Q3", "condition": "correct", "correct_source_id": "50473", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E027-Q3", "condition": "correct+4", "correct_source_id": "50473", "correct_position": 3, "distractor_kinds": {"50667": "superseded", "50474": "same_week", "55592": "lookalike", "50501": "same_week"}}
+{"question_id": "E027-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E027-Q4", "condition": "correct", "correct_source_id": "50473", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E027-Q4", "condition": "correct+4", "correct_source_id": "50473", "correct_position": 5, "distractor_kinds": {"55592": "lookalike", "50474": "same_week", "50667": "superseded", "54731": "same_week"}}
+{"question_id": "E028-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E028-Q1", "condition": "correct", "correct_source_id": "50496", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E028-Q1", "condition": "correct+4", "correct_source_id": "50496", "correct_position": 2, "distractor_kinds": {"50505": "superseded", "50501": "same_week", "53455": "lookalike", "44791": "same_week"}}
+{"question_id": "E028-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E028-Q2", "condition": "correct", "correct_source_id": "50496", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E028-Q2", "condition": "correct+4", "correct_source_id": "50496", "correct_position": 3, "distractor_kinds": {"53455": "lookalike", "50505": "superseded", "50501": "same_week", "38573": "same_week"}}
+{"question_id": "E028-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E028-Q3", "condition": "correct", "correct_source_id": "50496", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E028-Q3", "condition": "correct+4", "correct_source_id": "50496", "correct_position": 4, "distractor_kinds": {"50501": "same_week", "50505": "superseded", "53455": "lookalike", "38627": "superseded"}}
+{"question_id": "E028-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E028-Q4", "condition": "correct", "correct_source_id": "50496", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E028-Q4", "condition": "correct+4", "correct_source_id": "50496", "correct_position": 1, "distractor_kinds": {"50505": "superseded", "50501": "same_week", "53455": "lookalike", "46816": "same_week"}}
+{"question_id": "E028-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E028-Q5", "condition": "correct", "correct_source_id": "50496", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E028-Q5", "condition": "correct+4", "correct_source_id": "50496", "correct_position": 5, "distractor_kinds": {"50501": "same_week", "50505": "superseded", "53455": "lookalike", "48056": "same_week"}}
+{"question_id": "E029-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E029-Q1", "condition": "correct", "correct_source_id": "50828", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E029-Q1", "condition": "correct+4", "correct_source_id": "50828", "correct_position": 2, "distractor_kinds": {"47508": "same_issuer", "50835": "same_week", "51510": "lookalike", "50942": "superseded"}}
+{"question_id": "E029-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E029-Q2", "condition": "correct", "correct_source_id": "50828", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E029-Q2", "condition": "correct+4", "correct_source_id": "50828", "correct_position": 1, "distractor_kinds": {"51510": "lookalike", "50942": "superseded", "47508": "same_issuer", "50835": "same_week"}}
+{"question_id": "E029-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E029-Q3", "condition": "correct", "correct_source_id": "50828", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E029-Q3", "condition": "correct+4", "correct_source_id": "50828", "correct_position": 4, "distractor_kinds": {"51510": "lookalike", "47508": "same_issuer", "50942": "superseded", "50835": "same_week"}}
+{"question_id": "E029-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E029-Q4", "condition": "correct", "correct_source_id": "50828", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E029-Q4", "condition": "correct+4", "correct_source_id": "50828", "correct_position": 3, "distractor_kinds": {"50835": "same_week", "50942": "superseded", "47508": "same_issuer", "51510": "lookalike"}}
+{"question_id": "E029-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E029-Q5", "condition": "correct", "correct_source_id": "50828", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E029-Q5", "condition": "correct+4", "correct_source_id": "50828", "correct_position": 4, "distractor_kinds": {"50942": "superseded", "47508": "same_issuer", "51510": "lookalike", "50835": "same_week"}}
+{"question_id": "E030-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E030-Q1", "condition": "correct", "correct_source_id": "53778", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E030-Q1", "condition": "correct+4", "correct_source_id": "53778", "correct_position": 2, "distractor_kinds": {"53848": "superseded", "53787": "same_week", "43160": "same_issuer", "39673": "lookalike"}}
+{"question_id": "E030-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E030-Q2", "condition": "correct", "correct_source_id": "53778", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E030-Q2", "condition": "correct+4", "correct_source_id": "53778", "correct_position": 5, "distractor_kinds": {"53787": "same_week", "53848": "superseded", "50505": "superseded", "44791": "same_week"}}
+{"question_id": "E030-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E030-Q3", "condition": "correct", "correct_source_id": "53778", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E030-Q3", "condition": "correct+4", "correct_source_id": "53778", "correct_position": 1, "distractor_kinds": {"53787": "same_week", "53848": "superseded", "46594": "same_week", "37713": "same_week"}}
+{"question_id": "E030-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E030-Q4", "condition": "correct", "correct_source_id": "53778", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E030-Q4", "condition": "correct+4", "correct_source_id": "53778", "correct_position": 3, "distractor_kinds": {"53848": "superseded", "53787": "same_week", "48911": "same_week", "46721": "superseded"}}
+{"question_id": "E030-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E030-Q5", "condition": "correct", "correct_source_id": "53778", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E030-Q5", "condition": "correct+4", "correct_source_id": "53778", "correct_position": 2, "distractor_kinds": {"53848": "superseded", "53787": "same_week", "48797": "superseded", "44906": "same_week"}}
+{"question_id": "E031-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E031-Q1", "condition": "correct", "correct_source_id": "54057", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E031-Q1", "condition": "correct+4", "correct_source_id": "54057", "correct_position": 4, "distractor_kinds": {"55606": "lookalike", "54507": "superseded", "54050": "same_week", "48617": "superseded"}}
+{"question_id": "E031-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E031-Q2", "condition": "correct", "correct_source_id": "54057", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E031-Q2", "condition": "correct+4", "correct_source_id": "54057", "correct_position": 5, "distractor_kinds": {"55606": "lookalike", "54507": "superseded", "54050": "same_week", "37975": "same_week"}}
+{"question_id": "E031-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E031-Q3", "condition": "correct", "correct_source_id": "54057", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E031-Q3", "condition": "correct+4", "correct_source_id": "54057", "correct_position": 1, "distractor_kinds": {"54507": "superseded", "55606": "lookalike", "54050": "same_week", "54622": "same_week"}}
+{"question_id": "E031-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E031-Q4", "condition": "correct", "correct_source_id": "54057", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E031-Q4", "condition": "correct+4", "correct_source_id": "54057", "correct_position": 3, "distractor_kinds": {"54050": "same_week", "54507": "superseded", "55606": "lookalike", "45139": "lookalike"}}
+{"question_id": "E031-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E031-Q5", "condition": "correct", "correct_source_id": "54057", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E031-Q5", "condition": "correct+4", "correct_source_id": "54057", "correct_position": 1, "distractor_kinds": {"55606": "lookalike", "54507": "superseded", "54050": "same_week", "36838": "same_week"}}
+{"question_id": "E032-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E032-Q1", "condition": "correct", "correct_source_id": "54623", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E032-Q1", "condition": "correct+4", "correct_source_id": "54623", "correct_position": 5, "distractor_kinds": {"48828": "same_issuer", "54853": "lookalike", "54794": "superseded", "54622": "same_week"}}
+{"question_id": "E032-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E032-Q2", "condition": "correct", "correct_source_id": "54623", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E032-Q2", "condition": "correct+4", "correct_source_id": "54623", "correct_position": 3, "distractor_kinds": {"48828": "same_issuer", "54794": "superseded", "54622": "same_week", "54853": "lookalike"}}
+{"question_id": "E032-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E032-Q3", "condition": "correct", "correct_source_id": "54623", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E032-Q3", "condition": "correct+4", "correct_source_id": "54623", "correct_position": 2, "distractor_kinds": {"54794": "superseded", "48828": "same_issuer", "54853": "lookalike", "54622": "same_week"}}
+{"question_id": "E032-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E032-Q4", "condition": "correct", "correct_source_id": "54623", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E032-Q4", "condition": "correct+4", "correct_source_id": "54623", "correct_position": 4, "distractor_kinds": {"54794": "superseded", "54622": "same_week", "48828": "same_issuer", "54853": "lookalike"}}
+{"question_id": "E032-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E032-Q5", "condition": "correct", "correct_source_id": "54623", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E032-Q5", "condition": "correct+4", "correct_source_id": "54623", "correct_position": 4, "distractor_kinds": {"48828": "same_issuer", "54853": "lookalike", "54622": "same_week", "54794": "superseded"}}
+{"question_id": "E033-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E033-Q1", "condition": "correct", "correct_source_id": "54726", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E033-Q1", "condition": "correct+4", "correct_source_id": "54726", "correct_position": 3, "distractor_kinds": {"54361": "lookalike", "54963": "superseded", "54731": "same_week", "47946": "superseded"}}
+{"question_id": "E033-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E033-Q2", "condition": "correct", "correct_source_id": "54726", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E033-Q2", "condition": "correct+4", "correct_source_id": "54726", "correct_position": 5, "distractor_kinds": {"54731": "same_week", "54361": "lookalike", "54963": "superseded", "41055": "superseded"}}
+{"question_id": "E033-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E033-Q3", "condition": "correct", "correct_source_id": "54726", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E033-Q3", "condition": "correct+4", "correct_source_id": "54726", "correct_position": 2, "distractor_kinds": {"54963": "superseded", "54731": "same_week", "54361": "lookalike", "36161": "same_week"}}
+{"question_id": "E033-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E033-Q4", "condition": "correct", "correct_source_id": "54726", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E033-Q4", "condition": "correct+4", "correct_source_id": "54726", "correct_position": 1, "distractor_kinds": {"54731": "same_week", "54361": "lookalike", "54963": "superseded", "51839": "lookalike"}}
+{"question_id": "E033-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E033-Q5", "condition": "correct", "correct_source_id": "54726", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E033-Q5", "condition": "correct+4", "correct_source_id": "54726", "correct_position": 3, "distractor_kinds": {"54361": "lookalike", "54963": "superseded", "54731": "same_week", "38135": "same_week"}}
+{"question_id": "E034-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E034-Q1", "condition": "correct", "correct_source_id": "56604", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E034-Q1", "condition": "correct+4", "correct_source_id": "56604", "correct_position": 4, "distractor_kinds": {"56092": "superseded", "56136": "lookalike", "56607": "same_week", "42785": "lookalike"}}
+{"question_id": "E034-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E034-Q2", "condition": "correct", "correct_source_id": "56604", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E034-Q2", "condition": "correct+4", "correct_source_id": "56604", "correct_position": 5, "distractor_kinds": {"56092": "superseded", "56607": "same_week", "56136": "lookalike", "36456": "same_week"}}
+{"question_id": "E034-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E034-Q3", "condition": "correct", "correct_source_id": "56604", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E034-Q3", "condition": "correct+4", "correct_source_id": "56604", "correct_position": 2, "distractor_kinds": {"56607": "same_week", "56092": "superseded", "56136": "lookalike", "56726": "same_week"}}
+{"question_id": "E034-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E034-Q4", "condition": "correct", "correct_source_id": "56604", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E034-Q4", "condition": "correct+4", "correct_source_id": "56604", "correct_position": 1, "distractor_kinds": {"56136": "lookalike", "56607": "same_week", "56092": "superseded", "49873": "lookalike"}}
+{"question_id": "E034-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E034-Q5", "condition": "correct", "correct_source_id": "56604", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E034-Q5", "condition": "correct+4", "correct_source_id": "56604", "correct_position": 4, "distractor_kinds": {"56607": "same_week", "56092": "superseded", "56136": "lookalike", "48617": "superseded"}}
+{"question_id": "E035-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E035-Q1", "condition": "correct", "correct_source_id": "56724", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E035-Q1", "condition": "correct+4", "correct_source_id": "56724", "correct_position": 5, "distractor_kinds": {"56726": "same_week", "57050": "superseded", "55105": "same_issuer", "56674": "lookalike"}}
+{"question_id": "E035-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E035-Q2", "condition": "correct", "correct_source_id": "56724", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E035-Q2", "condition": "correct+4", "correct_source_id": "56724", "correct_position": 1, "distractor_kinds": {"56726": "same_week", "55105": "same_issuer", "57050": "superseded", "56674": "lookalike"}}
+{"question_id": "E035-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E035-Q3", "condition": "correct", "correct_source_id": "56724", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E035-Q3", "condition": "correct+4", "correct_source_id": "56724", "correct_position": 3, "distractor_kinds": {"57050": "superseded", "56674": "lookalike", "55105": "same_issuer", "56726": "same_week"}}
+{"question_id": "E035-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E035-Q4", "condition": "correct", "correct_source_id": "56724", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E035-Q4", "condition": "correct+4", "correct_source_id": "56724", "correct_position": 2, "distractor_kinds": {"56674": "lookalike", "56726": "same_week", "57050": "superseded", "55105": "same_issuer"}}
+{"question_id": "E036-Q1", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E036-Q1", "condition": "correct", "correct_source_id": "57821", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E036-Q1", "condition": "correct+4", "correct_source_id": "57821", "correct_position": 2, "distractor_kinds": {"56045": "lookalike", "56091": "superseded", "57829": "same_week", "44643": "lookalike"}}
+{"question_id": "E036-Q2", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E036-Q2", "condition": "correct", "correct_source_id": "57821", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E036-Q2", "condition": "correct+4", "correct_source_id": "57821", "correct_position": 1, "distractor_kinds": {"56091": "superseded", "56045": "lookalike", "57829": "same_week", "44643": "lookalike"}}
+{"question_id": "E036-Q3", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E036-Q3", "condition": "correct", "correct_source_id": "57821", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E036-Q3", "condition": "correct+4", "correct_source_id": "57821", "correct_position": 5, "distractor_kinds": {"44643": "lookalike", "56091": "superseded", "57829": "same_week", "56045": "lookalike"}}
+{"question_id": "E036-Q4", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E036-Q4", "condition": "correct", "correct_source_id": "57821", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E036-Q4", "condition": "correct+4", "correct_source_id": "57821", "correct_position": 3, "distractor_kinds": {"56045": "lookalike", "57829": "same_week", "56091": "superseded", "44643": "lookalike"}}
+{"question_id": "E036-Q5", "condition": "none", "correct_source_id": null, "correct_position": null, "distractor_kinds": {}}
+{"question_id": "E036-Q5", "condition": "correct", "correct_source_id": "57821", "correct_position": 1, "distractor_kinds": {}}
+{"question_id": "E036-Q5", "condition": "correct+4", "correct_source_id": "57821", "correct_position": 4, "distractor_kinds": {"56045": "lookalike", "56091": "superseded", "57829": "same_week", "44643": "lookalike"}}
