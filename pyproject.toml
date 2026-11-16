@@ -23,6 +23,11 @@ dependencies = [
 [project.scripts]
 ov = "optionverify.cli:app"
 
+[project.optional-dependencies]
+agent = [
+    "langgraph>=1.2.22",
+]
+
 [dependency-groups]
 dev = [
     "pytest>=8.2",

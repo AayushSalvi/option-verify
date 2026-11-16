@@ -1,6 +1,7 @@
 """Phase 0 smoke tests: the package imports and the `ov` CLI lists every command."""
 
 import importlib
+import importlib.util
 import pkgutil
 
 from typer.testing import CliRunner
@@ -25,7 +26,10 @@ COMMANDS = [
 
 
 def test_every_module_imports():
+    has_langgraph = importlib.util.find_spec("langgraph") is not None
     for mod in pkgutil.walk_packages(optionverify.__path__, prefix="optionverify."):
+        if mod.name.startswith("optionverify.agent") and not has_langgraph:
+            continue  # optional extra: uv sync --extra agent
         importlib.import_module(mod.name)
 
 

@@ -24,7 +24,8 @@ just refusing more. This is an **evaluation study on a frozen model**. Nothing g
   "done when" checks pass.
 - Before writing code for a phase, read the doc sections it links to.
 - Keep it simple. Plain Python modules, a Typer CLI, YAML configs, JSONL/Parquet files.
-  No web app, no agent framework, no database. The TA explicitly said simple controlled
+  No web app, no database. The core pipeline uses no agent framework; the optional agent
+  extension lives only in `src/optionverify/agent/` (`uv sync --extra agent`, LangGraph). The TA explicitly said simple controlled
   experiments beat a complex system.
 - Every function that touches data gets a unit test with a tiny fixture in `tests/fixtures/`.
 - Make every run reproducible from `(config, seed)`. Log the config hash with every output.

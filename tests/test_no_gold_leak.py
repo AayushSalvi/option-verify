@@ -1,6 +1,6 @@
 """Phase 9: nothing the model or verifier runs through can reach the answer key.
 
-Statically checks that inference/, contexts/ and verify/ never import `scoring` and never
+Statically checks that inference/, contexts/, verify/ and agent/ never import `scoring` and never
 mention the label or answer-key paths.
 """
 
@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 SRC = Path(__file__).resolve().parents[1] / "src" / "optionverify"
-PACKAGES = ["inference", "contexts", "verify"]
+PACKAGES = ["inference", "contexts", "verify", "agent"]
 FORBIDDEN_TEXT = re.compile(r"data/gold|gold/|answers\.jsonl|answers_path", re.IGNORECASE)
 
 

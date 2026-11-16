@@ -31,15 +31,13 @@ def _round_half_up(value: Decimal, decimals: int) -> float:
     return float(value.quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP))
 
 
-def adjusted_strike(
-    gold: EventGold, strike: Number, decimals: int = DEFAULT_STRIKE_DECIMALS
-) -> Result:
-    """Strike after the adjustment: `divide by N` -> K / N, `reduce by D` -> K - D, `none` -> K.
+def strike_from_rule(strike: Number, rule: str, decimals: int = DEFAULT_STRIKE_DECIMALS) -> Result:
+    """Apply a memo's strike rule (`divide by N`, `reduce by D`, `none`) to a strike.
 
-    UNKNOWN if the rule is missing, or if a reduction would leave a non-positive strike.
-    """
-    rule = _known(gold, FieldName.STRIKE_DIVISOR_OR_REDUCTION)
-    if not isinstance(rule, str) or strike <= 0:
+    Pure: takes the rule itself, so it works from a gold record or from values an agent read
+    out of a memo. UNKNOWN for an unparseable rule or a non-positive result."""
+    rule = rule.strip().lower()
+    if strike <= 0:
         return UNKNOWN
     k = Decimal(str(strike))
     if rule == "none":
@@ -49,20 +47,43 @@ def adjusted_strike(
         return UNKNOWN
     amount = Decimal(m[2])
     if m[1] == "divide":
-        if amount == 0:
-            return UNKNOWN
-        return _round_half_up(k / amount, decimals)
+        return UNKNOWN if amount == 0 else _round_half_up(k / amount, decimals)
     result = k - amount
     return _round_half_up(result, decimals) if result > 0 else UNKNOWN
+
+
+def _exact(value: Decimal) -> Number:
+    return int(value) if value == value.to_integral_value() else float(value)
+
+
+def contracts_from_ratio(contracts: Number, contracts_per_original: Number) -> Result:
+    """`contracts * contracts_per_original`."""
+    if contracts <= 0 or contracts_per_original <= 0:
+        return UNKNOWN
+    return _exact(Decimal(str(contracts)) * Decimal(str(contracts_per_original)))
+
+
+def shares_from_position(contracts: Number, deliverable: Number) -> Result:
+    """Total shares delivered by `contracts` contracts of `deliverable` shares each."""
+    if contracts <= 0 or deliverable <= 0:
+        return UNKNOWN
+    return _exact(Decimal(str(contracts)) * Decimal(str(deliverable)))
+
+
+def adjusted_strike(
+    gold: EventGold, strike: Number, decimals: int = DEFAULT_STRIKE_DECIMALS
+) -> Result:
+    """Strike after the adjustment, using the rule in the gold record."""
+    rule = _known(gold, FieldName.STRIKE_DIVISOR_OR_REDUCTION)
+    return strike_from_rule(strike, rule, decimals) if isinstance(rule, str) else UNKNOWN
 
 
 def adjusted_contracts(gold: EventGold, contracts: int = 1) -> Result:
     """Contracts held after the adjustment: `contracts * contracts_per_original`."""
     per = _known(gold, FieldName.CONTRACTS_PER_ORIGINAL)
-    if not isinstance(per, int | float) or isinstance(per, bool) or contracts <= 0:
+    if not isinstance(per, int | float) or isinstance(per, bool):
         return UNKNOWN
-    result = Decimal(str(per)) * contracts
-    return int(result) if result == result.to_integral_value() else float(result)
+    return contracts_from_ratio(contracts, per)
 
 
 def deliverable_shares(gold: EventGold) -> Result:
@@ -80,5 +101,4 @@ def position_shares(gold: EventGold, contracts: int = 1) -> Result:
     d = deliverable_shares(gold)
     if n == UNKNOWN or d == UNKNOWN:
         return UNKNOWN
-    result = Decimal(str(n)) * Decimal(str(d))
-    return int(result) if result == result.to_integral_value() else float(result)
+    return shares_from_position(n, d)

@@ -113,11 +113,18 @@ def _to_iso_date(text: str) -> str | None:
         return None
 
 
-def normalize_answer(raw: Value, field: FieldName | DerivedField) -> Value:
+def normalize_answer(raw: Value, field: FieldName | DerivedField | None) -> Value:
     """One canonical spelling per meaning. Values that can't be normalized are returned
     stripped (so they simply fail to match gold) rather than invented."""
     if isinstance(raw, str) and raw.strip().lower() == "unknown":
         return UNKNOWN
+    if field is None:  # field-agnostic (the agent only sees free text): numbers and dates only
+        if isinstance(raw, str):
+            num = _to_number(raw)
+            if num is not None:
+                return num
+            return _to_iso_date(raw) if re.search(r"\d{4}", raw) else raw.strip()
+        return raw
     if field in _NUMERIC or isinstance(field, DerivedField):
         if isinstance(raw, bool):
             return raw
@@ -156,7 +163,7 @@ def normalize_answer(raw: Value, field: FieldName | DerivedField) -> Value:
 def parse_output(
     content: str | None,
     finish_reason: str | None,
-    field: FieldName | DerivedField,
+    field: FieldName | DerivedField | None,
 ) -> ParsedAnswer:
     if finish_reason == "length":
         return ParsedAnswer("truncated", None, note="hit max_tokens")
