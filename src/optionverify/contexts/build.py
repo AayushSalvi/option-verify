@@ -7,8 +7,7 @@ Conditions (EvidenceLevel): `none` (no documents), `correct` (the event's memo),
 memo's position in `correct+4` is balanced over 1-5. Everything is seeded, so rebuilding
 gives identical output.
 
-This module never reads gold labels or answers.jsonl: the correct memo comes from
-events.csv, and the answer-bearing files are not touched.
+This module never reads labels or answer keys: the correct memo comes from events.csv.
 """
 
 from __future__ import annotations
@@ -34,7 +33,7 @@ N_POSITIONS = N_DISTRACTORS + 1
 
 @dataclass(frozen=True)
 class Corpus:
-    """All memo texts plus the links the builder needs. Gold-free."""
+    """All memo texts plus the links the builder needs. Holds no labels."""
 
     texts: dict[str, str]  # memo_id -> text, authentic and distractor
     correct_memo: dict[str, str]  # event_id -> authentic memo_id
