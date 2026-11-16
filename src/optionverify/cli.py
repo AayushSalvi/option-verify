@@ -19,6 +19,7 @@ from optionverify.gold import validate as gold_validate
 from optionverify.inference import run as inference_run
 from optionverify.ingest import pdf_to_text
 from optionverify.questions import generate as questions_generate
+from optionverify.scoring import score as score_mod
 
 app = typer.Typer(
     help="OptionVerify: LLM hallucination of OCC option contract terms, and verification.",
@@ -290,9 +291,13 @@ def run(
 
 
 @app.command()
-def score(run_dir: RunOpt) -> None:
+def score(
+    run_dir: RunOpt,
+    data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
+) -> None:
     """[Phase 9] Parse and score a run -> scored.parquet."""
-    _todo("Phase 9: parsing/ + scoring/")
+    out = score_mod.score_run(run_dir, data_dir)
+    typer.secho(f"score OK -> {out}", fg=typer.colors.GREEN)
 
 
 @app.command()

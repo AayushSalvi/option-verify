@@ -1,1 +1,1 @@
-"""Context construction. Must never read gold labels or answers.jsonl."""
+"""Context construction. Never reads labels or answer keys."""

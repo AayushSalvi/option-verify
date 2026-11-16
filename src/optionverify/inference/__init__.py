@@ -1,1 +1,1 @@
-"""Inference against the vLLM server. Must never read gold labels or answers.jsonl."""
+"""Inference against the vLLM server. Never reads labels or answer keys."""
