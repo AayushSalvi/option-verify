@@ -23,6 +23,8 @@ from optionverify.schemas import (
     ContextItem,
     DerivedField,
     FieldName,
+    QuestionField,
+    SilentField,
     Value,
     canonical_field_value,
 )
@@ -159,7 +161,11 @@ def extract_fields(text: str) -> Extraction:
 
 # --------------------------------------------------------------------------- question -> field
 
-_QUESTION_FIELDS: list[tuple[str, FieldName | DerivedField]] = [
+_QUESTION_FIELDS: list[tuple[str, QuestionField]] = [
+    # Facts no memo states (unanswerable questions): never verifiable, so always withheld.
+    (r"open interest|open .* option contracts were adjusted", SilentField.OPEN_INTEREST),
+    (r"shares outstanding|shares were outstanding", SilentField.SHARES_OUTSTANDING),
+    (r"closing price|shares close", SilentField.CLOSING_PRICE),
     (r"what is the adjusted strike|strike (?:of|after)", DerivedField.ADJUSTED_STRIKE),
     (r"how many contracts (?:do they|is it)", DerivedField.ADJUSTED_CONTRACTS),
     (r"how many shares in total|whole position deliver", DerivedField.POSITION_SHARES),
@@ -176,7 +182,7 @@ _QUESTION_FIELDS: list[tuple[str, FieldName | DerivedField]] = [
 _QUESTION_RULES = [(re.compile(rx, re.I), f) for rx, f in _QUESTION_FIELDS]
 
 
-def infer_field(question: str) -> FieldName | DerivedField | None:
+def infer_field(question: str) -> QuestionField | None:
     """Which field a question asks about, from its wording (first rule that matches)."""
     return next((f for rx, f in _QUESTION_RULES if rx.search(question)), None)
 
@@ -188,7 +194,7 @@ _COUNT_IN_Q = re.compile(r"(?:held|was|consisted of)\s+(\d+)\s+\S+\s+contracts",
 # --------------------------------------------------------------------------- the verifier
 
 
-def _same(field_: FieldName | DerivedField, a: Value, b: Value) -> bool:
+def _same(field_: QuestionField, a: Value, b: Value) -> bool:
     if isinstance(a, bool) or isinstance(b, bool):
         return isinstance(a, bool) and isinstance(b, bool) and a == b
     if isinstance(a, int | float) and isinstance(b, int | float):
@@ -226,7 +232,7 @@ def typed_check(
     context: list[ContextItem],
     *,
     question: str,
-    field_: FieldName | DerivedField | None = None,
+    field_: QuestionField | None = None,
 ) -> VerifierDecision:
     """V2. `field_` may be passed (E3 knows each question's field); otherwise it is inferred
     from the question text."""

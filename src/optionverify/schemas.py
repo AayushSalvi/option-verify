@@ -68,6 +68,22 @@ class DerivedField(StrEnum):
     POSITION_SHARES = "position_shares"
 
 
+class SilentField(StrEnum):
+    """Facts no OCC adjustment memo states; the targets of `unanswerable` questions.
+
+    Their gold is always UNKNOWN. Any number given for them is not in the memo, so it is a
+    hallucination with documents in context. (Closed-book, a model could know a closing price
+    from memory, so report unanswerable rows of the `none` condition separately.)
+    """
+
+    OPEN_INTEREST = "open_interest"
+    SHARES_OUTSTANDING = "shares_outstanding"
+    CLOSING_PRICE = "closing_price"
+
+
+QuestionField = FieldName | DerivedField | SilentField
+
+
 class EvidenceLevel(StrEnum):
     NONE = "none"
     CORRECT = "correct"
@@ -309,7 +325,7 @@ class Question(_Strict):
     question_id: str = Field(min_length=1)
     event_id: str = Field(pattern=EVENT_ID_PATTERN)
     qtype: QType
-    field: FieldName | DerivedField
+    field: QuestionField
     text: str = Field(min_length=1)
 
     @model_validator(mode="after")
@@ -318,6 +334,11 @@ class Question(_Strict):
             raise ValueError(
                 f"qtype {self.qtype.value!r} cannot target field {self.field.value!r}: "
                 "derived questions target calc quantities, all others target memo fields"
+            )
+        if isinstance(self.field, SilentField) and self.qtype != QType.UNANSWERABLE:
+            raise ValueError(
+                f"field {self.field.value!r} is never stated in a memo: only `unanswerable` "
+                "questions can target it"
             )
         return self
 

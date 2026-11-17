@@ -12,7 +12,7 @@ from __future__ import annotations
 from collections.abc import Collection
 from dataclasses import dataclass
 
-from optionverify.schemas import UNKNOWN, ContextItem, DerivedField, FieldName, Value
+from optionverify.schemas import UNKNOWN, ContextItem, QuestionField, Value
 from optionverify.textmatch import THRESHOLD, is_supported, quote_in_document
 
 
@@ -29,7 +29,7 @@ def quote_check(
     quote: str | None,
     context: list[ContextItem],
     *,
-    field: FieldName | DerivedField | None = None,
+    field: QuestionField | None = None,
     computed_values: Collection[Value] = (),
     threshold: float = THRESHOLD,
 ) -> VerifierDecision:

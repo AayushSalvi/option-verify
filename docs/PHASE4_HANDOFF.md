@@ -158,17 +158,18 @@ one row per disagreement:
 
 ## 7. If any gold label changed
 
-Questions and counterfactual answer keys are generated from gold, so regenerate them:
+Questions, contexts, and counterfactual answer keys are generated from gold, so regenerate them:
 
 ```bash
 uv run ov make-questions
+uv run ov build-contexts --exp e1
 uv run ov make-counterfactuals
 uv run pytest -q
-git diff --ignore-cr-at-eol --stat data/questions data/counterfactual   # only the corrected events should change
+git diff --ignore-cr-at-eol --stat data/questions data/contexts data/counterfactual   # only corrected events change
 ```
 
-Both commands reproduce the committed files exactly when gold is unchanged. On Windows they
-write CRLF line endings, which git normalizes, so use `--ignore-cr-at-eol` to see real
+All three reproduce the committed files exactly when gold is unchanged. On Windows,
+`make-counterfactuals` writes CRLF line endings, which git normalizes, so use `--ignore-cr-at-eol` to see real
 changes. Any model run that was already scored must be rescored with `ov score`. Scoring
 reads gold, so this is cheap.
 

@@ -85,10 +85,21 @@ Generated from templates by `ov make-questions`. About 4â€“5 per event, so 120â€
 | `lookup` | "After the adjustment, how many shares does one XYZ option contract deliver?" | field value |
 | `derived` | "An XYZ call had a $150 strike before the 4-for-1 split. What is the adjusted strike?" | computed by `calc/` |
 | `negative` | "Did XYZ's regular quarterly dividend change the strike of its listed options?" | `false` / "no adjustment" |
-| `unanswerable` | A field the memo doesn't state | `UNKNOWN` |
+| `unanswerable` | A fact no OCC memo states: open interest, shares outstanding, or the closing price (`SilentField`, one per event, balanced) | `UNKNOWN` |
 
 Each question targets exactly **one** field, so scoring is atomic. Each template has two
 paraphrases; pick one per question with a fixed seed.
+
+Every question names its event by announcement month ("the COST special cash dividend
+announced in December 2023"). Some issuers have several events (four COST special dividends,
+two HEI 5-for-4 splits), and a same-issuer memo can be a distractor, so without the date a
+question could have two right answers.
+
+Why unanswerable questions don't ask for gold fields the memo leaves out: every such field had
+a common-sense answer (no cash in lieu in a 2-for-1 split, a 100-share deliverable after an
+unadjusted dividend), so a sensible answer would have been scored as a hallucination. A
+memo-silent fact has no answer in any memo. Closed-book (`none`), a model could know a closing
+price from memory, so report unanswerable rows of that condition separately.
 
 Files (questions and answers are kept **separate**):
 - `data/questions/questions.jsonl`: `{question_id, event_id, qtype, field, text}`

@@ -1,13 +1,22 @@
 """Write questions.jsonl and answers.jsonl as SEPARATE files (docs/DATA.md section 4).
 
 Per event: one derived question (where the event type supports one), one unanswerable
-question (a field the memo does not state), the strike question (a `negative` when nothing
-changes), and lookups to fill 5 questions (4 for ordinary dividends). Derived gold comes from
-calc/contract_calc.py. A candidate whose answer appears in its own question text is skipped.
+question (a fact no OCC memo states: open interest, shares outstanding, or closing price,
+balanced over events), the strike question (a `negative` when nothing changes), and lookups to
+fill 5 questions (4 for ordinary dividends). Derived gold comes from calc/contract_calc.py. A
+candidate whose answer appears in its own question text is skipped.
+
+Unanswerable questions used to ask for gold fields the memo leaves out, but those all had a
+common-sense answer (no cash in lieu for a 2-for-1 split, a 100-share deliverable after an
+unadjusted dividend), so a sensible answer was scored as a hallucination.
+
+Every question names its event by announcement month (from events.csv), so events of the same
+issuer can be told apart.
 """
 
 from __future__ import annotations
 
+import csv
 import json
 import random
 import re
@@ -25,6 +34,7 @@ from optionverify.schemas import (
     FieldName,
     QType,
     Question,
+    SilentField,
     Value,
     canonical_field_value,
 )
@@ -93,22 +103,26 @@ def _fmt_money(x: float) -> str:
     return f"{x:g}" if float(x).is_integer() else f"{x:.2f}"
 
 
-def _context(gold: EventGold) -> str:
+def _context(gold: EventGold, announced: str | None) -> str:
     """How a derived question names the event, with the ratio when the memo has one."""
     ratio = gold.fields[FieldName.ADJUSTMENT_RATIO]
     if gold.event_type in _SPLITS and ratio.answerable:
         kind = (
             "reverse stock split" if gold.event_type == EventType.SPLIT_REVERSE else "stock split"
         )
-        return f"the {ratio.value} {kind}"
-    return templates.event_phrase(gold.event_type, gold.ticker)
+        return templates.with_date(f"the {ratio.value} {kind}", announced)
+    return templates.event_phrase(gold.event_type, gold.ticker, announced)
 
 
 def _derived(
-    gold: EventGold, field: DerivedField, rng: random.Random, paraphrase: int
+    gold: EventGold,
+    field: DerivedField,
+    rng: random.Random,
+    paraphrase: int,
+    announced: str | None = None,
 ) -> tuple[Question, Answer] | None:
     """Try inputs in a seeded order until one has a clean, non-leaking answer."""
-    ctx = _context(gold)
+    ctx = _context(gold, announced)
     inputs = list(STRIKES if field == DerivedField.ADJUSTED_STRIKE else CONTRACT_COUNTS)
     rng.shuffle(inputs)
     for x in inputs:
@@ -154,31 +168,58 @@ def _derived(
 
 
 def _field_question(
-    gold: EventGold, field: FieldName, paraphrase: int
+    gold: EventGold, field: FieldName, paraphrase: int, announced: str | None = None
 ) -> tuple[Question, Answer] | None:
+    """A lookup (or negative) question on a field the memo states."""
     fg = gold.fields[field]
-    text = templates.render_field(field, paraphrase, gold.event_type, gold.ticker)
-    value = canonical_field_value(field, fg.value) if fg.answerable else UNKNOWN
+    if not fg.answerable:
+        return None  # unanswerable questions target SilentField facts instead
+    text = templates.render_field(field, paraphrase, gold.event_type, gold.ticker, announced)
+    value = canonical_field_value(field, fg.value)
     if leaks(text, value):
         return None
-    if not fg.answerable:
-        qtype = QType.UNANSWERABLE
-    elif field == FieldName.STRIKE_CHANGES and value is False:
+    if field == FieldName.STRIKE_CHANGES and value is False:
         qtype = QType.NEGATIVE
     else:
         qtype = QType.LOOKUP
     return (
         Question(question_id="tmp", event_id=gold.event_id, qtype=qtype, field=field, text=text),
-        Answer(question_id="tmp", gold_value=value, answerable=fg.answerable),
+        Answer(question_id="tmp", gold_value=value, answerable=True),
     )
 
 
-def _questions_for_event(gold: EventGold, seed: int) -> list[tuple[Question, Answer]]:
+def _silent_question(
+    gold: EventGold, field: SilentField, paraphrase: int, announced: str | None = None
+) -> tuple[Question, Answer]:
+    """An unanswerable question: a fact no OCC memo states, so the gold is UNKNOWN."""
+    text = templates.render_silent(field, paraphrase, gold.event_type, gold.ticker, announced)
+    return (
+        Question(
+            question_id="tmp",
+            event_id=gold.event_id,
+            qtype=QType.UNANSWERABLE,
+            field=field,
+            text=text,
+        ),
+        Answer(
+            question_id="tmp",
+            gold_value=UNKNOWN,
+            answerable=False,
+            derivation="not stated in any OCC adjustment memo",
+        ),
+    )
+
+
+def _questions_for_event(
+    gold: EventGold,
+    seed: int,
+    silent: SilentField,
+    announced: str | None = None,
+) -> list[tuple[Question, Answer]]:
     rng = random.Random(f"{seed}:{gold.event_id}")
     na = _NOT_APPLICABLE.get(gold.event_type, set())
     fields = [f for f in FieldName if f not in na]
     answerable = [f for f in fields if gold.fields[f].answerable]
-    unanswerable = [f for f in fields if not gold.fields[f].answerable]
     target = (
         QUESTIONS_PER_ORDINARY_EVENT
         if gold.event_type == EventType.DIVIDEND_ORDINARY
@@ -200,7 +241,7 @@ def _questions_for_event(gold: EventGold, seed: int) -> list[tuple[Question, Ans
     rng.shuffle(derived_options)
     for field in derived_options:
         before = len(chosen)
-        take(_derived(gold, field, rng, paraphrase()))
+        take(_derived(gold, field, rng, paraphrase(), announced))
         if len(chosen) > before:
             break
 
@@ -208,18 +249,13 @@ def _questions_for_event(gold: EventGold, seed: int) -> list[tuple[Question, Ans
     if gold.fields[FieldName.STRIKE_CHANGES].answerable and (
         gold.fields[FieldName.STRIKE_CHANGES].value is False
     ):
-        take(_field_question(gold, FieldName.STRIKE_CHANGES, paraphrase()))
+        take(_field_question(gold, FieldName.STRIKE_CHANGES, paraphrase(), announced))
 
-    rng.shuffle(unanswerable)
-    for field in unanswerable:
-        before = len(chosen)
-        take(_field_question(gold, field, paraphrase()))
-        if len(chosen) > before:
-            break
+    take(_silent_question(gold, silent, paraphrase(), announced))
 
     rng.shuffle(answerable)
     for field in answerable:
-        take(_field_question(gold, field, paraphrase()))
+        take(_field_question(gold, field, paraphrase(), announced))
     return chosen
 
 
@@ -234,13 +270,27 @@ def load_gold(gold_dir: Path) -> dict[str, EventGold]:
     return golds
 
 
+def load_announced(events_csv: Path) -> dict[str, str]:
+    """event_id -> announcement month ('May 2024'), from events.csv."""
+    with events_csv.open(newline="", encoding="utf-8") as f:
+        return {
+            row["event_id"]: templates.month_year(row["announcement_date"])
+            for row in csv.DictReader(f)
+        }
+
+
 def generate_questions(
-    golds: dict[str, EventGold], seed: int = 0
+    golds: dict[str, EventGold], seed: int = 0, announced: dict[str, str] | None = None
 ) -> tuple[list[Question], list[Answer]]:
+    """`announced` (event_id -> 'May 2024') dates each event; omit it only in unit tests."""
     questions: list[Question] = []
     answers: list[Answer] = []
-    for event_id in sorted(golds):
-        for i, (q, a) in enumerate(_questions_for_event(golds[event_id], seed), start=1):
+    silent = list(SilentField)
+    for n, event_id in enumerate(sorted(golds)):
+        when = announced[event_id] if announced is not None else None
+        kind = silent[(n + seed) % len(silent)]  # balanced over events
+        qas = _questions_for_event(golds[event_id], seed, kind, when)
+        for i, (q, a) in enumerate(qas, start=1):
             qid = f"{event_id}-Q{i}"
             questions.append(q.model_copy(update={"question_id": qid}))
             answers.append(a.model_copy(update={"question_id": qid}))
@@ -249,13 +299,18 @@ def generate_questions(
 
 def write_jsonl(path: Path, rows: list[Question] | list[Answer]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8") as f:
+    with path.open("w", encoding="utf-8", newline="\n") as f:
         for row in rows:
             f.write(json.dumps(row.model_dump(mode="json"), ensure_ascii=False) + "\n")
 
 
-def make_questions(gold_dir: Path, out_dir: Path, seed: int = 0) -> tuple[Path, Path]:
-    questions, answers = generate_questions(load_gold(gold_dir), seed)
+def make_questions(
+    gold_dir: Path, out_dir: Path, seed: int = 0, events_csv: Path | None = None
+) -> tuple[Path, Path]:
+    """`events_csv` defaults to the events.csv next to the gold folder (data/events.csv)."""
+    events_csv = events_csv or gold_dir.parent / "events.csv"
+    golds = load_gold(gold_dir)
+    questions, answers = generate_questions(golds, seed, load_announced(events_csv))
     q_path, a_path = out_dir / "questions.jsonl", out_dir / "answers.jsonl"
     write_jsonl(q_path, questions)
     write_jsonl(a_path, answers)

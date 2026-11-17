@@ -174,7 +174,10 @@ def write_contexts(built: list[BuiltContext], out_dir: Path, exp: str) -> tuple[
     """contexts rows go to the model; meta rows (which doc is correct) are for analysis."""
     out_dir.mkdir(parents=True, exist_ok=True)
     ctx_path, meta_path = out_dir / f"{exp}.jsonl", out_dir / f"{exp}_meta.jsonl"
-    with ctx_path.open("w", encoding="utf-8") as cf, meta_path.open("w", encoding="utf-8") as mf:
+    with (
+        ctx_path.open("w", encoding="utf-8", newline="\n") as cf,
+        meta_path.open("w", encoding="utf-8", newline="\n") as mf,
+    ):
         for b in built:
             row = {
                 "question_id": b.question_id,

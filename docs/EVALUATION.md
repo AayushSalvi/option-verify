@@ -33,7 +33,7 @@ Support (only when documents were in context):
 
 | Label | Condition |
 |---|---|
-| `supported` | The cited `source_id` was in context AND the quote fuzzy-matches (≥ 90) inside it AND the value appears in the quote |
+| `supported` | The cited `source_id` was in context AND the quote is at least 12 characters AND it fuzzy-matches (≥ 90) inside it AND the value appears in the quote |
 | `unsupported` | Otherwise, for a non-UNKNOWN answer |
 | `n/a` | Closed-book condition or UNKNOWN answer |
 

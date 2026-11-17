@@ -300,9 +300,10 @@ def make_questions(
     gold_dir: Annotated[Path, typer.Option(help="Reconciled gold records.")] = Path("data/gold"),
     out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path("data/questions"),
     seed: Annotated[int, typer.Option(help="Seed for paraphrases and derived inputs.")] = 0,
+    events_csv: EventsOpt = Path("data/events.csv"),
 ) -> None:
     """[Phase 6] Write questions.jsonl and answers.jsonl (separate files)."""
-    q_path, a_path = questions_generate.make_questions(gold_dir, out_dir, seed)
+    q_path, a_path = questions_generate.make_questions(gold_dir, out_dir, seed, events_csv)
     n = sum(1 for _ in q_path.open(encoding="utf-8"))
     typer.secho(f"make-questions OK: {n} questions -> {q_path}, {a_path}", fg=typer.colors.GREEN)
 

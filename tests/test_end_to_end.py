@@ -41,10 +41,10 @@ def world(tmp_path_factory):
     server = FakeVLLM(REPO_ROOT / "data")
     url = server.start()
 
-    models = yaml.safe_load((REPO_ROOT / "configs" / "models.yaml").read_text())
+    models = yaml.safe_load((REPO_ROOT / "configs" / "models.yaml").read_text(encoding="utf-8"))
     models["qwen3-8b"]["base_url"] = url
     (work / "configs" / "models.yaml").write_text(yaml.safe_dump(models))
-    e1 = yaml.safe_load((REPO_ROOT / "configs" / "e1.yaml").read_text())
+    e1 = yaml.safe_load((REPO_ROOT / "configs" / "e1.yaml").read_text(encoding="utf-8"))
     e1.update(models=["qwen3-8b"], seeds=[0])
     (work / "configs" / "e1.yaml").write_text(yaml.safe_dump(e1))
     for name in ("e2", "e3", "e4"):
@@ -88,7 +88,7 @@ def test_preflight_catches_a_wrong_model_name_and_a_placeholder(world, tmp_path)
     shutil.copytree(work / "configs", broken / "configs")
     for name in ("data", "prompts"):
         os.symlink(REPO_ROOT / name, broken / name)
-    models = yaml.safe_load((broken / "configs" / "models.yaml").read_text())
+    models = yaml.safe_load((broken / "configs" / "models.yaml").read_text(encoding="utf-8"))
     models["qwen3-8b"]["name"] = "Qwen/Some-Other-Model"
     (broken / "configs" / "models.yaml").write_text(yaml.safe_dump(models))
     assert preflight.main(["--root", str(broken)]) == 1
@@ -100,7 +100,9 @@ def test_preflight_catches_a_wrong_model_name_and_a_placeholder(world, tmp_path)
 def test_check_events_reproduces_the_frozen_split(world):
     work, _ = world
     ov("check-events", "--splits", str(work / "splits_again.json"))
-    assert (work / "splits_again.json").read_text() == (REPO_ROOT / "data/splits.json").read_text()
+    assert (work / "splits_again.json").read_text(encoding="utf-8") == (
+        REPO_ROOT / "data/splits.json"
+    ).read_text(encoding="utf-8")
 
 
 def test_validate_gold_passes_on_all_events(world):
@@ -111,11 +113,15 @@ def test_questions_and_contexts_rebuild_identically(world):
     work, _ = world
     ov("make-questions", "--out-dir", str(work / "q"))
     for name in ("questions.jsonl", "answers.jsonl"):
-        assert (work / "q" / name).read_text() == (REPO_ROOT / "data/questions" / name).read_text()
+        assert (work / "q" / name).read_text(encoding="utf-8") == (
+            REPO_ROOT / "data/questions" / name
+        ).read_text(encoding="utf-8")
     ov("build-contexts", "--exp", "e1", "--questions", str(work / "q/questions.jsonl"),
        "--out-dir", str(work / "ctx"))  # fmt: skip
     for name in ("e1.jsonl", "e1_meta.jsonl"):
-        assert (work / "ctx" / name).read_text() == (REPO_ROOT / "data/contexts" / name).read_text()
+        assert (work / "ctx" / name).read_text(encoding="utf-8") == (
+            REPO_ROOT / "data/contexts" / name
+        ).read_text(encoding="utf-8")
 
 
 # --- E1: run, rerun, score ---------------------------------------------------------------------
@@ -124,7 +130,7 @@ def test_questions_and_contexts_rebuild_identically(world):
 def test_e1_run_covers_the_whole_dev_grid_without_errors(world, e1_run):
     work, _ = world
     run_dir, output, _ = e1_run
-    splits = json.loads((REPO_ROOT / "data/splits.json").read_text())
+    splits = json.loads((REPO_ROOT / "data/splits.json").read_text(encoding="utf-8"))
     n_dev_q = sum(
         splits[q["event_id"]] == "dev"
         for q in read_jsonl(REPO_ROOT / "data/questions/questions.jsonl")
