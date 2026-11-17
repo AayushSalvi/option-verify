@@ -5,6 +5,10 @@ equal; evidence wording may differ. Outputs:
 - results/tables/gold_agreement.csv: one row per (event, field);
 - data/gold/reconcile/{event_id}.json: only the disagreeing fields, each with both answers and
   a `choose` slot for the human ("<annotator>" or "custom"). Re-running keeps choices already made.
+
+`ov gold-check` is the human check of the final gold: one annotator's blind labels (kept in
+their own folder, outside annotations/) against data/gold/{event_id}.json, field by field.
+It writes results/tables/gold_human_check.csv and never edits gold or reconcile files.
 """
 
 from __future__ import annotations
@@ -18,7 +22,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from optionverify.gold.validate import ANNOTATION_NAME_RE
+from optionverify.gold.validate import ANNOTATION_NAME_RE, check_gold_dict, load_event_index
 from optionverify.schemas import EventGold, FieldGold, FieldName, canonical_field_value
 
 CSV_COLUMNS = [
@@ -32,6 +36,8 @@ CSV_COLUMNS = [
     "answerable_b",
     "agree",
 ]
+CHECK_COLUMNS = [*CSV_COLUMNS, "evidence_a", "evidence_b"]
+GOLD = "gold"
 
 
 @dataclass
@@ -84,27 +90,85 @@ def compare(annotations: dict[str, dict[str, EventGold]]) -> AgreementReport:
             report.errors.append(f"{event_id}: {n} annotators; comparing the first 2")
         (name_a, gold_a), (name_b, gold_b) = sorted(by_annotator.items())[:2]
         for fname in FieldName:
-            a, b = gold_a.fields[fname], gold_b.fields[fname]
+            report.rows.append(_row(event_id, fname, name_a, gold_a, name_b, gold_b))
+    return report
+
+
+def _row(
+    event_id: str, fname: FieldName, name_a: str, gold_a: EventGold, name_b: str, gold_b: EventGold
+) -> dict[str, Any]:
+    a, b = gold_a.fields[fname], gold_b.fields[fname]
+    return {
+        "event_id": event_id,
+        "field": fname.value,
+        "annotator_a": name_a,
+        "value_a": a.value,
+        "answerable_a": a.answerable,
+        "annotator_b": name_b,
+        "value_b": b.value,
+        "answerable_b": b.answerable,
+        "agree": same_answer(fname, a, b),
+        "evidence_a": a.evidence,
+        "evidence_b": b.evidence,
+    }
+
+
+def load_check_annotations(
+    ann_dir: Path, annotator: str, events_csv: Path, text_dir: Path
+) -> tuple[dict[str, EventGold], dict[str, list[str]]]:
+    """One annotator's files that pass full validation, and the problems of those that don't.
+
+    Unfinished templates simply show up as not ready, so a partial pass can be checked.
+    """
+    events, event_errors = load_event_index(events_csv)
+    ready: dict[str, EventGold] = {}
+    not_ready: dict[str, list[str]] = {"events.csv": event_errors} if event_errors else {}
+    for path in sorted(ann_dir.glob(f"E*.{annotator}.json")):
+        m = ANNOTATION_NAME_RE.match(path.name)
+        if not m or m[2] != annotator:
+            continue
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as err:
+            not_ready[m[1]] = [f"invalid JSON ({err})"]
+            continue
+        gold, errors, _ = check_gold_dict(raw, events, text_dir)
+        if gold is not None and gold.event_id != m[1]:
+            errors.append(f"event_id {gold.event_id} does not match the file name")
+        if gold is None or errors:
+            not_ready[m[1]] = errors
+        else:
+            ready[m[1]] = gold
+    return ready, not_ready
+
+
+def compare_to_gold(
+    annotations: dict[str, EventGold], gold: dict[str, EventGold], annotator: str
+) -> AgreementReport:
+    """Field-by-field agreement of one annotator with the final gold, on the events both have."""
+    report = AgreementReport()
+    for event_id in sorted(gold):
+        if event_id not in annotations:
+            report.skipped_events.append(event_id)
+            continue
+        for fname in FieldName:
             report.rows.append(
-                {
-                    "event_id": event_id,
-                    "field": fname.value,
-                    "annotator_a": name_a,
-                    "value_a": a.value,
-                    "answerable_a": a.answerable,
-                    "annotator_b": name_b,
-                    "value_b": b.value,
-                    "answerable_b": b.answerable,
-                    "agree": same_answer(fname, a, b),
-                }
+                _row(event_id, fname, annotator, annotations[event_id], GOLD, gold[event_id])
             )
     return report
 
 
-def write_csv(report: AgreementReport, path: Path) -> None:
+def load_final_gold(gold_dir: Path) -> dict[str, EventGold]:
+    return {
+        p.stem: EventGold.model_validate_json(p.read_text(encoding="utf-8"))
+        for p in sorted(gold_dir.glob("E*.json"))
+    }
+
+
+def write_csv(report: AgreementReport, path: Path, columns: list[str] = CSV_COLUMNS) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS, lineterminator="\n")
+        writer = csv.DictWriter(f, fieldnames=columns, lineterminator="\n", extrasaction="ignore")
         writer.writeheader()
         for r in report.rows:
             writer.writerow(
