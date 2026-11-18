@@ -1,0 +1,82 @@
+{
+  "event_id": "E007",
+  "ticker": "SHO",
+  "event_type": "dividend_ordinary",
+  "memo_id": "38136",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "new_deliverable_shares": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": false,
+      "answerable": true,
+      "evidence": "NO CONTRACT ADJUSTMENT FOR THE SHO DIVIDEND",
+      "offsets": [
+        530,
+        573
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "none",
+      "answerable": true,
+      "evidence": "NO CONTRACT ADJUSTMENT FOR THE SHO DIVIDEND",
+      "offsets": [
+        530,
+        573
+      ]
+    },
+    "new_multiplier": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "NO CONTRACT ADJUSTMENT FOR THE SHO DIVIDEND",
+      "offsets": [
+        530,
+        573
+      ]
+    },
+    "new_option_symbol": {
+      "value": "SHO",
+      "answerable": true,
+      "evidence": "OPTION SYMBOL: SHO",
+      "offsets": [
+        103,
+        121
+      ]
+    },
+    "effective_date": {
+      "value": "2015-12-29",
+      "answerable": true,
+      "evidence": "has set December 29, 2015 as the ex-distribution date",
+      "offsets": [
+        453,
+        506
+      ]
+    }
+  },
+  "notes": "The memo does not address cash in lieu of fractional shares. The dividend has no split ratio. OCC leaves the options unchanged and gives neither a share count nor a multiplier. The memo gives the ex-distribution date as the date for this event.",
+  "annotators": [
+    "aditya-ai"
+  ],
+  "reconciled": false
+}

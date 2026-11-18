@@ -1,0 +1,91 @@
+{
+  "event_id": "E012",
+  "ticker": "XRX",
+  "event_type": "split_reverse",
+  "memo_id": "41300",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "1-for-4",
+      "answerable": true,
+      "evidence": "announced a 1-for-4 reverse stock split",
+      "offsets": [
+        148,
+        187
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 25,
+      "answerable": true,
+      "evidence": "New Deliverable\nPer Contract: 25 (New) Xerox Corporation (XRX) Common Shares",
+      "offsets": [
+        641,
+        717
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": false,
+      "answerable": true,
+      "evidence": "Strike Divisor: 1",
+      "offsets": [
+        534,
+        551
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "none",
+      "answerable": true,
+      "evidence": "Strike Divisor: 1",
+      "offsets": [
+        534,
+        551
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Multiplier: 100",
+      "offsets": [
+        552,
+        571
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "Contract\nMultiplier: 1",
+      "offsets": [
+        511,
+        533
+      ]
+    },
+    "new_option_symbol": {
+      "value": "XRX2",
+      "answerable": true,
+      "evidence": "Option Symbol: XRX changes to XRX2",
+      "offsets": [
+        476,
+        510
+      ]
+    },
+    "effective_date": {
+      "value": "2017-06-15",
+      "answerable": true,
+      "evidence": "Effective Date: June 15, 2017",
+      "offsets": [
+        446,
+        475
+      ]
+    }
+  },
+  "notes": "The memo does not address cash in lieu of fractional shares.",
+  "annotators": [
+    "aditya-ai"
+  ],
+  "reconciled": false
+}

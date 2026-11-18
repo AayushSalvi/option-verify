@@ -1,0 +1,91 @@
+{
+  "event_id": "E025",
+  "ticker": "PLUS",
+  "event_type": "split_standard",
+  "memo_id": "49642",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "2-for-1",
+      "answerable": true,
+      "evidence": "announced a 2 for 1 stock split",
+      "offsets": [
+        133,
+        164
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Deliverable\nPer Contract: 100 ePlus inc. (PLUS) Common Shares",
+      "offsets": [
+        620,
+        685
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike Divisor: 2.00",
+      "offsets": [
+        599,
+        619
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 2",
+      "answerable": true,
+      "evidence": "Strike Divisor: 2.00",
+      "offsets": [
+        599,
+        619
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Multiplier: 100",
+      "offsets": [
+        484,
+        503
+      ]
+    },
+    "contracts_per_original": {
+      "value": 2,
+      "answerable": true,
+      "evidence": "Contract Multiplier: 2.00",
+      "offsets": [
+        573,
+        598
+      ]
+    },
+    "new_option_symbol": {
+      "value": "PLUS",
+      "answerable": true,
+      "evidence": "Option Symbol: PLUS remains PLUS",
+      "offsets": [
+        451,
+        483
+      ]
+    },
+    "effective_date": {
+      "value": "2021-12-14",
+      "answerable": true,
+      "evidence": "Effective Date: December 14, 2021",
+      "offsets": [
+        417,
+        450
+      ]
+    }
+  },
+  "notes": "The memo does not address cash in lieu of fractional shares.",
+  "annotators": [
+    "aditya-ai"
+  ],
+  "reconciled": false
+}

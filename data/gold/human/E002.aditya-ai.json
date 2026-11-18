@@ -1,0 +1,91 @@
+{
+  "event_id": "E002",
+  "ticker": "ROL",
+  "event_type": "split_nonstandard",
+  "memo_id": "36337",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "3-for-2",
+      "answerable": true,
+      "evidence": "announced a 3 for 2 stock split",
+      "offsets": [
+        158,
+        189
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 150,
+      "answerable": true,
+      "evidence": "New Deliverable\nPer Contract: 150 Rollins, Inc. (ROL) Common Shares",
+      "offsets": [
+        635,
+        702
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike Divisor: 1.5",
+      "offsets": [
+        615,
+        634
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 1.5",
+      "answerable": true,
+      "evidence": "Strike Divisor: 1.5",
+      "offsets": [
+        615,
+        634
+      ]
+    },
+    "new_multiplier": {
+      "value": 150,
+      "answerable": true,
+      "evidence": "New Multiplier: 150",
+      "offsets": [
+        503,
+        522
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "Contract Multiplier: 1",
+      "offsets": [
+        592,
+        614
+      ]
+    },
+    "new_option_symbol": {
+      "value": "ROL1",
+      "answerable": true,
+      "evidence": "Option Symbol: ROL changes to ROL1",
+      "offsets": [
+        468,
+        502
+      ]
+    },
+    "effective_date": {
+      "value": "2015-03-11",
+      "answerable": true,
+      "evidence": "Effective Date: March 11, 2015",
+      "offsets": [
+        437,
+        467
+      ]
+    }
+  },
+  "notes": "The memo does not address cash in lieu of fractional shares.",
+  "annotators": [
+    "aditya-ai"
+  ],
+  "reconciled": false
+}
