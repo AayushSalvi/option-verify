@@ -1,0 +1,82 @@
+{
+  "event_id": "E027",
+  "ticker": "ARCH",
+  "event_type": "dividend_ordinary",
+  "memo_id": "50473",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "new_deliverable_shares": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": false,
+      "answerable": true,
+      "evidence": "No Contract Adjustment for the ARCH Dividend",
+      "offsets": [
+        298,
+        342
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "none",
+      "answerable": true,
+      "evidence": "No Contract Adjustment for the ARCH Dividend",
+      "offsets": [
+        298,
+        342
+      ]
+    },
+    "new_multiplier": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "No Contract Adjustment for the ARCH Dividend",
+      "offsets": [
+        298,
+        342
+      ]
+    },
+    "new_option_symbol": {
+      "value": "ARCH",
+      "answerable": true,
+      "evidence": "Option Symbols: ARCH/1ARCH",
+      "offsets": [
+        72,
+        98
+      ]
+    },
+    "effective_date": {
+      "value": "2022-05-27",
+      "answerable": true,
+      "evidence": "has set May 27, 2022 as the ex-distribution date",
+      "offsets": [
+        226,
+        274
+      ]
+    }
+  },
+  "notes": "The memo does not address cash in lieu of fractional shares. The dividend has no split ratio. OCC leaves the options unchanged and gives neither a share count nor a multiplier. The memo gives the ex-distribution date as the date for this event.",
+  "annotators": [
+    "aditya-ai"
+  ],
+  "reconciled": false
+}

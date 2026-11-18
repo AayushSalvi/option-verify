@@ -1,0 +1,88 @@
+{
+  "event_id": "E015",
+  "ticker": "RLI",
+  "event_type": "dividend_special",
+  "memo_id": "44043",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "new_deliverable_shares": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "DELIVERABLE PER\nCONTRACT: 100 RLI Corporation (RLI) Common Shares",
+      "offsets": [
+        739,
+        804
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike prices will be reduced by 1.00.",
+      "offsets": [
+        565,
+        603
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "reduce by 1",
+      "answerable": true,
+      "evidence": "Strike prices will be reduced by 1.00.",
+      "offsets": [
+        565,
+        603
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "NEW MULTIPLIER: 100",
+      "offsets": [
+        406,
+        425
+      ]
+    },
+    "contracts_per_original": {
+      "value": 1,
+      "answerable": true,
+      "evidence": "CONTRACT\nMULTIPLIER: 1",
+      "offsets": [
+        527,
+        549
+      ]
+    },
+    "new_option_symbol": {
+      "value": "RLI",
+      "answerable": true,
+      "evidence": "OPTION SYMBOL: RLI remains RLI",
+      "offsets": [
+        708,
+        738
+      ]
+    },
+    "effective_date": {
+      "value": "2018-11-29",
+      "answerable": true,
+      "evidence": "EFFECTIVE DATE: November 29, 2018",
+      "offsets": [
+        372,
+        405
+      ]
+    }
+  },
+  "notes": "The memo does not address cash in lieu of fractional shares. The dividend has no split ratio.",
+  "annotators": [
+    "aditya-ai"
+  ],
+  "reconciled": false
+}

@@ -1,0 +1,91 @@
+{
+  "event_id": "E005",
+  "ticker": "BOFI",
+  "event_type": "split_standard",
+  "memo_id": "37715",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "4-for-1",
+      "answerable": true,
+      "evidence": "announced a 4 for 1 stock split",
+      "offsets": [
+        141,
+        172
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Deliverable\nPer Contract: 100 BofI Holding, Inc. (BOFI) Common Shares",
+      "offsets": [
+        630,
+        703
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike Divisor: 4",
+      "offsets": [
+        612,
+        629
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 4",
+      "answerable": true,
+      "evidence": "Strike Divisor: 4",
+      "offsets": [
+        612,
+        629
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Multiplier: 100",
+      "offsets": [
+        500,
+        519
+      ]
+    },
+    "contracts_per_original": {
+      "value": 4,
+      "answerable": true,
+      "evidence": "Contract Multiplier: 4",
+      "offsets": [
+        589,
+        611
+      ]
+    },
+    "new_option_symbol": {
+      "value": "BOFI",
+      "answerable": true,
+      "evidence": "Option Symbols: BOFI remains BOFI",
+      "offsets": [
+        466,
+        499
+      ]
+    },
+    "effective_date": {
+      "value": "2015-11-18",
+      "answerable": true,
+      "evidence": "Effective Date: November 18, 2015",
+      "offsets": [
+        432,
+        465
+      ]
+    }
+  },
+  "notes": "The memo does not address cash in lieu of fractional shares.",
+  "annotators": [
+    "aditya-ai"
+  ],
+  "reconciled": false
+}

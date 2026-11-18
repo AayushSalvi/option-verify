@@ -1,0 +1,411 @@
+event_id,field,annotator_a,value_a,answerable_a,annotator_b,value_b,answerable_b,agree,evidence_a,evidence_b
+E001,adjustment_ratio,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E001,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"DELIVERABLE PER
+CONTRACT: 100 Costco Wholesale Corporation (COST) Common Shares","DELIVERABLE PER
+CONTRACT: 100 Costco Wholesale Corporation (COST) Common Shares"
+E001,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E001,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike prices will be reduced by 5.00.,Strike prices will be reduced by 5.00.
+E001,strike_divisor_or_reduction,aditya-ai,"""reduce by 5""",True,gold,"""reduce by 5""",True,True,Strike prices will be reduced by 5.00.,Strike prices will be reduced by 5.00.
+E001,new_multiplier,aditya-ai,100,True,gold,100,True,True,NEW MULTIPLIER: 100,NEW MULTIPLIER: 100
+E001,contracts_per_original,aditya-ai,1,True,gold,1,True,True,"CONTRACT
+MULTIPLIER: 1","CONTRACT
+MULTIPLIER: 1"
+E001,new_option_symbol,aditya-ai,"""COST""",True,gold,"""COST""",True,True,OPTION SYMBOLS: COST remains COST,OPTION SYMBOLS: COST remains COST
+E001,effective_date,aditya-ai,"""2015-02-05""",True,gold,"""2015-02-05""",True,True,"EFFECTIVE DATE: February 5, 2015","EFFECTIVE DATE: February 5, 2015"
+E002,adjustment_ratio,aditya-ai,"""3-for-2""",True,gold,"""3-for-2""",True,True,announced a 3 for 2 stock split,has announced a 3 for 2 stock split
+E002,new_deliverable_shares,aditya-ai,150,True,gold,150,True,True,"New Deliverable
+Per Contract: 150 Rollins, Inc. (ROL) Common Shares","New Deliverable
+Per Contract: 150 Rollins, Inc. (ROL) Common Shares"
+E002,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E002,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 1.5,Strike Divisor: 1.5
+E002,strike_divisor_or_reduction,aditya-ai,"""divide by 1.5""",True,gold,"""divide by 1.5""",True,True,Strike Divisor: 1.5,Strike Divisor: 1.5
+E002,new_multiplier,aditya-ai,150,True,gold,150,True,True,New Multiplier: 150,New Multiplier: 150
+E002,contracts_per_original,aditya-ai,1,True,gold,1,True,True,Contract Multiplier: 1,Contract Multiplier: 1
+E002,new_option_symbol,aditya-ai,"""ROL1""",True,gold,"""ROL1""",True,True,Option Symbol: ROL changes to ROL1,Option Symbol: ROL changes to ROL1
+E002,effective_date,aditya-ai,"""2015-03-11""",True,gold,"""2015-03-11""",True,True,"Effective Date: March 11, 2015","Effective Date: March 11, 2015"
+E003,adjustment_ratio,aditya-ai,"""2-for-1""",True,gold,"""2-for-1""",True,True,announced a 2 for 1 stock split,has announced a 2 for 1 stock split
+E003,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"New Deliverable
+Per Contract: 100 Starbucks Corporation (SBUX) Common Shares","New Deliverable
+Per Contract: 100 Starbucks Corporation (SBUX) Common Shares"
+E003,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E003,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 2,Strike Divisor: 2
+E003,strike_divisor_or_reduction,aditya-ai,"""divide by 2""",True,gold,"""divide by 2""",True,True,Strike Divisor: 2,Strike Divisor: 2
+E003,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E003,contracts_per_original,aditya-ai,2,True,gold,2,True,True,Contract Multiplier: 2,Contract Multiplier: 2
+E003,new_option_symbol,aditya-ai,"""SBUX""",True,gold,"""SBUX""",True,True,Option Symbols: SBUX remains SBUX,Option Symbols: SBUX remains SBUX
+E003,effective_date,aditya-ai,"""2015-04-09""",True,gold,"""2015-04-09""",True,True,"Effective Date: April 9, 2015","Effective Date: April 9, 2015"
+E004,adjustment_ratio,aditya-ai,"""2-for-1""",True,gold,"""2-for-1""",True,True,announced a 2 for 1 stock split,has announced a 2 for 1 stock split
+E004,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"New Deliverable
+Per Contract: 100 Exponent, Inc. (EXPO) Common Shares","New Deliverable
+Per Contract: 100 Exponent, Inc. (EXPO) Common Shares"
+E004,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E004,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 2,Strike Divisor: 2
+E004,strike_divisor_or_reduction,aditya-ai,"""divide by 2""",True,gold,"""divide by 2""",True,True,Strike Divisor: 2,Strike Divisor: 2
+E004,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E004,contracts_per_original,aditya-ai,2,True,gold,2,True,True,Contract Multiplier: 2,Contract Multiplier: 2
+E004,new_option_symbol,aditya-ai,"""EXPO""",True,gold,"""EXPO""",True,True,Option Symbol: EXPO remains EXPO,Option Symbol: EXPO remains EXPO
+E004,effective_date,aditya-ai,"""2015-06-05""",True,gold,"""2015-06-05""",True,True,"Effective Date: June 5, 2015","Effective Date: June 5, 2015"
+E005,adjustment_ratio,aditya-ai,"""4-for-1""",True,gold,"""4-for-1""",True,True,announced a 4 for 1 stock split,has announced a 4 for 1 stock split
+E005,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"New Deliverable
+Per Contract: 100 BofI Holding, Inc. (BOFI) Common Shares","New Deliverable
+Per Contract: 100 BofI Holding, Inc. (BOFI) Common Shares"
+E005,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E005,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 4,Strike Divisor: 4
+E005,strike_divisor_or_reduction,aditya-ai,"""divide by 4""",True,gold,"""divide by 4""",True,True,Strike Divisor: 4,Strike Divisor: 4
+E005,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E005,contracts_per_original,aditya-ai,4,True,gold,4,True,True,Contract Multiplier: 4,Contract Multiplier: 4
+E005,new_option_symbol,aditya-ai,"""BOFI""",True,gold,"""BOFI""",True,True,Option Symbols: BOFI remains BOFI,Option Symbols: BOFI remains BOFI
+E005,effective_date,aditya-ai,"""2015-11-18""",True,gold,"""2015-11-18""",True,True,"Effective Date: November 18, 2015","Effective Date: November 18, 2015"
+E006,adjustment_ratio,aditya-ai,"""2-for-1""",True,gold,"""2-for-1""",True,True,announced a 2 for 1 stock split,has announced a 2 for 1 stock split
+E006,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"New Deliverable
+Per Contract: 100 NIKE, Inc. (NKE) Class B Common Shares","New Deliverable
+Per Contract: 100 NIKE, Inc. (NKE) Class B Common Shares"
+E006,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E006,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 2,Strike Divisor: 2
+E006,strike_divisor_or_reduction,aditya-ai,"""divide by 2""",True,gold,"""divide by 2""",True,True,Strike Divisor: 2,Strike Divisor: 2
+E006,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E006,contracts_per_original,aditya-ai,2,True,gold,2,True,True,Contract Multiplier: 2,Contract Multiplier: 2
+E006,new_option_symbol,aditya-ai,"""NKE""",True,gold,"""NKE""",True,True,Option Symbols: NKE remains NKE,Option Symbols: NKE remains NKE
+E006,effective_date,aditya-ai,"""2015-12-24""",True,gold,"""2015-12-24""",True,True,"Effective Date: December 24, 2015","Effective Date: December 24, 2015"
+E007,adjustment_ratio,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E007,new_deliverable_shares,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E007,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E007,strike_changes,aditya-ai,false,True,gold,false,True,True,NO CONTRACT ADJUSTMENT FOR THE SHO DIVIDEND,WILL NOT BE ADJUSTED
+E007,strike_divisor_or_reduction,aditya-ai,"""none""",True,gold,"""none""",True,True,NO CONTRACT ADJUSTMENT FOR THE SHO DIVIDEND,WILL NOT BE ADJUSTED
+E007,new_multiplier,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E007,contracts_per_original,aditya-ai,1,True,gold,1,True,True,NO CONTRACT ADJUSTMENT FOR THE SHO DIVIDEND,SHO OPTIONS WILL NOT BE ADJUSTED FOR THE $1.26 DIVIDEND
+E007,new_option_symbol,aditya-ai,"""SHO""",True,gold,"""SHO""",True,True,OPTION SYMBOL: SHO,OPTION SYMBOL: SHO
+E007,effective_date,aditya-ai,"""2015-12-29""",True,gold,"""2015-12-29""",True,True,"has set December 29, 2015 as the ex-distribution date","has set December 29, 2015 as the ex-distribution date"
+E008,adjustment_ratio,aditya-ai,"""1-for-25""",True,gold,"""1-for-25""",True,True,announced a 1-for-25 reverse stock split,has announced a 1-for-25 reverse stock split
+E008,new_deliverable_shares,aditya-ai,4,True,gold,4,True,True,"New Deliverable
+Per Contract: 4 (New) DryShips Inc. (DRYS) Common Shares","New Deliverable
+Per Contract: 4 (New) DryShips Inc. (DRYS) Common Shares"
+E008,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E008,strike_changes,aditya-ai,false,True,gold,false,True,True,Strike Divisor: 1,Strike Divisor: 1
+E008,strike_divisor_or_reduction,aditya-ai,"""none""",True,gold,"""none""",True,True,Strike Divisor: 1,Strike Divisor: 1
+E008,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E008,contracts_per_original,aditya-ai,1,True,gold,1,True,True,"Contract
+Multiplier: 1","Contract
+Multiplier: 1"
+E008,new_option_symbol,aditya-ai,"""DRYS1""",True,gold,"""DRYS1""",True,True,Option Symbol: DRYS changes to DRYS1,Option Symbol: DRYS changes to DRYS1
+E008,effective_date,aditya-ai,"""2016-03-11""",True,gold,"""2016-03-11""",True,True,"Effective Date: March 11, 2016","Effective Date: March 11, 2016"
+E009,adjustment_ratio,aditya-ai,"""3-for-2""",True,gold,"""3-for-2""",True,True,announced a 3 for 2 stock split,has announced a 3 for 2 stock split
+E009,new_deliverable_shares,aditya-ai,150,True,gold,150,True,True,"New Deliverable
+Per Contract: 150 Stock Yards Bancorp, Inc. (SYBT) Common Shares","New Deliverable
+Per Contract: 150 Stock Yards Bancorp, Inc. (SYBT) Common Shares"
+E009,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E009,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 1.5,Strike Divisor: 1.5
+E009,strike_divisor_or_reduction,aditya-ai,"""divide by 1.5""",True,gold,"""divide by 1.5""",True,True,Strike Divisor: 1.5,Strike Divisor: 1.5
+E009,new_multiplier,aditya-ai,150,True,gold,150,True,True,New Multiplier: 150,New Multiplier: 150
+E009,contracts_per_original,aditya-ai,1,True,gold,1,True,True,Contract Multiplier: 1,Contract Multiplier: 1
+E009,new_option_symbol,aditya-ai,"""SYBT1""",True,gold,"""SYBT1""",True,True,Option Symbol: SYBT changes to SYBT1,Option Symbol: SYBT changes to SYBT1
+E009,effective_date,aditya-ai,"""2016-05-31""",True,gold,"""2016-05-31""",True,True,"Effective Date: May 31, 2016","Effective Date: May 31, 2016"
+E010,adjustment_ratio,aditya-ai,"""5-for-4""",True,gold,"""5-for-4""",True,True,announced a 5 for 4 stock split,has announced a 5 for 4 stock split
+E010,new_deliverable_shares,aditya-ai,125,True,gold,125,True,True,"New Deliverable
+Per Contract: 125 HEICO Corporation (HEI) Common Shares","New Deliverable
+Per Contract: 125 HEICO Corporation (HEI) Common Shares"
+E010,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E010,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 1.25,Strike Divisor: 1.25
+E010,strike_divisor_or_reduction,aditya-ai,"""divide by 1.25""",True,gold,"""divide by 1.25""",True,True,Strike Divisor: 1.25,Strike Divisor: 1.25
+E010,new_multiplier,aditya-ai,125,True,gold,125,True,True,New Multiplier: 125,New Multiplier: 125
+E010,contracts_per_original,aditya-ai,1,True,gold,1,True,True,Contract Multiplier: 1,Contract Multiplier: 1
+E010,new_option_symbol,aditya-ai,"""HEI1""",True,gold,"""HEI1""",True,True,Option Symbol: HEI changes to HEI1,Option Symbol: HEI changes to HEI1
+E010,effective_date,aditya-ai,"""2017-04-19""",True,gold,"""2017-04-19""",True,True,"Effective Date: April 19, 2017","Effective Date: April 19, 2017"
+E011,adjustment_ratio,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E011,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"DELIVERABLE PER
+CONTRACT: 100 Costco Wholesale Corporation (COST) Common Shares","DELIVERABLE PER
+CONTRACT: 100 Costco Wholesale Corporation (COST) Common Shares"
+E011,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E011,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike prices will be reduced by 7.00.,Strike prices will be reduced by 7.00.
+E011,strike_divisor_or_reduction,aditya-ai,"""reduce by 7""",True,gold,"""reduce by 7""",True,True,Strike prices will be reduced by 7.00.,Strike prices will be reduced by 7.00.
+E011,new_multiplier,aditya-ai,100,True,gold,100,True,True,NEW MULTIPLIER: 100,NEW MULTIPLIER: 100
+E011,contracts_per_original,aditya-ai,1,True,gold,1,True,True,"CONTRACT
+MULTIPLIER: 1","CONTRACT
+MULTIPLIER: 1"
+E011,new_option_symbol,aditya-ai,"""COST""",True,gold,"""COST""",True,True,OPTION SYMBOL: COST remains COST,OPTION SYMBOL: COST remains COST
+E011,effective_date,aditya-ai,"""2017-05-08""",True,gold,"""2017-05-08""",True,True,"EFFECTIVE DATE: May 8, 2017","EFFECTIVE DATE: May 8, 2017"
+E012,adjustment_ratio,aditya-ai,"""1-for-4""",True,gold,"""1-for-4""",True,True,announced a 1-for-4 reverse stock split,has announced a 1-for-4 reverse stock split
+E012,new_deliverable_shares,aditya-ai,25,True,gold,25,True,True,"New Deliverable
+Per Contract: 25 (New) Xerox Corporation (XRX) Common Shares","New Deliverable
+Per Contract: 25 (New) Xerox Corporation (XRX) Common Shares"
+E012,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E012,strike_changes,aditya-ai,false,True,gold,false,True,True,Strike Divisor: 1,Strike Divisor: 1
+E012,strike_divisor_or_reduction,aditya-ai,"""none""",True,gold,"""none""",True,True,Strike Divisor: 1,Strike Divisor: 1
+E012,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E012,contracts_per_original,aditya-ai,1,True,gold,1,True,True,"Contract
+Multiplier: 1","Contract
+Multiplier: 1"
+E012,new_option_symbol,aditya-ai,"""XRX2""",True,gold,"""XRX2""",True,True,Option Symbol: XRX changes to XRX2,Option Symbol: XRX changes to XRX2
+E012,effective_date,aditya-ai,"""2017-06-15""",True,gold,"""2017-06-15""",True,True,"Effective Date: June 15, 2017","Effective Date: June 15, 2017"
+E013,adjustment_ratio,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E013,new_deliverable_shares,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E013,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E013,strike_changes,aditya-ai,false,True,gold,false,True,True,NO CONTRACT ADJUSTMENT FOR THE TECK DIVIDEND,WILL NOT BE ADJUSTED
+E013,strike_divisor_or_reduction,aditya-ai,"""none""",True,gold,"""none""",True,True,NO CONTRACT ADJUSTMENT FOR THE TECK DIVIDEND,WILL NOT BE ADJUSTED
+E013,new_multiplier,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E013,contracts_per_original,aditya-ai,1,True,gold,1,True,True,NO CONTRACT ADJUSTMENT FOR THE TECK DIVIDEND,TECK OPTIONS WILL NOT BE ADJUSTED
+E013,new_option_symbol,aditya-ai,"""TECK""",True,gold,"""TECK""",True,True,OPTION SYMBOL: TECK,OPTION SYMBOL: TECK
+E013,effective_date,aditya-ai,"""2017-12-14""",True,gold,"""2017-12-14""",True,True,"has set December 14, 2017 as the ex-distribution date","has set December 14, 2017 as the ex-distribution date"
+E014,adjustment_ratio,aditya-ai,"""5-for-4""",True,gold,"""5-for-4""",True,True,announced a 5 for 4 stock split,has announced a 5 for 4 stock split
+E014,new_deliverable_shares,aditya-ai,125,True,gold,125,True,True,"New Deliverable
+Per Contract: 125 HEICO Corporation (HEI) Common Shares","New Deliverable
+Per Contract: 125 HEICO Corporation (HEI) Common Shares"
+E014,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E014,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 1.25,Strike Divisor: 1.25
+E014,strike_divisor_or_reduction,aditya-ai,"""divide by 1.25""",True,gold,"""divide by 1.25""",True,True,Strike Divisor: 1.25,Strike Divisor: 1.25
+E014,new_multiplier,aditya-ai,125,True,gold,125,True,True,New Multiplier: 125,New Multiplier: 125
+E014,contracts_per_original,aditya-ai,1,True,gold,1,True,True,Contract Multiplier: 1,Contract Multiplier: 1
+E014,new_option_symbol,aditya-ai,"""HEI2""",True,gold,"""HEI2""",True,True,Option Symbol: HEI changes to HEI2,Option Symbol: HEI changes to HEI2
+E014,effective_date,aditya-ai,"""2018-06-28""",True,gold,"""2018-06-28""",True,True,"Effective Date: June 28, 2018","Effective Date: June 28, 2018"
+E015,adjustment_ratio,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E015,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"DELIVERABLE PER
+CONTRACT: 100 RLI Corporation (RLI) Common Shares","DELIVERABLE PER
+CONTRACT: 100 RLI Corporation (RLI) Common Shares"
+E015,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E015,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike prices will be reduced by 1.00.,Strike prices will be reduced by 1.00.
+E015,strike_divisor_or_reduction,aditya-ai,"""reduce by 1""",True,gold,"""reduce by 1""",True,True,Strike prices will be reduced by 1.00.,Strike prices will be reduced by 1.00.
+E015,new_multiplier,aditya-ai,100,True,gold,100,True,True,NEW MULTIPLIER: 100,NEW MULTIPLIER: 100
+E015,contracts_per_original,aditya-ai,1,True,gold,1,True,True,"CONTRACT
+MULTIPLIER: 1","CONTRACT
+MULTIPLIER: 1"
+E015,new_option_symbol,aditya-ai,"""RLI""",True,gold,"""RLI""",True,True,OPTION SYMBOL: RLI remains RLI,OPTION SYMBOL: RLI remains RLI
+E015,effective_date,aditya-ai,"""2018-11-29""",True,gold,"""2018-11-29""",True,True,"EFFECTIVE DATE: November 29, 2018","EFFECTIVE DATE: November 29, 2018"
+E016,adjustment_ratio,aditya-ai,"""3-for-2""",True,gold,"""3-for-2""",True,True,announced a 3 for 2 stock split,has announced a 3 for 2 stock split
+E016,new_deliverable_shares,aditya-ai,150,True,gold,150,True,True,"New Deliverable
+Per Contract: 150 W.R. Berkley Corporation (WRB) Common Shares","New Deliverable
+Per Contract: 150 W.R. Berkley Corporation (WRB) Common Shares"
+E016,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E016,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 1.5,Strike Divisor: 1.5
+E016,strike_divisor_or_reduction,aditya-ai,"""divide by 1.5""",True,gold,"""divide by 1.5""",True,True,Strike Divisor: 1.5,Strike Divisor: 1.5
+E016,new_multiplier,aditya-ai,150,True,gold,150,True,True,New Multiplier: 150,New Multiplier: 150
+E016,contracts_per_original,aditya-ai,1,True,gold,1,True,True,Contract Multiplier: 1,Contract Multiplier: 1
+E016,new_option_symbol,aditya-ai,"""WRB1""",True,gold,"""WRB1""",True,True,Option Symbol: WRB changes to WRB1,Option Symbol: WRB changes to WRB1
+E016,effective_date,aditya-ai,"""2019-04-03""",True,gold,"""2019-04-03""",True,True,"Effective Date: April 3, 2019","Effective Date: April 3, 2019"
+E017,adjustment_ratio,aditya-ai,"""1-for-20""",True,gold,"""1-for-20""",True,True,announced a 1-for-20 reverse stock split,has announced a 1-for-20 reverse stock split
+E017,new_deliverable_shares,aditya-ai,5,True,gold,5,True,True,"New Deliverable
+Per Contract: 5 (New) Rite Aid Corporation (RAD) Common Shares","New Deliverable
+Per Contract: 5 (New) Rite Aid Corporation (RAD) Common Shares"
+E017,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E017,strike_changes,aditya-ai,false,True,gold,false,True,True,Strike Divisor: 1,Strike Divisor: 1
+E017,strike_divisor_or_reduction,aditya-ai,"""none""",True,gold,"""none""",True,True,Strike Divisor: 1,Strike Divisor: 1
+E017,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E017,contracts_per_original,aditya-ai,1,True,gold,1,True,True,"Contract
+Multiplier: 1","Contract
+Multiplier: 1"
+E017,new_option_symbol,aditya-ai,"""RAD1""",True,gold,"""RAD1""",True,True,Option Symbol: RAD changes to RAD1,Option Symbol: RAD changes to RAD1
+E017,effective_date,aditya-ai,"""2019-04-22""",True,gold,"""2019-04-22""",True,True,"Effective Date: April 22, 2019","Effective Date: April 22, 2019"
+E018,adjustment_ratio,aditya-ai,"""3-for-2""",True,gold,"""3-for-2""",True,True,announced a 3 for 2 stock split,has announced a 3 for 2 stock split
+E018,new_deliverable_shares,aditya-ai,150,True,gold,150,True,True,"New Deliverable
+Per Contract: 150 Old Dominion Freight Line, Inc. (ODFL) Common Shares","New Deliverable
+Per Contract: 150 Old Dominion Freight Line, Inc. (ODFL) Common Shares"
+E018,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E018,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 1.50,Strike Divisor: 1.50
+E018,strike_divisor_or_reduction,aditya-ai,"""divide by 1.5""",True,gold,"""divide by 1.5""",True,True,Strike Divisor: 1.50,Strike Divisor: 1.50
+E018,new_multiplier,aditya-ai,150,True,gold,150,True,True,New Multiplier: 150,New Multiplier: 150
+E018,contracts_per_original,aditya-ai,1,True,gold,1,True,True,Contract Multiplier: 1,Contract Multiplier: 1
+E018,new_option_symbol,aditya-ai,"""ODFL1""",True,gold,"""ODFL1""",True,True,Option Symbol: ODFL changes to ODFL1,Option Symbol: ODFL changes to ODFL1
+E018,effective_date,aditya-ai,"""2020-03-25""",True,gold,"""2020-03-25""",True,True,"Effective Date: March 25, 2020","Effective Date: March 25, 2020"
+E019,adjustment_ratio,aditya-ai,"""1-for-200""",True,gold,"""1-for-200""",True,True,announced a 1-for-200 reverse stock split,has announced a 1-for-200 reverse stock split
+E019,new_deliverable_shares,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E019,cash_in_lieu,aditya-ai,true,True,gold,true,True,True,Cash will be paid in lieu of fractional CHK shares.,Cash will be paid in lieu of fractional CHK shares.
+E019,strike_changes,aditya-ai,false,True,gold,false,True,True,Strike Divisor: 1,Strike Divisor: 1
+E019,strike_divisor_or_reduction,aditya-ai,"""none""",True,gold,"""none""",True,True,Strike Divisor: 1,Strike Divisor: 1
+E019,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E019,contracts_per_original,aditya-ai,1,True,gold,1,True,True,"Contract
+Multiplier: 1","Contract
+Multiplier: 1"
+E019,new_option_symbol,aditya-ai,"""CHK1""",True,gold,"""CHK1""",True,True,Option Symbol: CHK changes to CHK1,Option Symbol: CHK changes to CHK1
+E019,effective_date,aditya-ai,"""2020-04-15""",True,gold,"""2020-04-15""",True,True,"Effective Date: April 15, 2020","Effective Date: April 15, 2020"
+E020,adjustment_ratio,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E020,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"DELIVERABLE PER
+CONTRACT: 100 Costco Wholesale Corporation (COST) Common Shares","DELIVERABLE PER
+CONTRACT: 100 Costco Wholesale Corporation (COST) Common Shares"
+E020,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E020,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike prices will be reduced by 10.00.,Strike prices will be reduced by 10.00.
+E020,strike_divisor_or_reduction,aditya-ai,"""reduce by 10""",True,gold,"""reduce by 10""",True,True,Strike prices will be reduced by 10.00.,Strike prices will be reduced by 10.00.
+E020,new_multiplier,aditya-ai,100,True,gold,100,True,True,NEW MULTIPLIER: 100,NEW MULTIPLIER: 100
+E020,contracts_per_original,aditya-ai,1,True,gold,1,True,True,"CONTRACT
+MULTIPLIER: 1","CONTRACT
+MULTIPLIER: 1"
+E020,new_option_symbol,aditya-ai,"""COST""",True,gold,"""COST""",True,True,OPTION SYMBOLS: COST remains COST,OPTION SYMBOLS: COST remains COST
+E020,effective_date,aditya-ai,"""2020-12-01""",True,gold,"""2020-12-01""",True,True,"EFFECTIVE DATE: December 1, 2020","EFFECTIVE DATE: December 1, 2020"
+E021,adjustment_ratio,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E021,new_deliverable_shares,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E021,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E021,strike_changes,aditya-ai,false,True,gold,false,True,True,NO CONTRACT ADJUSTMENT FOR THE PGR DIVIDEND,WILL NOT BE ADJUSTED
+E021,strike_divisor_or_reduction,aditya-ai,"""none""",True,gold,"""none""",True,True,NO CONTRACT ADJUSTMENT FOR THE PGR DIVIDEND,WILL NOT BE ADJUSTED
+E021,new_multiplier,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E021,contracts_per_original,aditya-ai,1,True,gold,1,True,True,NO CONTRACT ADJUSTMENT FOR THE PGR DIVIDEND,"PGR and 2PGR options
+WILL NOT BE ADJUSTED"
+E021,new_option_symbol,aditya-ai,"""PGR""",True,gold,"""PGR""",True,True,OPTION SYMBOLS: PGR/2PGR,OPTION SYMBOLS: PGR/2PGR
+E021,effective_date,aditya-ai,"""2021-01-07""",True,gold,"""2021-01-07""",True,True,"has set January 7, 2021 as the ex-distribution date","has set January 7, 2021 as the ex-distribution date"
+E022,adjustment_ratio,aditya-ai,"""2-for-1""",True,gold,"""2-for-1""",True,True,announced a 2 for 1 stock split,has announced a 2 for 1 stock split
+E022,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"New Deliverable
+Per Contract: 100 Shoe Carnival, Inc. (SCVL) Common Shares","New Deliverable
+Per Contract: 100 Shoe Carnival, Inc. (SCVL) Common Shares"
+E022,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E022,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 2.00,Strike Divisor: 2.00
+E022,strike_divisor_or_reduction,aditya-ai,"""divide by 2""",True,gold,"""divide by 2""",True,True,Strike Divisor: 2.00,Strike Divisor: 2.00
+E022,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E022,contracts_per_original,aditya-ai,2,True,gold,2,True,True,Contract Multiplier: 2.00,Contract Multiplier: 2.00
+E022,new_option_symbol,aditya-ai,"""SCVL""",True,gold,"""SCVL""",True,True,Option Symbol: SCVL remains SCVL,Option Symbol: SCVL remains SCVL
+E022,effective_date,aditya-ai,"""2021-07-20""",True,gold,"""2021-07-20""",True,True,"Effective Date: July 20, 2021","Effective Date: July 20, 2021"
+E023,adjustment_ratio,aditya-ai,"""1-for-8""",True,gold,"""1-for-8""",True,True,announced a 1-for-8 reverse stock split,has announced a 1-for-8 reverse stock split
+E023,new_deliverable_shares,aditya-ai,12,True,gold,12,True,True,"New Deliverable
+Per Contract: 1) 12 (New) General Electric Company (GE) Common Shares",1) 12 (New) General Electric Company (GE) Common Shares
+E023,cash_in_lieu,aditya-ai,true,True,gold,true,True,True,Cash will be paid in lieu of fractional GE shares.,Cash will be paid in lieu of fractional GE shares.
+E023,strike_changes,aditya-ai,false,True,gold,false,True,True,Strike Divisor: 1,Strike Divisor: 1
+E023,strike_divisor_or_reduction,aditya-ai,"""none""",True,gold,"""none""",True,True,Strike Divisor: 1,Strike Divisor: 1
+E023,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E023,contracts_per_original,aditya-ai,1,True,gold,1,True,True,"Contract
+Multiplier: 1","Contract
+Multiplier: 1"
+E023,new_option_symbol,aditya-ai,"""GE1""",True,gold,"""GE1""",True,True,Option Symbols: GE changes to GE1,Option Symbols: GE changes to GE1
+E023,effective_date,aditya-ai,"""2021-08-02""",True,gold,"""2021-08-02""",True,True,"Effective Date: August 2, 2021","Effective Date: August 2, 2021"
+E024,adjustment_ratio,aditya-ai,"""3-for-2""",True,gold,"""3-for-2""",True,True,announced a 3 for 2 stock split,has announced a 3 for 2 stock split
+E024,new_deliverable_shares,aditya-ai,150,True,gold,150,True,True,"New Deliverable
+Per Contract: 150 Raymond James Financial, Inc. (RJF) Common Shares","New Deliverable
+Per Contract: 150 Raymond James Financial, Inc. (RJF) Common Shares"
+E024,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E024,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 1.50,Strike Divisor: 1.50
+E024,strike_divisor_or_reduction,aditya-ai,"""divide by 1.5""",True,gold,"""divide by 1.5""",True,True,Strike Divisor: 1.50,Strike Divisor: 1.50
+E024,new_multiplier,aditya-ai,150,True,gold,150,True,True,New Multiplier: 150,New Multiplier: 150
+E024,contracts_per_original,aditya-ai,1,True,gold,1,True,True,Contract Multiplier: 1,Contract Multiplier: 1
+E024,new_option_symbol,aditya-ai,"""RJF1""",True,gold,"""RJF1""",True,True,Option Symbol: RJF changes to RJF1,Option Symbol: RJF changes to RJF1
+E024,effective_date,aditya-ai,"""2021-09-22""",True,gold,"""2021-09-22""",True,True,"Effective Date: September 22, 2021","Effective Date: September 22, 2021"
+E025,adjustment_ratio,aditya-ai,"""2-for-1""",True,gold,"""2-for-1""",True,True,announced a 2 for 1 stock split,has announced a 2 for 1 stock split
+E025,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"New Deliverable
+Per Contract: 100 ePlus inc. (PLUS) Common Shares","New Deliverable
+Per Contract: 100 ePlus inc. (PLUS) Common Shares"
+E025,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E025,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 2.00,Strike Divisor: 2.00
+E025,strike_divisor_or_reduction,aditya-ai,"""divide by 2""",True,gold,"""divide by 2""",True,True,Strike Divisor: 2.00,Strike Divisor: 2.00
+E025,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E025,contracts_per_original,aditya-ai,2,True,gold,2,True,True,Contract Multiplier: 2.00,Contract Multiplier: 2.00
+E025,new_option_symbol,aditya-ai,"""PLUS""",True,gold,"""PLUS""",True,True,Option Symbol: PLUS remains PLUS,Option Symbol: PLUS remains PLUS
+E025,effective_date,aditya-ai,"""2021-12-14""",True,gold,"""2021-12-14""",True,True,"Effective Date: December 14, 2021","Effective Date: December 14, 2021"
+E026,adjustment_ratio,aditya-ai,"""3-for-1""",True,gold,"""3-for-1""",True,True,announced a 3 for 1 stock split,has announced a 3 for 1 stock split
+E026,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"New Deliverable
+Per Contract: 100 ACM Research, Inc. (ACMR) Class A Common Shares","New Deliverable
+Per Contract: 100 ACM Research, Inc. (ACMR) Class A Common Shares"
+E026,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E026,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 3.00,Strike Divisor: 3.00
+E026,strike_divisor_or_reduction,aditya-ai,"""divide by 3""",True,gold,"""divide by 3""",True,True,Strike Divisor: 3.00,Strike Divisor: 3.00
+E026,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E026,contracts_per_original,aditya-ai,3,True,gold,3,True,True,Contract Multiplier: 3.00,Contract Multiplier: 3.00
+E026,new_option_symbol,aditya-ai,"""ACMR""",True,gold,"""ACMR""",True,True,Option Symbol: ACMR remains ACMR,Option Symbol: ACMR remains ACMR
+E026,effective_date,aditya-ai,"""2022-03-24""",True,gold,"""2022-03-24""",True,True,"Effective Date: March 24, 2022","Effective Date: March 24, 2022"
+E027,adjustment_ratio,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E027,new_deliverable_shares,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E027,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E027,strike_changes,aditya-ai,false,True,gold,false,True,True,No Contract Adjustment for the ARCH Dividend,WILL NOT BE ADJUSTED
+E027,strike_divisor_or_reduction,aditya-ai,"""none""",True,gold,"""none""",True,True,No Contract Adjustment for the ARCH Dividend,WILL NOT BE ADJUSTED
+E027,new_multiplier,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E027,contracts_per_original,aditya-ai,1,True,gold,1,True,True,No Contract Adjustment for the ARCH Dividend,"ARCH/1ARCH OPTIONS
+WILL NOT BE ADJUSTED"
+E027,new_option_symbol,aditya-ai,"""ARCH""",True,gold,"""ARCH""",True,True,Option Symbols: ARCH/1ARCH,Option Symbols: ARCH/1ARCH
+E027,effective_date,aditya-ai,"""2022-05-27""",True,gold,"""2022-05-27""",True,True,"has set May 27, 2022 as the ex-distribution date","has set May 27, 2022 as the ex-distribution date"
+E028,adjustment_ratio,aditya-ai,"""20-for-1""",True,gold,"""20-for-1""",True,True,announced a 20 for 1 stock split,has announced a 20 for 1 stock split
+E028,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"New Deliverable
+Per Contract: 100 Amazon.com, Inc. (AMZN) Common Shares","New Deliverable
+Per Contract: 100 Amazon.com, Inc. (AMZN) Common Shares"
+E028,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E028,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 20.00,Strike Divisor: 20.00
+E028,strike_divisor_or_reduction,aditya-ai,"""divide by 20""",True,gold,"""divide by 20""",True,True,Strike Divisor: 20.00,Strike Divisor: 20.00
+E028,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E028,contracts_per_original,aditya-ai,20,True,gold,20,True,True,Contract Multiplier: 20.00,Contract Multiplier: 20.00
+E028,new_option_symbol,aditya-ai,"""AMZN""",True,gold,"""AMZN""",True,True,Option Symbol: AMZN remains AMZN,Option Symbol: AMZN remains AMZN
+E028,effective_date,aditya-ai,"""2022-06-06""",True,gold,"""2022-06-06""",True,True,"Effective Date: June 6, 2022","Effective Date: June 6, 2022"
+E029,adjustment_ratio,aditya-ai,"""3-for-1""",True,gold,"""3-for-1""",True,True,announced a 3 for 1 stock split,has announced a 3 for 1 stock split
+E029,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"New Deliverable
+Per Contract: 100 Tesla, Inc. (TSLA) Common Shares","New Deliverable
+Per Contract: 100 Tesla, Inc. (TSLA) Common Shares"
+E029,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E029,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 3.00,Strike Divisor: 3.00
+E029,strike_divisor_or_reduction,aditya-ai,"""divide by 3""",True,gold,"""divide by 3""",True,True,Strike Divisor: 3.00,Strike Divisor: 3.00
+E029,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E029,contracts_per_original,aditya-ai,3,True,gold,3,True,True,Contract Multiplier: 3.00,Contract Multiplier: 3.00
+E029,new_option_symbol,aditya-ai,"""TSLA""",True,gold,"""TSLA""",True,True,Option Symbols: TSLA remains TSLA,Option Symbols: TSLA remains TSLA
+E029,effective_date,aditya-ai,"""2022-08-25""",True,gold,"""2022-08-25""",True,True,"Effective Date: August 25, 2022","Effective Date: August 25, 2022"
+E030,adjustment_ratio,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E030,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"Deliverable Per
+Contract: 100 Costco Wholesale Corporation (COST) Common Shares","Deliverable Per
+Contract: 100 Costco Wholesale Corporation (COST) Common Shares"
+E030,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E030,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike prices will be reduced by 15.00.,Strike prices will be reduced by 15.00.
+E030,strike_divisor_or_reduction,aditya-ai,"""reduce by 15""",True,gold,"""reduce by 15""",True,True,Strike prices will be reduced by 15.00.,Strike prices will be reduced by 15.00.
+E030,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E030,contracts_per_original,aditya-ai,1,True,gold,1,True,True,"Contract
+Multiplier: 1","Contract
+Multiplier: 1"
+E030,new_option_symbol,aditya-ai,"""COST""",True,gold,"""COST""",True,True,Option Symbols: COST remains COST,Option Symbols: COST remains COST
+E030,effective_date,aditya-ai,"""2023-12-27""",True,gold,"""2023-12-27""",True,True,"Effective Date: December 27, 2023","Effective Date: December 27, 2023"
+E031,adjustment_ratio,aditya-ai,"""3-for-1""",True,gold,"""3-for-1""",True,True,announced a 3 for 1 stock split,has announced a 3 for 1 stock split
+E031,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"New Deliverable
+Per Contract: 100 Walmart Inc. (WMT) Common Shares","New Deliverable
+Per Contract: 100 Walmart Inc. (WMT) Common Shares"
+E031,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E031,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 3.00,Strike Divisor: 3.00
+E031,strike_divisor_or_reduction,aditya-ai,"""divide by 3""",True,gold,"""divide by 3""",True,True,Strike Divisor: 3.00,Strike Divisor: 3.00
+E031,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E031,contracts_per_original,aditya-ai,3,True,gold,3,True,True,Contract Multiplier: 3.00,Contract Multiplier: 3.00
+E031,new_option_symbol,aditya-ai,"""WMT""",True,gold,"""WMT""",True,True,Option Symbols: WMT remains WMT,Option Symbols: WMT remains WMT
+E031,effective_date,aditya-ai,"""2024-02-26""",True,gold,"""2024-02-26""",True,True,"Effective Date: February 26, 2024","Effective Date: February 26, 2024"
+E032,adjustment_ratio,aditya-ai,"""10-for-1""",True,gold,"""10-for-1""",True,True,announced a 10 for 1 stock split,has announced a 10 for 1 stock split
+E032,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"New Deliverable
+Per Contract: 100 NVIDIA Corporation (NVDA) Common Shares","New Deliverable
+Per Contract: 100 NVIDIA Corporation (NVDA) Common Shares"
+E032,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E032,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 10.00,Strike Divisor: 10.00
+E032,strike_divisor_or_reduction,aditya-ai,"""divide by 10""",True,gold,"""divide by 10""",True,True,Strike Divisor: 10.00,Strike Divisor: 10.00
+E032,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E032,contracts_per_original,aditya-ai,10,True,gold,10,True,True,Contract Multiplier: 10.00,Contract Multiplier: 10.00
+E032,new_option_symbol,aditya-ai,"""NVDA""",True,gold,"""NVDA""",True,True,Option Symbols: NVDA remains NVDA,Option Symbols: NVDA remains NVDA
+E032,effective_date,aditya-ai,"""2024-06-10""",True,gold,"""2024-06-10""",True,True,"Effective Date: June 10, 2024","Effective Date: June 10, 2024"
+E033,adjustment_ratio,aditya-ai,"""1-for-20""",True,gold,"""1-for-20""",True,True,announced a 1-for-20 reverse stock split,has announced a 1-for-20 reverse stock split
+E033,new_deliverable_shares,aditya-ai,5,True,gold,5,True,True,"New Deliverable
+Per Contract: 5 (New) Virgin Galactic Holdings, Inc. (SPCE) Common Shares","New Deliverable
+Per Contract: 5 (New) Virgin Galactic Holdings, Inc. (SPCE) Common Shares"
+E033,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E033,strike_changes,aditya-ai,false,True,gold,false,True,True,Strike Divisor: 1,Strike Divisor: 1
+E033,strike_divisor_or_reduction,aditya-ai,"""none""",True,gold,"""none""",True,True,Strike Divisor: 1,Strike Divisor: 1
+E033,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E033,contracts_per_original,aditya-ai,1,True,gold,1,True,True,"Contract
+Multiplier: 1","Contract
+Multiplier: 1"
+E033,new_option_symbol,aditya-ai,"""SPCE1""",True,gold,"""SPCE1""",True,True,Option Symbol: SPCE changes to SPCE1,Option Symbol: SPCE changes to SPCE1
+E033,effective_date,aditya-ai,"""2024-06-17""",True,gold,"""2024-06-17""",True,True,"Effective Date: June 17, 2024","Effective Date: June 17, 2024"
+E034,adjustment_ratio,aditya-ai,"""3-for-2""",True,gold,"""3-for-2""",True,True,announced a 3 for 2 stock split,has announced a 3 for 2 stock split
+E034,new_deliverable_shares,aditya-ai,150,True,gold,150,True,True,"New Deliverable
+Per Contract: 150 APi Group Corporation (APG) Common Shares","New Deliverable
+Per Contract: 150 APi Group Corporation (APG) Common Shares"
+E034,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E034,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 1.50,Strike Divisor: 1.50
+E034,strike_divisor_or_reduction,aditya-ai,"""divide by 1.5""",True,gold,"""divide by 1.5""",True,True,Strike Divisor: 1.50,Strike Divisor: 1.50
+E034,new_multiplier,aditya-ai,150,True,gold,150,True,True,New Multiplier: 150,New Multiplier: 150
+E034,contracts_per_original,aditya-ai,1,True,gold,1,True,True,Contract Multiplier: 1,Contract Multiplier: 1
+E034,new_option_symbol,aditya-ai,"""APG1""",True,gold,"""APG1""",True,True,Option Symbol: APG changes to APG1,Option Symbol: APG changes to APG1
+E034,effective_date,aditya-ai,"""2025-07-01""",True,gold,"""2025-07-01""",True,True,"Effective Date: July 1, 2025","Effective Date: July 1, 2025"
+E035,adjustment_ratio,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E035,new_deliverable_shares,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E035,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E035,strike_changes,aditya-ai,false,True,gold,false,True,True,No Contract Adjustment for the HUYA Dividend,"WILL NOT
+BE ADJUSTED"
+E035,strike_divisor_or_reduction,aditya-ai,"""none""",True,gold,"""none""",True,True,No Contract Adjustment for the HUYA Dividend,"WILL NOT
+BE ADJUSTED"
+E035,new_multiplier,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E035,contracts_per_original,aditya-ai,1,True,gold,1,True,True,No Contract Adjustment for the HUYA Dividend,"HUYA options WILL NOT
+BE ADJUSTED"
+E035,new_option_symbol,aditya-ai,"""HUYA""",True,gold,"""HUYA""",True,True,Option Symbol: HUYA,Option Symbol: HUYA
+E035,effective_date,aditya-ai,"""2025-07-01""",True,gold,"""2025-07-01""",True,True,"has set July 1, 2025 as the ex-distribution date","has set July 1, 2025 as the ex-distribution date"
+E036,adjustment_ratio,aditya-ai,"""3-for-1""",True,gold,"""3-for-1""",True,True,announced a 3 for 1 stock split,has announced a 3 for 1 stock split
+E036,new_deliverable_shares,aditya-ai,100,True,gold,100,True,True,"New Deliverable
+Per Contract: 100 Texas Pacific Land Corporation (TPL) Common Shares","New Deliverable
+Per Contract: 100 Texas Pacific Land Corporation (TPL) Common Shares"
+E036,cash_in_lieu,aditya-ai,"""UNKNOWN""",False,gold,"""UNKNOWN""",False,True,,
+E036,strike_changes,aditya-ai,true,True,gold,true,True,True,Strike Divisor: 3.00,Strike Divisor: 3.00
+E036,strike_divisor_or_reduction,aditya-ai,"""divide by 3""",True,gold,"""divide by 3""",True,True,Strike Divisor: 3.00,Strike Divisor: 3.00
+E036,new_multiplier,aditya-ai,100,True,gold,100,True,True,New Multiplier: 100,New Multiplier: 100
+E036,contracts_per_original,aditya-ai,3,True,gold,3,True,True,Contract Multiplier: 3.00,Contract Multiplier: 3.00
+E036,new_option_symbol,aditya-ai,"""TPL""",True,gold,"""TPL""",True,True,Option Symbol: TPL remains TPL,Option Symbol: TPL remains TPL
+E036,effective_date,aditya-ai,"""2025-12-23""",True,gold,"""2025-12-23""",True,True,"Effective Date: December 23, 2025","Effective Date: December 23, 2025"

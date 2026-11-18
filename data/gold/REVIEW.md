@@ -37,3 +37,39 @@ Ten agreed answerable labels were drawn at random (seed 261, out of 263) and che
 their quotes. All 10 were confirmed correct:
 SBUX strike rule, RAD effective date, EXPO symbol, SBUX deliverable, PGR / HUYA / ARCH
 strike_changes, COST multiplier, AMZN strike rule, ACMR ratio.
+
+## Human check (Phase 4b)
+
+**Who labeled, and how.** Annotator `aditya-ai`: a GPT-family model, a different family from the
+two earlier passes (`opus`, `fable`), run in a separate session. It labeled all 36 events blind,
+following `docs/PHASE4_HANDOFF.md`. Its working directory held only the memos
+(`data/text/`, `data/raw/memos/`), `data/events.csv`, `data/gold/ANNOTATION_GUIDE.md`, `docs/` and
+the code. It held no final gold, no earlier annotation passes, no `reconcile/` or `REVIEW.md`, no
+answer files and no git history. All 36 files passed
+`ov validate-gold --annotations --annotator aditya-ai --ann-dir data/gold/human` with 0 errors
+and 0 warnings. The labels are in `data/gold/human/`.
+
+**This is not a human annotation.** It is a third model pass. It does not remove the limitation
+that the gold labels come from models and a non-specialist review; it cross-checks them. A person
+has not yet labeled any event blind.
+
+**Result (`ov gold-check --annotator aditya-ai`, `results/tables/gold_human_check.csv`).**
+324 of 324 field values agree with gold (100.0%) across 36 events; every one of the 9 fields is
+at 100.0%. That includes the 55 fields both sides marked UNKNOWN (`cash_in_lieu` 34,
+`adjustment_ratio` 10, `new_deliverable_shares` 6, `new_multiplier` 5).
+
+| Event | Field | Human | Gold (before) | Outcome | Reason (quote) |
+|---|---|---|---|---|---|
+| (none) | | | | | No disagreement. No gold label was changed. |
+
+**Evidence quotes.** `gold-check` compares values, not quotes. For 42 of the 324 labels the two
+quotes are worded differently while the value is the same. Most differ by a few words (for
+example "has announced a 3 for 2 stock split" against "announced a 3 for 2 stock split"). Some
+cite a different line for the same conclusion (E007 `strike_changes`: "NO CONTRACT ADJUSTMENT
+FOR THE SHO DIVIDEND" against "WILL NOT BE ADJUSTED"). These were not reviewed one by one.
+
+**Caveat.** Agreement with gold is not proof of correctness. Gold was reconciled from two model
+passes, and a third model reading the same memos can share their mistakes.
+
+Because no gold label changed, questions, contexts and counterfactuals were not regenerated and
+no scored run needs rescoring.

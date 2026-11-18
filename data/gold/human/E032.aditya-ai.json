@@ -1,0 +1,91 @@
+{
+  "event_id": "E032",
+  "ticker": "NVDA",
+  "event_type": "split_standard",
+  "memo_id": "54623",
+  "fields": {
+    "adjustment_ratio": {
+      "value": "10-for-1",
+      "answerable": true,
+      "evidence": "announced a 10 for 1 stock split",
+      "offsets": [
+        160,
+        192
+      ]
+    },
+    "new_deliverable_shares": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Deliverable\nPer Contract: 100 NVIDIA Corporation (NVDA) Common Shares",
+      "offsets": [
+        681,
+        754
+      ]
+    },
+    "cash_in_lieu": {
+      "value": "UNKNOWN",
+      "answerable": false,
+      "evidence": null,
+      "offsets": null
+    },
+    "strike_changes": {
+      "value": true,
+      "answerable": true,
+      "evidence": "Strike Divisor: 10.00",
+      "offsets": [
+        659,
+        680
+      ]
+    },
+    "strike_divisor_or_reduction": {
+      "value": "divide by 10",
+      "answerable": true,
+      "evidence": "Strike Divisor: 10.00",
+      "offsets": [
+        659,
+        680
+      ]
+    },
+    "new_multiplier": {
+      "value": 100,
+      "answerable": true,
+      "evidence": "New Multiplier: 100",
+      "offsets": [
+        543,
+        562
+      ]
+    },
+    "contracts_per_original": {
+      "value": 10,
+      "answerable": true,
+      "evidence": "Contract Multiplier: 10.00",
+      "offsets": [
+        632,
+        658
+      ]
+    },
+    "new_option_symbol": {
+      "value": "NVDA",
+      "answerable": true,
+      "evidence": "Option Symbols: NVDA remains NVDA",
+      "offsets": [
+        469,
+        502
+      ]
+    },
+    "effective_date": {
+      "value": "2024-06-10",
+      "answerable": true,
+      "evidence": "Effective Date: June 10, 2024",
+      "offsets": [
+        439,
+        468
+      ]
+    }
+  },
+  "notes": "The memo does not address cash in lieu of fractional shares.",
+  "annotators": [
+    "aditya-ai"
+  ],
+  "reconciled": false
+}
