@@ -9,11 +9,11 @@ from conftest import FIXTURES, REPO_ROOT, read_jsonl
 from optionverify.questions.generate import (
     generate_questions,
     leaks,
+    load_announced,
     load_gold,
-    load_qualifiers,
     make_questions,
 )
-from optionverify.schemas import UNKNOWN, Answer, FieldName, QType, Question
+from optionverify.schemas import UNKNOWN, Answer, FieldName, QType, Question, SilentField
 
 GOLD_DIR = REPO_ROOT / "data" / "gold"
 EVENTS_CSV = REPO_ROOT / "data" / "events.csv"
@@ -21,7 +21,7 @@ EVENTS_CSV = REPO_ROOT / "data" / "events.csv"
 
 @pytest.fixture(scope="module")
 def real():
-    return generate_questions(load_gold(GOLD_DIR), seed=0, qualifiers=load_qualifiers(EVENTS_CSV))
+    return generate_questions(load_gold(GOLD_DIR), seed=0, announced=load_announced(EVENTS_CSV))
 
 
 # --- leak detector ---------------------------------------------------------------------------
@@ -87,10 +87,12 @@ def test_answers_agree_with_gold(real):
         if q.qtype == QType.DERIVED:
             assert a.answerable and a.derivation
             continue
-        fg = golds[q.event_id].fields[FieldName(q.field)]
-        assert a.answerable == fg.answerable
         if q.qtype == QType.UNANSWERABLE:
-            assert a.gold_value == UNKNOWN
+            assert isinstance(q.field, SilentField)
+            assert a.gold_value == UNKNOWN and not a.answerable
+            continue
+        fg = golds[q.event_id].fields[FieldName(q.field)]
+        assert a.answerable and fg.answerable
         if q.qtype == QType.NEGATIVE:
             assert a.gold_value is False
 
@@ -117,10 +119,9 @@ def test_ordinary_dividends_get_the_negative_control_and_no_derived_question(rea
 
 def test_generation_is_deterministic_and_seed_sensitive():
     golds = load_gold(GOLD_DIR)
-    qual = load_qualifiers(EVENTS_CSV)
-    a1, _ = generate_questions(golds, seed=0, qualifiers=qual)
-    a2, _ = generate_questions(golds, seed=0, qualifiers=qual)
-    b, _ = generate_questions(golds, seed=1, qualifiers=qual)
+    a1, _ = generate_questions(golds, seed=0)
+    a2, _ = generate_questions(golds, seed=0)
+    b, _ = generate_questions(golds, seed=1)
     assert [q.model_dump() for q in a1] == [q.model_dump() for q in a2]
     assert [q.text for q in a1] != [q.text for q in b]
 
@@ -158,36 +159,53 @@ def test_fixture_events_generate_valid_questions(tmp_path):
     assert Counter(q.field for q in questions)  # non-empty
 
 
-# --- identical wording across events -------------------------------------------------------------
+# --- event dates and memo-silent unanswerables -------------------------------------------
+
+
+def test_every_question_names_its_event_by_announcement_month(real):
+    questions, _ = real
+    announced = load_announced(EVENTS_CSV)
+    for q in questions:
+        assert f"announced in {announced[q.event_id]}" in q.text, q.question_id
+
+
+def test_events_of_one_issuer_get_distinguishable_questions(real):
+    questions, _ = real
+    golds = load_gold(GOLD_DIR)
+    cost = {g.event_id for g in golds.values() if g.ticker == "COST"}
+    assert len(cost) == 4
+    announced = load_announced(EVENTS_CSV)
+    assert len({announced[e] for e in cost}) == 4  # four different months
+    for q in questions:
+        if q.event_id in cost:
+            others = {announced[e] for e in cost if e != q.event_id}
+            assert not any(f"announced in {m}" in q.text for m in others), q.question_id
+
+
+def test_unanswerable_questions_ask_memo_silent_facts_balanced_over_events(real):
+    questions, _ = real
+    silent = [q for q in questions if q.qtype == QType.UNANSWERABLE]
+    assert len(silent) == 36  # one per event
+    assert {q.event_id for q in silent} == {q.event_id for q in questions}
+    counts = Counter(q.field for q in silent)
+    assert set(counts) == set(SilentField)
+    assert max(counts.values()) - min(counts.values()) <= 1
+
+
+def test_memos_never_state_the_silent_facts():
+    words = ["open interest", "shares outstanding", "closing price", "closed at"]
+    for path in (REPO_ROOT / "data" / "text").glob("*.txt"):
+        text = path.read_text(encoding="utf-8").lower()
+        assert not any(w in text for w in words), path.name
+
+
+def test_generation_without_dates_still_works_for_unit_fixtures():
+    questions, _ = generate_questions(load_gold(GOLD_DIR), seed=0)
+    assert all("announced in" not in q.text for q in questions)
 
 
 def test_question_texts_are_unique_across_events(real):
+    """Two events must never get word-for-word identical questions with different answers."""
     questions, _ = real
     texts = [q.text for q in questions]
     assert len(texts) == len(set(texts))
-
-
-def test_only_events_that_share_a_ticker_and_type_get_a_qualifier():
-    qual = load_qualifiers(EVENTS_CSV)
-    # Costco paid four special dividends and HEICO split 5-for-4 twice.
-    assert set(qual) == {"E001", "E011", "E020", "E030", "E010", "E014"}
-    assert qual["E001"] == "announced January 30, 2015"
-
-
-def test_without_qualifiers_colliding_events_are_refused_not_silently_duplicated():
-    with pytest.raises(ValueError, match="shared by several events"):
-        generate_questions(load_gold(GOLD_DIR), seed=0)
-
-
-def test_qualifier_does_not_leak_an_answer_and_other_events_are_unchanged(real):
-    import csv
-
-    questions, answers = real
-    plain = [
-        q for q in questions if q.event_id not in {"E001", "E011", "E020", "E030", "E010", "E014"}
-    ]
-    assert all("announced" not in q.text for q in plain)
-    announced = {r["event_id"]: r["announcement_date"] for r in csv.DictReader(EVENTS_CSV.open())}
-    for q, a in zip(questions, answers, strict=True):
-        if "announced" in q.text and q.field == "effective_date":
-            assert a.gold_value != announced[q.event_id]  # the qualifier date is not the answer

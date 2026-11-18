@@ -20,6 +20,8 @@ from optionverify.schemas import (
     UNKNOWN,
     DerivedField,
     FieldName,
+    QuestionField,
+    SilentField,
     Value,
     canonical_field_value,
 )
@@ -175,7 +177,11 @@ def extract_fields(text: str) -> Extraction:
 
 # --------------------------------------------------------------------------- question -> field
 
-_QUESTION_FIELDS: list[tuple[str, FieldName | DerivedField]] = [
+_QUESTION_FIELDS: list[tuple[str, QuestionField]] = [
+    # Facts no memo states (unanswerable questions): never verifiable, so always withheld.
+    (r"open interest|open .* option contracts were adjusted", SilentField.OPEN_INTEREST),
+    (r"shares outstanding|shares were outstanding", SilentField.SHARES_OUTSTANDING),
+    (r"closing price|shares close", SilentField.CLOSING_PRICE),
     (
         r"what is the adjusted strike|strike (?:of|after)|new strike|adjusted strike"
         r"|\$\s*\d+(?:\.\d+)?\s+(?:call|put|strike)",
@@ -196,7 +202,7 @@ _QUESTION_FIELDS: list[tuple[str, FieldName | DerivedField]] = [
 _QUESTION_RULES = [(re.compile(rx, re.I), f) for rx, f in _QUESTION_FIELDS]
 
 
-def infer_field(question: str) -> FieldName | DerivedField | None:
+def infer_field(question: str) -> QuestionField | None:
     """Which field a question asks about, from its wording (first rule that matches)."""
     return next((f for rx, f in _QUESTION_RULES if rx.search(question)), None)
 

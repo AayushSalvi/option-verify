@@ -1,7 +1,7 @@
 """Quote and value matching against documents, with rapidfuzz (docs/EVALUATION.md section 2).
 
-supported = the cited source_id was in context AND the quote fuzzy-matches inside that
-document (>= 90) AND the answer value appears in the quote.
+supported = the cited source_id was in context AND the quote (at least MIN_QUOTE_CHARS long)
+fuzzy-matches inside that document (>= 90) AND the answer value appears in the quote.
 
 Pure text matching over the documents shown to the model: no labels, no answer key. That is
 why scoring/ (the support label), verify/ (V1) and agent/ can all import it. When the field
@@ -23,9 +23,13 @@ from optionverify.memo_fields import (
 from optionverify.memo_fields import (
     infer_field as infer_question_field,
 )
-from optionverify.schemas import ContextItem, DerivedField, FieldName, Value
+from optionverify.schemas import ContextItem, DerivedField, FieldName, QuestionField, Value
 
 THRESHOLD = 90.0
+# A quote must be long enough to be evidence. A bare value ("2", "100") fuzzy-matches almost
+# any memo, so it would make "supported" meaningless. 12 characters still admits short real
+# statements such as "Strike Divisor: 2" or "New Multiplier: 100".
+MIN_QUOTE_CHARS = 12
 
 _WS_RE = re.compile(r"\s+")
 _NUM_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
@@ -41,7 +45,9 @@ def _norm(text: str) -> str:
 
 def quote_in_document(quote: str, document: str, threshold: float = THRESHOLD) -> bool:
     q = _norm(quote)
-    return bool(q) and fuzz.partial_ratio(q, _norm(document)) >= threshold
+    if len(q) < MIN_QUOTE_CHARS:
+        return False
+    return fuzz.partial_ratio(q, _norm(document)) >= threshold
 
 
 def _numbers(text: str) -> list[float]:
@@ -82,7 +88,7 @@ def infer_field(value: Value) -> FieldName | None:
     return None
 
 
-def _bool_in_quote(field: FieldName | DerivedField | None, value: bool, quote: str) -> bool:
+def _bool_in_quote(field: QuestionField | None, value: bool, quote: str) -> bool:
     """A yes/no answer is supported only if the quote states the fact it answers: a strike
     rule (changes iff the rule is not 'none'), or cash in lieu (present / explicitly absent).
     Without a known field there is nothing to check a bare yes/no against, so it is unsupported."""
@@ -96,7 +102,7 @@ def _bool_in_quote(field: FieldName | DerivedField | None, value: bool, quote: s
     return False
 
 
-def value_in_quote(field: FieldName | DerivedField | None, value: Value, quote: str) -> bool:
+def value_in_quote(field: QuestionField | None, value: Value, quote: str) -> bool:
     """Does the quote contain the answer, allowing for harmless spelling differences?
     A 'none' strike rule has no number to find, so it is accepted on the quote alone (the
     fuzzy match has already shown the quote is real)."""
@@ -169,7 +175,7 @@ def _derived_supported(
 
 
 def is_supported(
-    field: FieldName | DerivedField | None,
+    field: QuestionField | None,
     value: Value,
     source_id: str | None,
     quote: str | None,

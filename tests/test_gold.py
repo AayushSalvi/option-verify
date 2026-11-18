@@ -345,3 +345,90 @@ def test_cli_gold_workflow(ws):
     assert out.exit_code == 0, out.output
     out = r.invoke(app, ["validate-gold", *paths, *text])
     assert out.exit_code == 0, out.output
+
+
+# --------------------------------------------------------------------------- human check
+
+
+def save_human(ws, raw):
+    folder = ws / "gold" / "human"
+    folder.mkdir(exist_ok=True)
+    name = f"{raw['event_id']}.{raw['annotators'][0]}.json"
+    (folder / name).write_text(json.dumps(raw), encoding="utf-8")
+
+
+def write_final_gold(ws):
+    for eid in ("E901", "E902"):
+        (ws / "gold" / f"{eid}.json").write_text(json.dumps(final_gold(eid)), encoding="utf-8")
+
+
+def test_check_annotations_skip_unfinished_files(ws):
+    from optionverify.gold.agreement import load_check_annotations
+    from optionverify.gold.validate import load_event_index
+
+    events, _ = load_event_index(ws / "events.csv")
+    save_human(ws, annotation("E901", "h", drop_offsets=False))
+    save_human(ws, make_template(events["E902"], "h"))  # still blank
+    save_human(ws, annotation("E901", "other", drop_offsets=False))  # someone else's file
+    ready, not_ready = load_check_annotations(
+        ws / "gold" / "human", "h", ws / "events.csv", ws / "text"
+    )
+    assert list(ready) == ["E901"]
+    assert list(not_ready) == ["E902"] and not_ready["E902"]
+
+
+def test_compare_to_gold_counts_disagreements_and_skips_missing_events(ws):
+    from optionverify.gold.agreement import compare_to_gold
+
+    gold = {eid: EventGold.model_validate(final_gold(eid)) for eid in ("E901", "E902")}
+    human = {
+        "E901": EventGold.model_validate(
+            annotation("E901", "h", drop_offsets=False, new_multiplier=10)
+        )
+    }
+    report = compare_to_gold(human, gold, "h")
+    assert report.skipped_events == ["E902"]
+    assert len(report.rows) == len(FieldName)
+    [d] = report.disagreements
+    assert (d["field"], d["value_a"], d["value_b"]) == ("new_multiplier", 10, 100)
+    assert d["annotator_a"] == "h" and d["annotator_b"] == "gold"
+
+
+def test_cli_human_check_leaves_gold_and_annotations_alone(ws):
+    r = CliRunner()
+    write_final_gold(ws)
+    paths = ["--events-csv", str(ws / "events.csv"), "--gold-dir", str(ws / "gold")]
+    text = ["--text-dir", str(ws / "text")]
+    human = ["--ann-dir", str(ws / "gold" / "human")]
+    out = r.invoke(app, ["gold-template", "all", "--annotator", "h", *paths, *human])
+    assert out.exit_code == 0, out.output
+    assert sorted(p.name for p in (ws / "gold/human").iterdir()) == ["E901.h.json", "E902.h.json"]
+    assert not any((ws / "gold/annotations").iterdir())
+    table = ws / "check.csv"
+    check = ["gold-check", "--annotator", "h", *paths, *text, *human, "--table", str(table)]
+    out = r.invoke(app, check)  # nothing filled in yet
+    assert out.exit_code == 1 and "no finished" in out.output
+    save_human(ws, annotation("E901", "h", new_multiplier=10))
+    out = r.invoke(
+        app,
+        [
+            "validate-gold",
+            "--annotations",
+            "--annotator",
+            "h",
+            "--fill-offsets",
+            *paths,
+            *text,
+            *human,
+        ],
+    )
+    assert out.exit_code == 1 and "E902" in out.output  # E902 still blank
+    before = {p: p.read_bytes() for p in (ws / "gold").glob("E*.json")}
+    out = r.invoke(app, check)
+    assert out.exit_code == 0, out.output
+    assert "1 disagreement(s)" in out.output and "E901 new_multiplier: h=10 gold=100" in out.output
+    assert "E902" in out.output  # reported as not checked
+    rows = list(csv.DictReader(table.open(encoding="utf-8")))
+    assert len(rows) == len(FieldName) and "evidence_a" in rows[0]
+    assert {p: p.read_bytes() for p in (ws / "gold").glob("E*.json")} == before
+    assert not (ws / "gold" / "reconcile").exists()

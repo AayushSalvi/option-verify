@@ -192,14 +192,18 @@ def validate_gold(
     annotations: bool = False,
     annotator: str | None = None,
     fill: bool = False,
+    ann_dir: Path | None = None,
 ) -> GoldReport:
-    """Validate final gold (default) or annotation drafts. `fill` writes missing offsets back."""
+    """Validate final gold (default) or annotation drafts. `fill` writes missing offsets back.
+
+    Drafts are read from `ann_dir` (default: gold_dir/annotations).
+    """
     report = GoldReport()
     events, event_errors = load_event_index(events_csv)
     report.errors += [f"events.csv: {e}" for e in event_errors]
 
     if annotations:
-        files = sorted((gold_dir / "annotations").glob("E*.json"))
+        files = sorted((ann_dir or gold_dir / "annotations").glob("E*.json"))
         if annotator:
             files = [p for p in files if p.name.endswith(f".{annotator}.json")]
     else:

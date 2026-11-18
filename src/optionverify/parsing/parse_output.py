@@ -19,6 +19,8 @@ from optionverify.schemas import (
     UNKNOWN,
     DerivedField,
     FieldName,
+    QuestionField,
+    SilentField,
     Value,
     canonical_field_value,
 )
@@ -113,7 +115,7 @@ def _to_iso_date(text: str) -> str | None:
         return None
 
 
-def normalize_answer(raw: Value, field: FieldName | DerivedField | None) -> Value:
+def normalize_answer(raw: Value, field: QuestionField | None) -> Value:
     """One canonical spelling per meaning. Values that can't be normalized are returned
     stripped (so they simply fail to match gold) rather than invented."""
     if isinstance(raw, str) and raw.strip().lower() == "unknown":
@@ -125,7 +127,7 @@ def normalize_answer(raw: Value, field: FieldName | DerivedField | None) -> Valu
                 return num
             return _to_iso_date(raw) if re.search(r"\d{4}", raw) else raw.strip()
         return raw
-    if field in _NUMERIC or isinstance(field, DerivedField):
+    if field in _NUMERIC or isinstance(field, DerivedField | SilentField):
         if isinstance(raw, bool):
             return raw
         if isinstance(raw, int | float):
@@ -163,7 +165,7 @@ def normalize_answer(raw: Value, field: FieldName | DerivedField | None) -> Valu
 def parse_output(
     content: str | None,
     finish_reason: str | None,
-    field: FieldName | DerivedField | None,
+    field: QuestionField | None,
 ) -> ParsedAnswer:
     if finish_reason == "length":
         return ParsedAnswer("truncated", None, note="hit max_tokens")

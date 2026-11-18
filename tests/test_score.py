@@ -394,3 +394,22 @@ def test_derived_contracts_and_position_follow_the_cited_memo():
     quote = re.search(r"New Deliverable\s+Per Contract: 100[^\n]*", doc.text).group(0)
     assert is_supported(f.POSITION_SHARES, 1200, memo_id, quote, [doc], question=shares_q)
     assert not is_supported(f.POSITION_SHARES, 300, memo_id, quote, [doc], question=shares_q)
+
+
+def test_a_bare_value_is_too_short_to_count_as_a_supporting_quote():
+    from optionverify.schemas import ContextItem, FieldName
+    from optionverify.textmatch import MIN_QUOTE_CHARS, is_supported
+
+    doc = [ContextItem(source_id="M1", text="Strike Divisor: 2\nNew Multiplier: 100\n")]
+    assert not is_supported(FieldName.NEW_MULTIPLIER, 100, "M1", "100", doc)
+    assert not is_supported(FieldName.NEW_MULTIPLIER, 100, "M1", "  100  ", doc)
+    assert is_supported(FieldName.NEW_MULTIPLIER, 100, "M1", "New Multiplier: 100", doc)
+    assert len("strike divisor: 2") >= MIN_QUOTE_CHARS
+
+
+def test_silent_field_answers_are_normalized_as_numbers():
+    from optionverify.parsing.parse_output import normalize_answer
+    from optionverify.schemas import SilentField
+
+    assert normalize_answer("$1,208.88", SilentField.CLOSING_PRICE) == 1208.88
+    assert normalize_answer("unknown", SilentField.OPEN_INTEREST) == "UNKNOWN"

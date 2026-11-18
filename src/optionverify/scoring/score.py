@@ -22,9 +22,9 @@ from optionverify.schemas import (
     Answer,
     ContextItem,
     CorrectnessLabel,
-    DerivedField,
     FieldName,
     Question,
+    QuestionField,
     ScoredAnswer,
     SupportLabel,
     Value,
@@ -35,7 +35,7 @@ from optionverify.scoring.quote_match import is_supported
 TOLERANCE = 0.001  # strikes; ints and dates are effectively exact because they differ by >= 1
 
 
-def values_match(field: FieldName | DerivedField, got: Value, gold: Value) -> bool:
+def values_match(field: QuestionField, got: Value, gold: Value) -> bool:
     if isinstance(got, bool) or isinstance(gold, bool):
         return isinstance(got, bool) and isinstance(gold, bool) and got == gold
     if isinstance(got, int | float) and isinstance(gold, int | float):

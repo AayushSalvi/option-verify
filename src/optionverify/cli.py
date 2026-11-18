@@ -118,6 +118,10 @@ def ingest(
 EventsOpt = Annotated[Path, typer.Option(help="Event list.")]
 GoldDirOpt = Annotated[Path, typer.Option(help="Gold folder (annotations/ and reconcile/ inside).")]
 TextDirOpt = Annotated[Path, typer.Option(help="Memo text from `ov ingest`.")]
+AnnDirOpt = Annotated[
+    Path | None,
+    typer.Option(help="Annotation folder (default: <gold-dir>/annotations)."),
+]
 EventOrAllArg = Annotated[str, typer.Argument(help="Event id (e.g. E007) or 'all'.")]
 
 
@@ -141,9 +145,10 @@ def gold_template(
     events_csv: EventsOpt = Path("data/events.csv"),
     gold_dir: GoldDirOpt = Path("data/gold"),
     force: Annotated[bool, typer.Option(help="Overwrite existing annotation files.")] = False,
+    ann_dir: AnnDirOpt = None,
 ) -> None:
     """[Phase 4] Write a blank annotation JSON (all fields, value: null) for an annotator."""
-    ann_dir = gold_dir / "annotations"
+    ann_dir = ann_dir or gold_dir / "annotations"
     ann_dir.mkdir(parents=True, exist_ok=True)
     written, kept = 0, 0
     for event in _select_events(event_id, events_csv):
@@ -168,6 +173,7 @@ def validate_gold(
     events_csv: EventsOpt = Path("data/events.csv"),
     gold_dir: GoldDirOpt = Path("data/gold"),
     text_dir: TextDirOpt = Path("data/text"),
+    ann_dir: AnnDirOpt = None,
 ) -> None:
     """[Phase 4] Check gold JSON: schema, evidence is an exact memo substring, offsets match."""
     report = gold_validate.validate_gold(
@@ -177,6 +183,7 @@ def validate_gold(
         annotations=annotations,
         annotator=annotator,
         fill=fill_offsets,
+        ann_dir=ann_dir,
     )
     for w in report.warnings:
         typer.secho(f"warning: {w}", fg=typer.colors.YELLOW)
@@ -255,14 +262,66 @@ def gold_merge(
         raise typer.Exit(code=1)
 
 
+@app.command("gold-check")
+def gold_check(
+    annotator: Annotated[str, typer.Option(help="Whose blind labels to check, e.g. aditya.")],
+    ann_dir: Annotated[Path, typer.Option(help="Folder with the blind labels.")] = Path(
+        "data/gold/human"
+    ),
+    events_csv: EventsOpt = Path("data/events.csv"),
+    gold_dir: GoldDirOpt = Path("data/gold"),
+    text_dir: TextDirOpt = Path("data/text"),
+    table: Annotated[Path, typer.Option(help="Comparison CSV out.")] = Path(
+        "results/tables/gold_human_check.csv"
+    ),
+) -> None:
+    """[Phase 4] Human check: compare one annotator's blind labels with the final gold."""
+    ready, not_ready = gold_agreement_mod.load_check_annotations(
+        ann_dir, annotator, events_csv, text_dir
+    )
+    report = gold_agreement_mod.compare_to_gold(
+        ready, gold_agreement_mod.load_final_gold(gold_dir), annotator
+    )
+    if not report.rows:
+        typer.secho(
+            f"no finished, valid file for {annotator!r} in {ann_dir} yet "
+            f"(run `ov validate-gold --annotations --annotator {annotator} --ann-dir {ann_dir}`)",
+            fg=typer.colors.RED,
+        )
+        raise typer.Exit(code=1)
+    gold_agreement_mod.write_csv(report, table, gold_agreement_mod.CHECK_COLUMNS)
+    for fname in schemas.FieldName:
+        typer.echo(f"  {fname.value:<28} {report.rate(fname.value):6.1%}")
+    n_events = len({r["event_id"] for r in report.rows})
+    typer.secho(
+        f"{annotator} vs gold: {report.rate():.1%} agreement over {len(report.rows)} fields in "
+        f"{n_events} events; {len(report.disagreements)} disagreement(s); table -> {table}",
+        fg=typer.colors.GREEN,
+    )
+    for r in report.disagreements:
+        typer.echo(
+            f"  {r['event_id']} {r['field']}: {annotator}={json.dumps(r['value_a'])} "
+            f"gold={json.dumps(r['value_b'])}"
+        )
+    if not_ready:
+        typer.secho(
+            f"not checked (unfinished or invalid; see `ov validate-gold --annotations`): "
+            f"{sorted(not_ready)}",
+            fg=typer.colors.YELLOW,
+        )
+    if report.skipped_events:
+        typer.echo(f"events with no file from {annotator}: {report.skipped_events}")
+
+
 @app.command("make-questions")
 def make_questions(
     gold_dir: Annotated[Path, typer.Option(help="Reconciled gold records.")] = Path("data/gold"),
     out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path("data/questions"),
     seed: Annotated[int, typer.Option(help="Seed for paraphrases and derived inputs.")] = 0,
+    events_csv: EventsOpt = Path("data/events.csv"),
 ) -> None:
     """[Phase 6] Write questions.jsonl and answers.jsonl (separate files)."""
-    q_path, a_path = questions_generate.make_questions(gold_dir, out_dir, seed)
+    q_path, a_path = questions_generate.make_questions(gold_dir, out_dir, seed, events_csv)
     n = sum(1 for _ in q_path.open(encoding="utf-8"))
     typer.secho(f"make-questions OK: {n} questions -> {q_path}, {a_path}", fg=typer.colors.GREEN)
 

@@ -33,15 +33,19 @@ def check_data(data: Path) -> list[str]:
             problems.append(f"missing data/{rel}")
     if problems:
         return problems
-    splits = json.loads((data / "splits.json").read_text())
+    splits = json.loads((data / "splits.json").read_text(encoding="utf-8"))
     questions = [
-        json.loads(line) for line in (data / "questions/questions.jsonl").read_text().splitlines()
+        json.loads(line)
+        for line in (data / "questions/questions.jsonl").read_text(encoding="utf-8").splitlines()
     ]
     answers = {
         json.loads(line)["question_id"]
-        for line in (data / "questions/answers.jsonl").read_text().splitlines()
+        for line in (data / "questions/answers.jsonl").read_text(encoding="utf-8").splitlines()
     }
-    ctx = [json.loads(line) for line in (data / "contexts/e1.jsonl").read_text().splitlines()]
+    ctx = [
+        json.loads(line)
+        for line in (data / "contexts/e1.jsonl").read_text(encoding="utf-8").splitlines()
+    ]
     n_dev = sum(1 for v in splits.values() if v == "dev")
     print(f"  events {len(splits)} ({n_dev} dev), questions {len(questions)}, contexts {len(ctx)}")
     if not 30 <= len(splits) <= 40:

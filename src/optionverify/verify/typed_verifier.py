@@ -21,6 +21,7 @@ from optionverify.schemas import (
     ContextItem,
     DerivedField,
     FieldName,
+    QuestionField,
     Value,
     canonical_field_value,
 )
@@ -29,7 +30,7 @@ from optionverify.verify.quote_check import VerifierDecision
 # --------------------------------------------------------------------------- the verifier
 
 
-def _same(field_: FieldName | DerivedField, a: Value, b: Value) -> bool:
+def _same(field_: QuestionField, a: Value, b: Value) -> bool:
     if isinstance(a, bool) or isinstance(b, bool):
         return isinstance(a, bool) and isinstance(b, bool) and a == b
     if isinstance(a, int | float) and isinstance(b, int | float):
@@ -45,7 +46,7 @@ def typed_check(
     context: list[ContextItem],
     *,
     question: str,
-    field_: FieldName | DerivedField | None = None,
+    field_: QuestionField | None = None,
 ) -> VerifierDecision:
     """V2. `field_` may be passed (E3 knows each question's field); otherwise it is inferred
     from the question text."""

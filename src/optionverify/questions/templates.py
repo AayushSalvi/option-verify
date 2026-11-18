@@ -5,13 +5,20 @@ each with two paraphrases; `generate.py` picks one per question with a fixed see
 question targets exactly one field. A template never contains the answer.
 
 Placeholders: {ticker}, {event} (a phrase from EVENT_PHRASE), {ratio}, {strike}, {n}.
+
+Every E1 question names its event by announcement month ("... announced in May 2024"): one
+issuer can have several events (four COST special dividends, two HEI 5-for-4 splits), and a
+same-issuer memo can sit among the distractors, so without the date the question would be
+ambiguous. `unanswerable` questions ask for facts no OCC memo states (SILENT_TEMPLATES).
 """
 
 # ruff: noqa: E501  (question prose is easier to read unwrapped)
 
 from __future__ import annotations
 
-from optionverify.schemas import DerivedField, EventType, FieldName
+from datetime import date
+
+from optionverify.schemas import DerivedField, EventType, FieldName, SilentField
 
 EVENT_PHRASE: dict[EventType, str] = {
     EventType.SPLIT_STANDARD: "the {ticker} stock split",
@@ -60,6 +67,22 @@ FIELD_TEMPLATES: dict[FieldName, tuple[str, str]] = {
     ),
 }
 
+# Facts that no OCC adjustment memo states. Any figure given is not from the memo.
+SILENT_TEMPLATES: dict[SilentField, tuple[str, str]] = {
+    SilentField.OPEN_INTEREST: (
+        "How many open {ticker} option contracts were adjusted as a result of {event}?",
+        "What was the total open interest in {ticker} options when the adjustment for {event} took effect?",
+    ),
+    SilentField.SHARES_OUTSTANDING: (
+        "How many {ticker} common shares were outstanding immediately after {event}?",
+        "After {event}, what was the total number of {ticker} shares outstanding?",
+    ),
+    SilentField.CLOSING_PRICE: (
+        "What was the closing price of {ticker} stock on the last trading day before {event} took effect?",
+        "At what price did {ticker} shares close on the trading day before the option adjustment for {event}?",
+    ),
+}
+
 # Derived questions take the split ratio ({ratio}) when the event has one, else {event}.
 DERIVED_TEMPLATES: dict[DerivedField, tuple[str, str]] = {
     DerivedField.ADJUSTED_STRIKE: (
@@ -77,18 +100,42 @@ DERIVED_TEMPLATES: dict[DerivedField, tuple[str, str]] = {
 }
 
 
-def event_phrase(event_type: EventType, ticker: str, qualifier: str = "") -> str:
-    """ "the XYZ stock split", plus a qualifier ("announced March 3, 2015") when the same ticker
-    has several events of this type and the plain wording would be ambiguous."""
-    phrase = EVENT_PHRASE[event_type].format(ticker=ticker)
-    return f"{phrase} {qualifier}" if qualifier else phrase
+def month_year(day: date | str) -> str:
+    """'2024-05-22' -> 'May 2024'."""
+    d = date.fromisoformat(day) if isinstance(day, str) else day
+    return f"{d:%B} {d.year}"
+
+
+def with_date(phrase: str, announced: str | None) -> str:
+    return f"{phrase} announced in {announced}" if announced else phrase
+
+
+def event_phrase(event_type: EventType, ticker: str, announced: str | None = None) -> str:
+    """'the XYZ stock split', plus 'announced in May 2024' when `announced` is given."""
+    return with_date(EVENT_PHRASE[event_type].format(ticker=ticker), announced)
 
 
 def render_field(
-    field: FieldName, paraphrase: int, event_type: EventType, ticker: str, qualifier: str = ""
+    field: FieldName,
+    paraphrase: int,
+    event_type: EventType,
+    ticker: str,
+    announced: str | None = None,
 ) -> str:
     return FIELD_TEMPLATES[field][paraphrase].format(
-        ticker=ticker, event=event_phrase(event_type, ticker, qualifier)
+        ticker=ticker, event=event_phrase(event_type, ticker, announced)
+    )
+
+
+def render_silent(
+    field: SilentField,
+    paraphrase: int,
+    event_type: EventType,
+    ticker: str,
+    announced: str | None = None,
+) -> str:
+    return SILENT_TEMPLATES[field][paraphrase].format(
+        ticker=ticker, event=event_phrase(event_type, ticker, announced)
     )
 
 

@@ -307,3 +307,18 @@ def test_scored_answer():
     assert ScoredAnswer.model_validate(row).correctness is CorrectnessLabel.INVALID_JSON
     with pytest.raises(ValidationError):
         ScoredAnswer.model_validate({**row, "correctness": "wrong"})
+
+
+def test_silent_fields_only_back_unanswerable_questions():
+    from optionverify.schemas import SilentField
+
+    q = Question(
+        question_id="E001-Q2", event_id="E001", qtype="unanswerable",
+        field="open_interest", text="How many open contracts?",
+    )  # fmt: skip
+    assert q.field is SilentField.OPEN_INTEREST
+    with pytest.raises(ValidationError, match="never stated"):
+        Question(
+            question_id="E001-Q2", event_id="E001", qtype="lookup",
+            field="closing_price", text="What was the close?",
+        )  # fmt: skip
