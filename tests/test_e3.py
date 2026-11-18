@@ -96,14 +96,17 @@ def test_verdicts(run_dir, data_dir):
     v = pd.read_parquet(verify(run_dir, data_dir))
     keep = {(r.verifier, r.think, r.question_id): r.keep for r in v.itertuples() if r.seed == 0}
     assert all(keep[("v0", t, q)] for t in (False, True) for q in CONTENT[t])
-    # V1: only the invented quotes are caught.
-    assert keep[("v1", True, "E901-Q1")] and keep[("v1", True, "E902-Q1")]
+    # V1: invented quotes are caught, and so is a derived answer that does not follow from the
+    # (real) rule it quotes. The one hallucination it keeps is a wrong deliverable whose quote
+    # genuinely contains that number (the multiplier line): a documented limit of a quote check.
+    assert not keep[("v1", True, "E901-Q1")]  # 80 vs the 75 that "divided by 2" gives
+    assert keep[("v1", True, "E902-Q1")]
     assert not keep[("v1", True, "E901-Q2")] and not keep[("v1", True, "E902-Q2")]
-    # V2: every hallucination is caught; "No change" has no extractable strike rule, so the
-    # correct strike_changes answer is withheld too (a false rejection).
-    assert not any(keep[("v2", True, q)] for q in CONTENT[True])
-    assert keep[("v2", False, "E901-Q1")] and keep[("v2", False, "E902-Q1")]
-    assert not keep[("v2", False, "E902-Q2")]
+    # V2: every hallucination is caught. The correct strike_changes answer survives: V2 reads
+    # the memo, not the (invented) quote.
+    assert not any(keep[("v2", True, q)] for q in ("E901-Q1", "E901-Q2", "E902-Q1"))
+    assert keep[("v2", True, "E902-Q2")]
+    assert all(keep[("v2", False, q)] for q in ("E901-Q1", "E902-Q1", "E902-Q2"))
 
 
 def test_unparseable_rows_stay_in_with_keep_true(run_dir, data_dir):
@@ -145,15 +148,17 @@ def test_e3_tables_match_hand_counts(verified):
     s = tables["summary"].set_index(["think", "verifier", "metric"])["point"]
     # think=True: 3 hallucinated + 1 correct before verification.
     assert s[(True, "v0", "errors_removed_rate")] == 0 and s[(True, "v0", "errors_kept_rate")] == 1
-    assert s[(True, "v1", "errors_removed_rate")] == pytest.approx(1 / 3)
-    assert s[(True, "v1", "errors_kept_rate")] == pytest.approx(2 / 3)
-    assert s[(True, "v1", "false_rejection_rate")] == 1.0
+    assert s[(True, "v1", "errors_removed_rate")] == pytest.approx(2 / 3)
+    assert s[(True, "v1", "errors_kept_rate")] == pytest.approx(1 / 3)
+    assert s[(True, "v1", "false_rejection_rate")] == 1.0  # the right answer had an invented quote
     assert s[(True, "v2", "errors_removed_rate")] == 1.0
     assert s[(True, "v2", "errors_kept_rate")] == 0.0
-    # Coverage after: V0 keeps all 4 asserted answers, V1 two, V2 none.
-    assert [s[(True, v, "coverage")] for v in ("v0", "v1", "v2")] == [1.0, 0.5, 0.0]
-    # think=False: V2 withholds one of three correct answers.
-    assert s[(False, "v2", "false_rejection_rate")] == pytest.approx(1 / 3)
+    assert s[(True, "v2", "false_rejection_rate")] == 0.0
+    # Coverage after: V0 keeps all 4 asserted answers, V1 one (the wrong deliverable), V2 one
+    # (the right strike_changes answer).
+    assert [s[(True, v, "coverage")] for v in ("v0", "v1", "v2")] == [1.0, 0.25, 0.25]
+    # think=False: both verifiers keep all three correct answers.
+    assert s[(False, "v2", "false_rejection_rate")] == 0.0
     assert s[(False, "v1", "false_rejection_rate")] == 0.0
 
 

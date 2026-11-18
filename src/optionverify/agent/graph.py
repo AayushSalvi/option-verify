@@ -42,6 +42,7 @@ class Verifier(Protocol):
         context: list[ContextItem],
         *,
         computed_values: Collection[Value],
+        question: str | None = None,
     ) -> VerifierDecision: ...
 
 
@@ -157,6 +158,7 @@ def build_graph(
             parsed.quote,
             state["docs"],
             computed_values=state["computed"],
+            question=state["question"],
         )
         if parsed.answer == UNKNOWN:
             status: Status = "abstained"

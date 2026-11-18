@@ -185,7 +185,9 @@ def test_is_supported_requires_source_in_context():
     assert not is_supported(FieldName.NEW_DELIVERABLE_SHARES, 150, "F0002", q, [DOC1])
     assert not is_supported(FieldName.NEW_DELIVERABLE_SHARES, 150, None, q, [DOC2])
     assert not is_supported(FieldName.NEW_DELIVERABLE_SHARES, 150, "F0002", None, [DOC2])
-    assert is_supported(DerivedField.ADJUSTED_STRIKE, 99.0, "F0002", q, [DOC2])
+    # A derived answer needs a quote that states the rule it follows from; a deliverable line
+    # does not, whatever the value.
+    assert not is_supported(DerivedField.ADJUSTED_STRIKE, 99.0, "F0002", q, [DOC2])
 
 
 # --- end to end ------------------------------------------------------------------------------
@@ -301,3 +303,94 @@ def test_strike_rule_answer_that_is_not_a_rule_is_scored_not_crashed():
     )
     assert value_in_quote(FieldName.STRIKE_DIVISOR_OR_REDUCTION, "2-for-1", "a 2-for-1 split")
     assert value_in_quote(FieldName.STRIKE_DIVISOR_OR_REDUCTION, "divide by 2", "Strike Divisor: 2")
+
+
+# --- support for yes/no and derived answers (found by tests/test_pipeline_behavior.py) ----------
+
+
+@pytest.mark.parametrize(
+    "field, value, quote, expected",
+    [
+        # strike_changes: the quote must state a strike rule, and the answer must agree with it
+        (FieldName.STRIKE_CHANGES, True, "Strike Divisor: 2", True),
+        (FieldName.STRIKE_CHANGES, False, "Strike Divisor: 2", False),
+        (FieldName.STRIKE_CHANGES, False, "Strike Divisor: 1", True),
+        (FieldName.STRIKE_CHANGES, True, "Strike Divisor: 1", False),
+        (FieldName.STRIKE_CHANGES, False, "Strike Prices: No change", True),
+        (FieldName.STRIKE_CHANGES, False, "SHO OPTIONS WILL NOT BE ADJUSTED", True),
+        (FieldName.STRIKE_CHANGES, True, "Strike prices will be reduced by 5.00.", True),
+        (
+            FieldName.STRIKE_CHANGES,
+            False,
+            "New Deliverable Per Contract: 100 shares",
+            False,
+        ),  # silent
+        (FieldName.STRIKE_CHANGES, True, "The record date is June 1, 2024.", False),  # unrelated
+        # cash_in_lieu
+        (FieldName.CASH_IN_LIEU, True, "Cash will be paid in lieu of fractional GE shares.", True),
+        (
+            FieldName.CASH_IN_LIEU,
+            False,
+            "Cash will be paid in lieu of fractional GE shares.",
+            False,
+        ),
+        (FieldName.CASH_IN_LIEU, False, "There is no cash in lieu of fractional shares.", True),
+        (FieldName.CASH_IN_LIEU, True, "Strike Divisor: 2", False),
+        # a bare yes/no with no known field has nothing to be checked against
+        (None, True, "Strike Divisor: 2", False),
+        # a number stated by implication: "will not be adjusted" means one contract per original
+        (FieldName.CONTRACTS_PER_ORIGINAL, 1, "SHO OPTIONS WILL NOT BE ADJUSTED", True),
+        (FieldName.CONTRACTS_PER_ORIGINAL, 2, "SHO OPTIONS WILL NOT BE ADJUSTED", False),
+    ],
+)
+def test_boolean_and_implied_values_need_real_support(field, value, quote, expected):
+    assert value_in_quote(field, value, quote) is expected
+
+
+DERIVED_Q = (
+    "A XYZ call had a $150 strike before the 2-for-1 stock split. What is the adjusted strike?"
+)
+
+
+def test_derived_support_needs_the_rule_and_a_result_that_follows_from_it():
+    f = DerivedField.ADJUSTED_STRIKE
+    rule = "Strike prices will be divided by 2."
+    # right answer + the rule: supported
+    assert is_supported(f, 75.0, "F0001", rule, [DOC1], question=DERIVED_Q)
+    # wrong answer citing the real rule: not supported (it does not follow)
+    assert not is_supported(f, 80.0, "F0001", rule, [DOC1], question=DERIVED_Q)
+    # right answer citing a real but irrelevant line (the memo header): not supported
+    header = "Information Memo #F0001"
+    assert not is_supported(f, 75.0, "F0001", header, [DOC1], question=DERIVED_Q)
+    # without the question only the rule statement can be checked
+    assert is_supported(f, 80.0, "F0001", rule, [DOC1])
+    assert not is_supported(f, 80.0, "F0001", header, [DOC1])
+
+
+def test_derived_contracts_and_position_follow_the_cited_memo():
+    import csv
+
+    from conftest import REPO_ROOT
+
+    memo_id = next(
+        r["memo_id"] for r in csv.DictReader((REPO_ROOT / "data/events.csv").open())
+        if r["event_id"] == "E005"
+    )  # fmt: skip
+    doc = ContextItem(
+        source_id=memo_id,
+        text=(REPO_ROOT / "data/text" / f"{memo_id}.txt").read_text(encoding="utf-8"),
+    )  # 4-for-1: Contract Multiplier 4, deliverable 100
+    n3 = "A trader held 3 BOFI contracts before the 4-for-1 stock split. "
+    contracts_q = n3 + "How many contracts do they hold after the adjustment?"
+    shares_q = n3 + "After the adjustment, how many shares in total do they deliver?"
+    mult = "Contract Multiplier: 4"
+    deliv = "New Deliverable"  # the memo line is "New Deliverable\nPer Contract: 100 ..."
+    f = DerivedField
+    assert is_supported(f.ADJUSTED_CONTRACTS, 12, memo_id, mult, [doc], question=contracts_q)
+    assert not is_supported(f.ADJUSTED_CONTRACTS, 3, memo_id, mult, [doc], question=contracts_q)
+    assert not is_supported(f.ADJUSTED_CONTRACTS, 12, memo_id, deliv, [doc], question=contracts_q)
+    import re
+
+    quote = re.search(r"New Deliverable\s+Per Contract: 100[^\n]*", doc.text).group(0)
+    assert is_supported(f.POSITION_SHARES, 1200, memo_id, quote, [doc], question=shares_q)
+    assert not is_supported(f.POSITION_SHARES, 300, memo_id, quote, [doc], question=shares_q)

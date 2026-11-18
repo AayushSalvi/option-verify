@@ -33,7 +33,7 @@ def make_verifiers(quote_match_threshold: float) -> dict[str, Verifier]:
     return {
         "v0": lambda q, ans, sid, quote, ctx: VerifierDecision(True, "no verification", None),
         "v1": lambda q, ans, sid, quote, ctx: quote_check(
-            ans, sid, quote, ctx, field=q.field, threshold=quote_match_threshold
+            ans, sid, quote, ctx, field=q.field, threshold=quote_match_threshold, question=q.text
         ),
         "v2": lambda q, ans, sid, quote, ctx: typed_check(
             ans, sid, ctx, question=q.text, field_=q.field

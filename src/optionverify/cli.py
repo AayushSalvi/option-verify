@@ -12,7 +12,7 @@ from typing import Annotated
 import typer
 
 from optionverify import config as config_mod
-from optionverify import events, schemas
+from optionverify import events, freeze, schemas
 from optionverify.contexts import build as contexts_build
 from optionverify.gold import agreement as gold_agreement_mod
 from optionverify.gold import merge as gold_merge_mod
@@ -31,6 +31,24 @@ app = typer.Typer(
 ExpOpt = Annotated[str, typer.Option("--exp", help="Experiment id: e1, e2, e3, or e4.")]
 RunOpt = Annotated[Path, typer.Option("--run", help="Run folder, e.g. runs/e1/<run_id>.")]
 EventArg = Annotated[str, typer.Argument(help="Event id, e.g. E007.")]
+
+
+AllowUnfrozen = Annotated[
+    bool,
+    typer.Option(
+        "--allow-unfrozen", help="Run the test split without the freeze-v1 check (rehearsals only)."
+    ),
+]
+
+
+def _guard_freeze(split: str, allow_unfrozen: bool) -> None:
+    try:
+        warning = freeze.check_freeze(split, allow_unfrozen=allow_unfrozen)
+    except freeze.FreezeError as exc:
+        typer.secho(f"refusing to run split={split}: {exc}", fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+    if warning:
+        typer.secho(warning, fg=typer.colors.YELLOW, err=True)
 
 
 def _todo(phase: str) -> None:
@@ -277,8 +295,10 @@ def run(
     limit: Annotated[
         int | None, typer.Option(help="Only the first N questions (smoke runs).")
     ] = None,
+    allow_unfrozen: AllowUnfrozen = False,
 ) -> None:
     """[Phase 8] Run inference on vLLM -> runs/{exp}/{run_id}/raw.jsonl."""
+    _guard_freeze(split, allow_unfrozen)
     summary = inference_run.run_experiment(config, split, models_path=models, limit=limit)
     color = typer.colors.RED if summary["errors"] else typer.colors.GREEN
     typer.secho(
@@ -321,8 +341,10 @@ def run_agent_cmd(
     seeds: Annotated[str, typer.Option(help="Comma-separated seeds.")] = "0",
     limit: Annotated[int | None, typer.Option(help="Only the first N questions.")] = None,
     concurrency: Annotated[int, typer.Option(help="Parallel questions.")] = 4,
+    allow_unfrozen: AllowUnfrozen = False,
 ) -> None:
     """[Agent] Run the tool-using agent over a split -> runs/agent/{run_id}/raw.jsonl."""
+    _guard_freeze(split, allow_unfrozen)
     from optionverify.agent import eval as agent_eval  # needs: uv sync --extra agent
     from optionverify.agent.graph import load_system_prompt
     from optionverify.agent.llm import OpenAIChatLLM

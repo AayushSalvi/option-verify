@@ -15,6 +15,14 @@ import re
 from dateutil import parser as dateparser
 from rapidfuzz import fuzz
 
+from optionverify.memo_fields import (
+    expected_derived,
+    extract_fields,
+    states_no_cash_in_lieu,
+)
+from optionverify.memo_fields import (
+    infer_field as infer_question_field,
+)
 from optionverify.schemas import ContextItem, DerivedField, FieldName, Value
 
 THRESHOLD = 90.0
@@ -74,14 +82,33 @@ def infer_field(value: Value) -> FieldName | None:
     return None
 
 
+def _bool_in_quote(field: FieldName | DerivedField | None, value: bool, quote: str) -> bool:
+    """A yes/no answer is supported only if the quote states the fact it answers: a strike
+    rule (changes iff the rule is not 'none'), or cash in lieu (present / explicitly absent).
+    Without a known field there is nothing to check a bare yes/no against, so it is unsupported."""
+    if field == FieldName.STRIKE_CHANGES:
+        rule = extract_fields(quote).get(FieldName.STRIKE_DIVISOR_OR_REDUCTION)
+        return rule is not None and (rule != "none") == value
+    if field == FieldName.CASH_IN_LIEU:
+        if value:
+            return extract_fields(quote).get(FieldName.CASH_IN_LIEU) is True
+        return states_no_cash_in_lieu(quote)
+    return False
+
+
 def value_in_quote(field: FieldName | DerivedField | None, value: Value, quote: str) -> bool:
     """Does the quote contain the answer, allowing for harmless spelling differences?
-    Booleans and 'none' rules are statements about absence of change, so there is nothing
-    to find textually; those are checked by the fuzzy match alone."""
+    A 'none' strike rule has no number to find, so it is accepted on the quote alone (the
+    fuzzy match has already shown the quote is real)."""
     if isinstance(value, bool):
-        return True
+        return _bool_in_quote(field, value, quote)
     if isinstance(value, int | float):
-        return any(abs(n - value) <= 0.001 for n in _numbers(quote))
+        if any(abs(n - value) <= 0.001 for n in _numbers(quote)):
+            return True
+        # Some quotes state a number by implication ("WILL NOT BE ADJUSTED" means one contract
+        # per original); the typed extractor knows those wordings.
+        stated = extract_fields(quote).get(field) if isinstance(field, FieldName) else None
+        return isinstance(stated, int | float) and abs(stated - value) <= 0.001
     text = str(value)
     field = field or infer_field(value)
     if field == FieldName.EFFECTIVE_DATE:
@@ -106,6 +133,41 @@ def value_in_quote(field: FieldName | DerivedField | None, value: Value, quote: 
     return _norm(text) in _norm(quote)
 
 
+# Memo facts a derived answer depends on. A quote supports a derived answer only if it states
+# at least one of them and the answer follows from the cited memo.
+_REQUIRED_FACTS: dict[DerivedField, tuple[FieldName, ...]] = {
+    DerivedField.ADJUSTED_STRIKE: (FieldName.STRIKE_DIVISOR_OR_REDUCTION,),
+    DerivedField.ADJUSTED_CONTRACTS: (FieldName.CONTRACTS_PER_ORIGINAL,),
+    DerivedField.POSITION_SHARES: (
+        FieldName.CONTRACTS_PER_ORIGINAL,
+        FieldName.NEW_DELIVERABLE_SHARES,
+    ),
+}
+
+
+def _derived_supported(
+    field: DerivedField, value: Value, doc_text: str, quote: str, question: str | None
+) -> bool:
+    """A derived value (new strike, contracts, position size) never appears in a memo, so the
+    quote must state the rule it follows from, and the value must be what that rule gives.
+
+    1. the quote states a fact the computation depends on (a header line does not); and
+    2. if the question's inputs are known, recomputing from the cited memo gives the answer.
+    Without the question only (1) can be checked."""
+    stated = extract_fields(quote)
+    if not any(f in stated.values for f in _REQUIRED_FACTS[field]):
+        return False
+    if question is None:
+        return True
+    expected, _ = expected_derived(field, extract_fields(doc_text), question)
+    return (
+        isinstance(expected, int | float)
+        and isinstance(value, int | float)
+        and not isinstance(value, bool)
+        and abs(expected - value) <= 0.001
+    )
+
+
 def is_supported(
     field: FieldName | DerivedField | None,
     value: Value,
@@ -113,14 +175,18 @@ def is_supported(
     quote: str | None,
     context: list[ContextItem],
     threshold: float = THRESHOLD,
+    question: str | None = None,
 ) -> bool:
-    """Full support check. Derived answers (a computed strike, say) are never printed in a
-    memo, so for them the quote only has to support the rule: the value check is skipped."""
+    """Full support check: the cited source was in context, the quote is really in it, and the
+    quote backs the answer. Pass `question` for derived answers (it supplies the inputs to
+    recompute) and to infer the field when it is not given."""
     if not source_id or not quote:
         return False
     doc = next((d for d in context if d.source_id == source_id), None)
     if doc is None or not quote_in_document(quote, doc.text, threshold):
         return False
+    if field is None and question is not None:
+        field = infer_question_field(question)
     if isinstance(field, DerivedField):
-        return True
+        return _derived_supported(field, value, doc.text, quote, question)
     return value_in_quote(field, value, quote)

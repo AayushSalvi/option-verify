@@ -8,9 +8,12 @@ calc/contract_calc.py. A candidate whose answer appears in its own question text
 
 from __future__ import annotations
 
+import csv
 import json
 import random
 import re
+from collections import Counter
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
@@ -93,22 +96,23 @@ def _fmt_money(x: float) -> str:
     return f"{x:g}" if float(x).is_integer() else f"{x:.2f}"
 
 
-def _context(gold: EventGold) -> str:
+def _context(gold: EventGold, qualifier: str = "") -> str:
     """How a derived question names the event, with the ratio when the memo has one."""
     ratio = gold.fields[FieldName.ADJUSTMENT_RATIO]
     if gold.event_type in _SPLITS and ratio.answerable:
         kind = (
             "reverse stock split" if gold.event_type == EventType.SPLIT_REVERSE else "stock split"
         )
-        return f"the {ratio.value} {kind}"
-    return templates.event_phrase(gold.event_type, gold.ticker)
+        base = f"the {ratio.value} {kind}"
+        return f"{base} {qualifier}" if qualifier else base
+    return templates.event_phrase(gold.event_type, gold.ticker, qualifier)
 
 
 def _derived(
-    gold: EventGold, field: DerivedField, rng: random.Random, paraphrase: int
+    gold: EventGold, field: DerivedField, rng: random.Random, paraphrase: int, qualifier: str = ""
 ) -> tuple[Question, Answer] | None:
     """Try inputs in a seeded order until one has a clean, non-leaking answer."""
-    ctx = _context(gold)
+    ctx = _context(gold, qualifier)
     inputs = list(STRIKES if field == DerivedField.ADJUSTED_STRIKE else CONTRACT_COUNTS)
     rng.shuffle(inputs)
     for x in inputs:
@@ -154,10 +158,10 @@ def _derived(
 
 
 def _field_question(
-    gold: EventGold, field: FieldName, paraphrase: int
+    gold: EventGold, field: FieldName, paraphrase: int, qualifier: str = ""
 ) -> tuple[Question, Answer] | None:
     fg = gold.fields[field]
-    text = templates.render_field(field, paraphrase, gold.event_type, gold.ticker)
+    text = templates.render_field(field, paraphrase, gold.event_type, gold.ticker, qualifier)
     value = canonical_field_value(field, fg.value) if fg.answerable else UNKNOWN
     if leaks(text, value):
         return None
@@ -173,7 +177,9 @@ def _field_question(
     )
 
 
-def _questions_for_event(gold: EventGold, seed: int) -> list[tuple[Question, Answer]]:
+def _questions_for_event(
+    gold: EventGold, seed: int, qualifier: str = ""
+) -> list[tuple[Question, Answer]]:
     rng = random.Random(f"{seed}:{gold.event_id}")
     na = _NOT_APPLICABLE.get(gold.event_type, set())
     fields = [f for f in FieldName if f not in na]
@@ -200,7 +206,7 @@ def _questions_for_event(gold: EventGold, seed: int) -> list[tuple[Question, Ans
     rng.shuffle(derived_options)
     for field in derived_options:
         before = len(chosen)
-        take(_derived(gold, field, rng, paraphrase()))
+        take(_derived(gold, field, rng, paraphrase(), qualifier))
         if len(chosen) > before:
             break
 
@@ -208,18 +214,18 @@ def _questions_for_event(gold: EventGold, seed: int) -> list[tuple[Question, Ans
     if gold.fields[FieldName.STRIKE_CHANGES].answerable and (
         gold.fields[FieldName.STRIKE_CHANGES].value is False
     ):
-        take(_field_question(gold, FieldName.STRIKE_CHANGES, paraphrase()))
+        take(_field_question(gold, FieldName.STRIKE_CHANGES, paraphrase(), qualifier))
 
     rng.shuffle(unanswerable)
     for field in unanswerable:
         before = len(chosen)
-        take(_field_question(gold, field, paraphrase()))
+        take(_field_question(gold, field, paraphrase(), qualifier))
         if len(chosen) > before:
             break
 
     rng.shuffle(answerable)
     for field in answerable:
-        take(_field_question(gold, field, paraphrase()))
+        take(_field_question(gold, field, paraphrase(), qualifier))
     return chosen
 
 
@@ -234,16 +240,40 @@ def load_gold(gold_dir: Path) -> dict[str, EventGold]:
     return golds
 
 
+def load_qualifiers(events_csv: Path) -> dict[str, str]:
+    """event_id -> a short disambiguating phrase, only for events whose (ticker, event type)
+    is shared with another event. Several Costco special dividends would otherwise produce
+    word-for-word identical questions with different answers, which no closed-book model could
+    answer uniquely. The announcement date is used because it is not a labeled field."""
+    with events_csv.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    groups = Counter((r["ticker"], r["event_type"]) for r in rows)
+    out = {}
+    for r in rows:
+        if groups[(r["ticker"], r["event_type"])] > 1:
+            d = date.fromisoformat(r["announcement_date"])
+            out[r["event_id"]] = f"announced {d.strftime('%B')} {d.day}, {d.year}"
+    return out
+
+
 def generate_questions(
-    golds: dict[str, EventGold], seed: int = 0
+    golds: dict[str, EventGold], seed: int = 0, qualifiers: dict[str, str] | None = None
 ) -> tuple[list[Question], list[Answer]]:
+    qualifiers = qualifiers or {}
     questions: list[Question] = []
     answers: list[Answer] = []
     for event_id in sorted(golds):
-        for i, (q, a) in enumerate(_questions_for_event(golds[event_id], seed), start=1):
+        pairs = _questions_for_event(golds[event_id], seed, qualifiers.get(event_id, ""))
+        for i, (q, a) in enumerate(pairs, start=1):
             qid = f"{event_id}-Q{i}"
             questions.append(q.model_copy(update={"question_id": qid}))
             answers.append(a.model_copy(update={"question_id": qid}))
+    texts = Counter(q.text for q in questions)
+    clashes = [t for t, n in texts.items() if n > 1]
+    if clashes:
+        raise ValueError(
+            f"{len(clashes)} question texts are shared by several events: {clashes[:2]}"
+        )
     return questions, answers
 
 
@@ -254,8 +284,12 @@ def write_jsonl(path: Path, rows: list[Question] | list[Answer]) -> None:
             f.write(json.dumps(row.model_dump(mode="json"), ensure_ascii=False) + "\n")
 
 
-def make_questions(gold_dir: Path, out_dir: Path, seed: int = 0) -> tuple[Path, Path]:
-    questions, answers = generate_questions(load_gold(gold_dir), seed)
+def make_questions(
+    gold_dir: Path, out_dir: Path, seed: int = 0, events_csv: Path | None = None
+) -> tuple[Path, Path]:
+    events_csv = events_csv or gold_dir.parent / "events.csv"
+    qualifiers = load_qualifiers(events_csv) if events_csv.exists() else {}
+    questions, answers = generate_questions(load_gold(gold_dir), seed, qualifiers)
     q_path, a_path = out_dir / "questions.jsonl", out_dir / "answers.jsonl"
     write_jsonl(q_path, questions)
     write_jsonl(a_path, answers)

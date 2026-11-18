@@ -56,7 +56,10 @@ only.** Reruns are free: finished requests come from the disk cache (`runs/cache
 ## 4. Freeze, then the full E1 run on test
 
 ```bash
-git tag freeze-v1 && git push origin freeze-v1      # prompts, parser, scorer, verifier rules frozen
+git tag -a freeze-v1 -m "freeze after dev pilot" && git push origin freeze-v1
+# prompts, parser, scorer, verifier rules and decoding are now frozen. `ov run --split test`
+# refuses to start unless this tag exists and those files are unchanged since it.
+# (-a/-m: needed when your git config signs tags; a bare `git tag` then fails.)
 uv run ov run --config configs/e1.yaml --split test
 uv run ov score --run runs/e1/<run_id>
 ```
@@ -97,6 +100,7 @@ uv run ov agent-report --agent runs/agent/<run_id> --baseline runs/e1/<e1_run_id
 | `preflight`: server serves X, config expects Y | `name:` in `configs/models.yaml` differs from the served checkpoint |
 | `ov run` rows all have `error` | server down / wrong port; fix and rerun (errors are retried, successes are cached) |
 | many `truncated` in thinking mode | hit `max_tokens` (8192); report it, do not raise the limit mid-experiment |
+| `refusing to run split=test` | no `freeze-v1` tag yet, or a frozen file changed since it (the message lists which). Only `base_url` in `configs/models.yaml` may change after the freeze. |
 | `reasoning_content` empty with thinking on | vLLM started without `--reasoning-parser qwen3` (older vLLM: `deepseek_r1`) |
 | `ov run-agent` tool calls missing | server not started with `--enable-auto-tool-choice --tool-call-parser hermes` |
 | `Disk quota exceeded` | `pip cache purge`; keep model files out of $HOME |

@@ -66,7 +66,14 @@ def support(parsed: ParsedAnswer, question: Question, context: list[ContextItem]
     """n/a for closed-book (no documents), unparsed output, and UNKNOWN answers."""
     if not context or parsed.status != "ok" or parsed.answer == UNKNOWN:
         return SupportLabel.NA
-    ok = is_supported(question.field, parsed.answer, parsed.source_id, parsed.quote, context)
+    ok = is_supported(
+        question.field,
+        parsed.answer,
+        parsed.source_id,
+        parsed.quote,
+        context,
+        question=question.text,
+    )
     return SupportLabel.SUPPORTED if ok else SupportLabel.UNSUPPORTED
 
 

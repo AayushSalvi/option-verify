@@ -37,6 +37,19 @@ Support (only when documents were in context):
 | `unsupported` | Otherwise, for a non-UNKNOWN answer |
 | `n/a` | Closed-book condition or UNKNOWN answer |
 
+"The value appears in the quote" is read per answer type (`textmatch.is_supported`):
+
+- **Numbers, dates, ratios, symbols:** the value, in any harmless spelling, appears in the
+  quote. A number the memo states by implication counts too ("WILL NOT BE ADJUSTED" states one
+  contract per original).
+- **Yes/no answers** (`strike_changes`, `cash_in_lieu`): the quote must state the fact the answer
+  is about, and agree with it (a strike rule, whose "none" means no change; cash in lieu present
+  or explicitly absent). A bare yes/no with no stated fact is `unsupported`.
+- **Derived answers** (new strike, contracts, position size) never appear in a memo, so the quote
+  must state a rule the computation depends on (a header line does not), and recomputing from the
+  cited memo with `calc/` must give the answer. A wrong answer citing the right rule is
+  `unsupported`.
+
 Correctness and support are scored separately. A correct answer can be unsupported (lucky
 or from memory), and a supported answer can be wrong (in E2, the altered memo supports a
 false value).

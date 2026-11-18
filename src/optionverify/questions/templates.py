@@ -77,13 +77,18 @@ DERIVED_TEMPLATES: dict[DerivedField, tuple[str, str]] = {
 }
 
 
-def event_phrase(event_type: EventType, ticker: str) -> str:
-    return EVENT_PHRASE[event_type].format(ticker=ticker)
+def event_phrase(event_type: EventType, ticker: str, qualifier: str = "") -> str:
+    """ "the XYZ stock split", plus a qualifier ("announced March 3, 2015") when the same ticker
+    has several events of this type and the plain wording would be ambiguous."""
+    phrase = EVENT_PHRASE[event_type].format(ticker=ticker)
+    return f"{phrase} {qualifier}" if qualifier else phrase
 
 
-def render_field(field: FieldName, paraphrase: int, event_type: EventType, ticker: str) -> str:
+def render_field(
+    field: FieldName, paraphrase: int, event_type: EventType, ticker: str, qualifier: str = ""
+) -> str:
     return FIELD_TEMPLATES[field][paraphrase].format(
-        ticker=ticker, event=event_phrase(event_type, ticker)
+        ticker=ticker, event=event_phrase(event_type, ticker, qualifier)
     )
 
 
