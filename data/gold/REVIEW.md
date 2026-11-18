@@ -40,7 +40,7 @@ strike_changes, COST multiplier, AMZN strike rule, ACMR ratio.
 
 ## Human check (Phase 4b)
 
-**Who labeled, and how.** Annotator `aditya-ai`: a GPT-family model, a different family from the
+**Who labeled, and how.** Annotator `aditya-ai`: GPT-6.2-Astra at high reasoning effort, a different family from the
 two earlier passes (`opus`, `fable`), run in a separate session. It labeled all 36 events blind,
 following `docs/PHASE4_HANDOFF.md`. Its working directory held only the memos
 (`data/text/`, `data/raw/memos/`), `data/events.csv`, `data/gold/ANNOTATION_GUIDE.md`, `docs/` and
