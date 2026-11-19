@@ -499,9 +499,35 @@ def e3_report(
 
 
 @app.command()
-def analyze(exp: ExpOpt) -> None:
-    """[Phase 12+] Tables, figures, and failure cases with event-clustered CIs."""
-    _todo("Phase 12: analysis/")
+def analyze(
+    exp: ExpOpt,
+    run_dirs: Annotated[
+        list[Path], typer.Option("--run", help="Scored run folder; repeat --run to combine runs.")
+    ],
+    tables_dir: Annotated[Path, typer.Option()] = Path("results/tables"),
+    figures_dir: Annotated[Path, typer.Option()] = Path("results/figures"),
+    failures_dir: Annotated[Path, typer.Option()] = Path("results/failures"),
+    questions: Annotated[Path, typer.Option()] = Path("data/questions/questions.jsonl"),
+) -> None:
+    """[Phase 12] E1 tables, main figure, and failure cases with event-clustered CIs."""
+    if exp != "e1":
+        _todo(f"analysis for {exp}")
+    from optionverify.analysis import e1_report as report
+
+    df = report.load_scored(run_dirs)
+    tables = report.build_tables(df)
+    paths = report.write_tables(tables, tables_dir)
+    paths += report.main_figure(tables["summary"], figures_dir)
+    paths.append(report.failure_cases(df, run_dirs, questions, failures_dir / "e1.md"))
+    for p in paths:
+        typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
+    s = tables["summary"]
+    s = s[s["metric"].isin(["coverage", "hallucination_rate", "accuracy_answerable"])]
+    s = s.assign(value=s.apply(lambda r: f"{r.point:.2f} [{r.lo:.2f}, {r.hi:.2f}]", axis=1))
+    typer.echo(
+        s.pivot_table(index=["model", "think", "condition"], columns="metric", values="value",
+                      aggfunc="first").to_string()
+    )  # fmt: skip
 
 
 if __name__ == "__main__":
