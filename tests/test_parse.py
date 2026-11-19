@@ -151,3 +151,38 @@ def test_symbol_uppercased():
 
 def test_non_string_quote_is_dropped_not_fatal():
     assert ok('{"answer": 1, "quote": 5}').quote is None
+
+
+# --- wordings seen in the dev pilot (Phase 11) ------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "raw, expected",
+    [
+        ("The ACMR option strike prices are adjusted by dividing the old strike prices by 3.00, "
+         "resulting in new strikes", "divide by 3"),
+        ("Strike prices are adjusted by dividing each strike price by 3.00.", "divide by 3"),
+        ("No Contract Adjustment for the ARCH Dividend", "none"),
+        ("HUYA option strike prices are not adjusted for the $1.47 cash dividend.", "none"),
+        ("Strike prices will be reduced by 1.06.", "reduce by 1.06"),
+    ],
+)  # fmt: skip
+def test_pilot_strike_rule_wordings(raw, expected):
+    assert normalize_answer(raw, F.STRIKE_DIVISOR_OR_REDUCTION) == expected
+
+
+def test_a_single_number_inside_a_sentence_is_read_but_two_are_not():
+    assert normalize_answer("100 ACM Research, Inc. (ACMR) Class A Common Shares",
+                            F.NEW_DELIVERABLE_SHARES) == 100  # fmt: skip
+    assert (
+        normalize_answer("The new strike price would be $50.", DerivedField.ADJUSTED_STRIKE) == 50
+    )
+    assert normalize_answer("$50 (from $75 / 1.5)", DerivedField.ADJUSTED_STRIKE) == (
+        "$50 (from $75 / 1.5)"
+    )
+
+
+def test_leading_yes_or_no_in_a_sentence():
+    assert normalize_answer("No, the strike prices were not adjusted.", F.STRIKE_CHANGES) is False
+    assert normalize_answer("Yes - reduced by $5.00", F.STRIKE_CHANGES) is True
+    assert normalize_answer("Nothing changed", F.STRIKE_CHANGES) == "Nothing changed"

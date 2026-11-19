@@ -50,8 +50,8 @@ FIELD_TEMPLATES: dict[FieldName, tuple[str, str]] = {
         "How are {ticker} option strike prices adjusted for {event}?",
     ),
     FieldName.NEW_MULTIPLIER: (
-        "What is the contract multiplier for {ticker} options after {event}?",
-        "After {event}, what multiplier applies to the adjusted {ticker} contracts?",
+        "What is the new multiplier of adjusted {ticker} options after {event}?",
+        "After {event}, what is the new multiplier (the premium and strike dollar multiplier) of adjusted {ticker} options?",
     ),
     FieldName.CONTRACTS_PER_ORIGINAL: (
         "How many adjusted {ticker} contracts does each original contract become after {event}?",

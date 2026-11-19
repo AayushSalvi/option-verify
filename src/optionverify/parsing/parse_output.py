@@ -28,12 +28,24 @@ from optionverify.schemas import (
 Status = Literal["ok", "invalid_json", "truncated"]
 
 _FENCE_RE = re.compile(r"```(?:json|JSON)?")
-_RULE_RE = re.compile(r"(divid\w*|reduc\w*)\s+by\s+\$?\s*(\d+(?:\.\d+)?)", re.IGNORECASE)
+# "divided by 2", "reduced by $1.50", "dividing each old strike price by 3.00"
+_RULE_RE = re.compile(
+    r"(divid\w*|reduc\w*)\b(?:\W+\w+){0,5}?\W+by\s+\$?\s*(\d+(?:\.\d+)?)", re.IGNORECASE
+)
 _NO_CHANGE = {"none", "no change", "unchanged", "no adjustment", "not adjusted", "no"}
+# A sentence saying nothing changes: "No Contract Adjustment for the ARCH Dividend",
+# "strike prices are not adjusted for the $1.47 dividend".
+_NO_CHANGE_RE = re.compile(
+    r"\b(?:no\s+(?:contract\s+)?(?:adjustments?|changes?)"
+    r"|(?:will\s+)?not\s+(?:be\s+)?(?:adjusted|changed)|unchanged)\b",
+    re.IGNORECASE,
+)
 _TRUE = {"yes", "true", "y"}
 _FALSE = {"no", "false", "n"}
 _NUMBER_NOISE_RE = re.compile(r"(?i)\b(shares?|contracts?|usd|dollars?|x)\b")
 _NUMBER_RE = re.compile(r"^[-+]?\d+(\.\d+)?$")
+_NUMBER_IN_TEXT_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
+_LEADING_BOOL_RE = re.compile(r"^(yes|no|true|false)\b", re.IGNORECASE)
 
 _NUMERIC = {
     FieldName.NEW_DELIVERABLE_SHARES,
@@ -96,6 +108,13 @@ def _to_number(text: str) -> float | None:
     return float(cleaned) if _NUMBER_RE.match(cleaned) else None
 
 
+def _single_number(text: str) -> float | None:
+    """The number in a sentence that contains exactly one ("100 ACM Research ... Shares").
+    Two or more different numbers are ambiguous, so None (never pick one)."""
+    found = {float(t.replace(",", "")) for t in _NUMBER_IN_TEXT_RE.findall(text)}
+    return found.pop() if len(found) == 1 else None
+
+
 def _to_bool(value: Value) -> bool | None:
     if isinstance(value, bool):
         return value
@@ -105,6 +124,9 @@ def _to_bool(value: Value) -> bool | None:
             return True
         if v in _FALSE:
             return False
+        m = _LEADING_BOOL_RE.match(v)  # "No, the strike prices were not adjusted."
+        if m:
+            return m[1].lower() in ("yes", "true")
     return None
 
 
@@ -133,6 +155,8 @@ def normalize_answer(raw: Value, field: QuestionField | None) -> Value:
         if isinstance(raw, int | float):
             return raw
         num = _to_number(raw)
+        if num is None:
+            num = _single_number(raw)
         return num if num is not None else raw.strip()
     if field in (FieldName.STRIKE_CHANGES, FieldName.CASH_IN_LIEU):
         b = _to_bool(raw)
@@ -151,6 +175,8 @@ def normalize_answer(raw: Value, field: QuestionField | None) -> Value:
         if m:
             verb = "divide" if m[1].lower().startswith("divid") else "reduce"
             return canonical_field_value(field, f"{verb} by {m[2]}")
+        if _NO_CHANGE_RE.search(text):
+            return "none"
         return canonical_field_value(field, text)
     if field == FieldName.EFFECTIVE_DATE:
         return _to_iso_date(text) or text

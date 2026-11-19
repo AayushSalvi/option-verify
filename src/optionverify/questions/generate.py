@@ -58,6 +58,9 @@ _NOT_APPLICABLE: dict[EventType, set[FieldName]] = {
         FieldName.ADJUSTMENT_RATIO,
         FieldName.CASH_IN_LIEU,
         FieldName.NEW_OPTION_SYMBOL,
+        # No adjustment happens, so "the effective date of the adjustment" presupposes one;
+        # in the dev pilot the model rightly answered UNKNOWN (gold holds the ex-date).
+        FieldName.EFFECTIVE_DATE,
     },
 }
 

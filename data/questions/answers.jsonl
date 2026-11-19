@@ -30,8 +30,8 @@
 {"question_id": "E006-Q5", "gold_value": "2015-12-24", "answerable": true, "derivation": null}
 {"question_id": "E007-Q1", "gold_value": false, "answerable": true, "derivation": null}
 {"question_id": "E007-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": "not stated in any OCC adjustment memo"}
-{"question_id": "E007-Q3", "gold_value": "none", "answerable": true, "derivation": null}
-{"question_id": "E007-Q4", "gold_value": "2015-12-29", "answerable": true, "derivation": null}
+{"question_id": "E007-Q3", "gold_value": 1, "answerable": true, "derivation": null}
+{"question_id": "E007-Q4", "gold_value": "none", "answerable": true, "derivation": null}
 {"question_id": "E008-Q1", "gold_value": 20, "answerable": true, "derivation": "5 contracts x 1 per original x 4 shares = 20"}
 {"question_id": "E008-Q2", "gold_value": false, "answerable": true, "derivation": null}
 {"question_id": "E008-Q3", "gold_value": "UNKNOWN", "answerable": false, "derivation": "not stated in any OCC adjustment memo"}
@@ -59,8 +59,8 @@
 {"question_id": "E012-Q5", "gold_value": 100, "answerable": true, "derivation": null}
 {"question_id": "E013-Q1", "gold_value": false, "answerable": true, "derivation": null}
 {"question_id": "E013-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": "not stated in any OCC adjustment memo"}
-{"question_id": "E013-Q3", "gold_value": 1, "answerable": true, "derivation": null}
-{"question_id": "E013-Q4", "gold_value": "none", "answerable": true, "derivation": null}
+{"question_id": "E013-Q3", "gold_value": "none", "answerable": true, "derivation": null}
+{"question_id": "E013-Q4", "gold_value": 1, "answerable": true, "derivation": null}
 {"question_id": "E014-Q1", "gold_value": 375, "answerable": true, "derivation": "3 contracts x 1 per original x 125 shares = 375"}
 {"question_id": "E014-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": "not stated in any OCC adjustment memo"}
 {"question_id": "E014-Q3", "gold_value": "HEI2", "answerable": true, "derivation": null}
@@ -98,8 +98,8 @@
 {"question_id": "E020-Q5", "gold_value": "reduce by 10", "answerable": true, "derivation": null}
 {"question_id": "E021-Q1", "gold_value": false, "answerable": true, "derivation": null}
 {"question_id": "E021-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": "not stated in any OCC adjustment memo"}
-{"question_id": "E021-Q3", "gold_value": "none", "answerable": true, "derivation": null}
-{"question_id": "E021-Q4", "gold_value": "2021-01-07", "answerable": true, "derivation": null}
+{"question_id": "E021-Q3", "gold_value": 1, "answerable": true, "derivation": null}
+{"question_id": "E021-Q4", "gold_value": "none", "answerable": true, "derivation": null}
 {"question_id": "E022-Q1", "gold_value": 10, "answerable": true, "derivation": "5 contracts x 2 contracts per original = 10"}
 {"question_id": "E022-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": "not stated in any OCC adjustment memo"}
 {"question_id": "E022-Q3", "gold_value": "2-for-1", "answerable": true, "derivation": null}
@@ -127,8 +127,8 @@
 {"question_id": "E026-Q5", "gold_value": 100, "answerable": true, "derivation": null}
 {"question_id": "E027-Q1", "gold_value": false, "answerable": true, "derivation": null}
 {"question_id": "E027-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": "not stated in any OCC adjustment memo"}
-{"question_id": "E027-Q3", "gold_value": "none", "answerable": true, "derivation": null}
-{"question_id": "E027-Q4", "gold_value": "2022-05-27", "answerable": true, "derivation": null}
+{"question_id": "E027-Q3", "gold_value": 1, "answerable": true, "derivation": null}
+{"question_id": "E027-Q4", "gold_value": "none", "answerable": true, "derivation": null}
 {"question_id": "E028-Q1", "gold_value": 60, "answerable": true, "derivation": "3 contracts x 20 contracts per original = 60"}
 {"question_id": "E028-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": "not stated in any OCC adjustment memo"}
 {"question_id": "E028-Q3", "gold_value": "20-for-1", "answerable": true, "derivation": null}
@@ -166,8 +166,8 @@
 {"question_id": "E034-Q5", "gold_value": true, "answerable": true, "derivation": null}
 {"question_id": "E035-Q1", "gold_value": false, "answerable": true, "derivation": null}
 {"question_id": "E035-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": "not stated in any OCC adjustment memo"}
-{"question_id": "E035-Q3", "gold_value": "2025-07-01", "answerable": true, "derivation": null}
-{"question_id": "E035-Q4", "gold_value": "none", "answerable": true, "derivation": null}
+{"question_id": "E035-Q3", "gold_value": "none", "answerable": true, "derivation": null}
+{"question_id": "E035-Q4", "gold_value": 1, "answerable": true, "derivation": null}
 {"question_id": "E036-Q1", "gold_value": 30, "answerable": true, "derivation": "10 contracts x 3 contracts per original = 30"}
 {"question_id": "E036-Q2", "gold_value": "UNKNOWN", "answerable": false, "derivation": "not stated in any OCC adjustment memo"}
 {"question_id": "E036-Q3", "gold_value": 100, "answerable": true, "derivation": null}

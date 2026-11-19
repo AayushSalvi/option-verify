@@ -209,3 +209,18 @@ def test_question_texts_are_unique_across_events(real):
     questions, _ = real
     texts = [q.text for q in questions]
     assert len(texts) == len(set(texts))
+
+
+def test_question_wording_avoids_the_memos_contract_multiplier_term(real):
+    """'Contract Multiplier' in a memo is the contract count; the multiplier question must not
+    use that name (dev pilot: the model answered 3.00 for a 3-for-1 split)."""
+    questions, _ = real
+    assert not any("contract multiplier" in q.text.lower() for q in questions)
+
+
+def test_ordinary_dividends_are_not_asked_an_effective_date(real):
+    questions, _ = real
+    golds = load_gold(GOLD_DIR)
+    for q in questions:
+        if golds[q.event_id].event_type == "dividend_ordinary":
+            assert q.field != FieldName.EFFECTIVE_DATE, q.question_id
