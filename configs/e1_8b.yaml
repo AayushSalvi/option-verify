@@ -1,0 +1,11 @@
+experiment: e1
+split: dev                      # change to test only after freeze
+models: [qwen3-8b]              # 8B half of e1.yaml (same grid; cache is shared)
+thinking: [false, true]
+evidence: [none, correct, correct+4]
+n_distractors: 4
+seeds: [0, 1, 2]
+prompt_system: prompts/answer_system.txt
+prompt_user: prompts/answer_user.j2
+closed_book_system: prompts/closed_book_system.txt
+concurrency: 32

@@ -1,0 +1,73 @@
+# Freeze record: `freeze-v1`
+
+Tagged 2026-11-18, after the Phase 11 dev pilot. From here on, `ov run --split test` checks
+that nothing below has changed since the tag (`src/optionverify/freeze.py`). Any later change to
+these files means re-running every affected test result, and must be noted at the bottom.
+
+## Dev pilot that this freeze rests on
+
+- Run `e1-dev-bf0b8b2103`: Qwen3-8B, dev split (8 events, 38 questions), evidence
+  {none, correct, correct+4} x thinking {off, on}, seed 0: 228 answers, 0 request errors,
+  1 truncated (thinking, closed-book).
+- Label audit, first pass: about 21 of the 152 with-memo answers were mislabeled because of
+  question wording or answer normalization, not the model ("contract multiplier" clashing
+  with the memo's contract-count line; an effective date asked for unadjusted dividends; rule,
+  no-change and number-in-sentence wordings the parser missed). Fixed in `85be851`.
+- Second pass, on all 228 answers after the fixes: no scorer mistakes found (target < 5%).
+  Borderline, kept as written: for ordinary dividends the model sometimes answers UNKNOWN to
+  "how many contracts does each original become" (memo: "will not be adjusted", gold 1). Those
+  are scored as over-abstention.
+
+## Serving setup (ds8)
+
+- vLLM 0.11.0, transformers 4.57.6, `--reasoning-parser qwen3`, `--max-model-len 32768`,
+  NVIDIA A100 80GB PCIe.
+- `Qwen/Qwen3-8B`, snapshot `b968826d9c46dd6066d109eabc6255188de91218`.
+- Decoding as in `configs/models.yaml` (think off: T 0.7, top-p 0.8, top-k 20, 1024 tokens;
+  think on: T 0.6, top-p 0.95, top-k 20, 8192 tokens).
+- E1 runs as `configs/e1_8b.yaml` then `configs/e1_32b.yaml` (each is `e1.yaml` with one
+  model; the response cache is shared, so `ov run --config configs/e1.yaml --split test`
+  afterwards rebuilds the combined run from cache with zero new requests).
+
+## Frozen files (sha256, first 16 hex, LF line endings)
+
+| File | sha256 |
+|---|---|
+| `prompts/agent_system.txt` | `bdc9c53ff967a223` |
+| `prompts/answer_system.txt` | `b54f34300f2c3b27` |
+| `prompts/answer_user.j2` | `d0d4192d2b935b95` |
+| `prompts/closed_book_system.txt` | `1dc84d4b3f437cfe` |
+| `prompts/e4_cautious.txt` | `d0d2baa0597146d3` |
+| `prompts/e4_direct.txt` | `40cbebb570008227` |
+| `prompts/e4_quote_first.txt` | `df261e1c3c8403a3` |
+| `configs/e1.yaml` | `519b752e2a63df2d` |
+| `configs/e2.yaml` | `05837f3faafc124f` |
+| `configs/e3.yaml` | `defb0ae67bbcdd77` |
+| `configs/e4.yaml` | `51757b68e5920237` |
+| `src/optionverify/parsing/__init__.py` | `c55edc1dc257ffd8` |
+| `src/optionverify/parsing/parse_output.py` | `0aa6a0433bf860b6` |
+| `src/optionverify/scoring/__init__.py` | `821e31d1aeed3929` |
+| `src/optionverify/scoring/quote_match.py` | `42fd8761c7b1ef3d` |
+| `src/optionverify/scoring/score.py` | `fbd7341c19e87903` |
+| `src/optionverify/scoring/verified.py` | `ff506d65defa52ed` |
+| `src/optionverify/verify/__init__.py` | `36431b476003284d` |
+| `src/optionverify/verify/minicheck.py` | `b49979390b47deec` |
+| `src/optionverify/verify/quote_check.py` | `7dc684cb75b12e8b` |
+| `src/optionverify/verify/run.py` | `fa376dbc71de6c14` |
+| `src/optionverify/verify/typed_verifier.py` | `a4416eb1c36bab5b` |
+| `src/optionverify/calc/__init__.py` | `0db340076ed0c8dc` |
+| `src/optionverify/calc/contract_calc.py` | `81487b90ea44aeaa` |
+| `src/optionverify/questions/__init__.py` | `b61690746217fdc0` |
+| `src/optionverify/questions/generate.py` | `99ae1bb6bdaf16cc` |
+| `src/optionverify/questions/templates.py` | `414062135d45d7d5` |
+| `src/optionverify/textmatch.py` | `51896ecf5fb7e11b` |
+| `src/optionverify/memo_fields.py` | `8f92b08b7a4853ea` |
+| `data/questions/answers.jsonl` | `fd0a08950c82e3b6` |
+| `data/questions/questions.jsonl` | `cf319174384de175` |
+| `data/contexts/e1.jsonl` | `3385ef7f809cf292` |
+| `data/contexts/e1_meta.jsonl` | `acfa2e6640aa6088` |
+| `data/splits.json` | `42d1f5f6c58da3dc` |
+
+## Changes after the freeze
+
+None yet.
