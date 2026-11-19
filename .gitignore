@@ -16,3 +16,4 @@ dist/
 
 # Experiment runs (raw generations, caches, scored outputs)
 runs/
+!results/figures/*.pdf
