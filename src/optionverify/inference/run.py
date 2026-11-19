@@ -5,7 +5,7 @@ Phase 8. Command: `ov run --config configs/e1.yaml --split dev`.
 Grid = questions x evidence conditions x models x thinking x seeds. Each cell goes through
 the disk cache (runs/cache/responses.jsonl), so re-running a config sends zero new requests.
 Writes runs/{exp}/{run_id}/raw.jsonl (one row per grid cell, failures included with an
-`error`) plus config.yaml and meta.json. Only E1 is wired so far.
+`error`) plus config.yaml and meta.json. E1 runs here; E2 is dispatched to e2/run.py.
 """
 
 from __future__ import annotations
@@ -20,6 +20,7 @@ import jinja2
 
 from optionverify.config import (
     E1Config,
+    E2Config,
     ModelsConfig,
     check_model_keys,
     config_hash,
@@ -70,7 +71,11 @@ def read_questions(path: Path) -> list[Question]:
 
 
 def render_messages(
-    cfg: E1Config, condition: EvidenceLevel, items: list[ContextItem], question: str, root: Path
+    cfg: E1Config | E2Config,
+    condition: EvidenceLevel,
+    items: list[ContextItem],
+    question: str,
+    root: Path,
 ) -> list[dict[str, str]]:
     system_file = cfg.closed_book_system if condition == EvidenceLevel.NONE else cfg.prompt_system
     system = (root / system_file).read_text(encoding="utf-8").strip()
@@ -117,7 +122,9 @@ def build_grid(
     return grid
 
 
-def run_id_for(cfg: E1Config, models: ModelsConfig, split: str, limit: int | None) -> str:
+def run_id_for(
+    cfg: E1Config | E2Config, models: ModelsConfig, split: str, limit: int | None
+) -> str:
     """Deterministic: the same (config, split, decoding, limit) always lands in the same folder.
     Endpoint URLs are excluded, so moving the server doesn't change the id."""
     basis = {
@@ -191,8 +198,15 @@ def run_experiment(
 ) -> dict[str, Any]:
     """Run (or resume) one experiment. Returns counts: total, cached, new, errors."""
     cfg = load_experiment_config(config_path)
+    if isinstance(cfg, E2Config):
+        from optionverify.e2.run import run_e2  # lazy: e2.run imports this module
+
+        return run_e2(
+            config_path, split, models_path=models_path, data_dir=data_dir, runs_dir=runs_dir,
+            root=root, limit=limit, clients=clients,
+        )  # fmt: skip
     if not isinstance(cfg, E1Config):
-        raise NotImplementedError(f"ov run supports e1 only so far, got {cfg.experiment}")
+        raise NotImplementedError(f"ov run supports e1 and e2 so far, got {cfg.experiment}")
     models = load_models_config(models_path)
     check_model_keys(cfg, models)
 

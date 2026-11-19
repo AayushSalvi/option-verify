@@ -84,13 +84,30 @@ uv run ov agent-report --agent runs/agent/<run_id> --baseline runs/e1/<e1_run_id
     --baseline-condition correct+4
 ```
 
-## 7. What is NOT runnable yet
+## 7. E2: memo vs. memory (needs the GPU server; the code is tested without one)
+
+```bash
+uv run ov run --config configs/e2.yaml --split dev       # 230 requests: 10 pairs, authentic/small/large + probe
+uv run ov score --run runs/e2/<run_id>                   # scored.parquet (trials) + probe.parquet (priors)
+uv run ov analyze --exp e2 --run runs/e2/<run_id>        # results/tables/e2_*.csv, results/figures/e2_main.*
+uv run ov run --config configs/e2.yaml --split test      # 690 requests (needs the freeze, like E1)
+```
+
+Per (event, field) pair, authentic / small / large get the same question and the same prompt, with
+the memo under the original memo's id. The probe asks the question closed-book five times. A stable
+prior is the same answer in 4 of 5. Read the output as: adoption (every edited trial) and prior
+retention (only pairs with a stable prior). "Stable prior" is observable answer agreement, not
+internal memory. The code lives in `src/optionverify/e2/`, outside the frozen directories, so
+adding or changing it never trips the freeze check. `tests/test_e2.py` drives all of this against
+stand-in models with fixed behavior. Not yet done: the V2 cross-check on E2 answers (E3).
+
+## 8. What is NOT runnable yet
 
 | Piece | State |
 |---|---|
-| E2 run + closed-book probe | Counterfactual memos exist (`data/counterfactual/`, `ov make-counterfactuals`), but `ov run` only runs E1. The E2 grid, probe and adoption labels still need building. |
-| E4 prompts | `ov run` only runs E1. |
-| `ov analyze` (figures) | Stub. Metrics and CIs exist as tables (`e3-report`, `agent-report`); the plotting code does not. |
+| E4 prompts | `ov run` runs E1 and E2 only. The three prompt files exist; the grid and report do not. |
+| `ov analyze` for E3/E4 | E1 and E2 have figures. E3 has tables only (`e3-report`); the risk-coverage figure needs `verdicts.parquet` from the run on the GPU box. |
+| BM25 end-to-end add-on | The index exists (`contexts/bm25.py`); the run and the retrieval-miss vs. generation-error split do not. |
 | V3 MiniCheck | Optional, not started. |
 
 ## Troubleshooting

@@ -459,8 +459,13 @@ def score(
     run_dir: RunOpt,
     data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
 ) -> None:
-    """[Phase 9] Parse and score a run -> scored.parquet."""
-    out = score_mod.score_run(run_dir, data_dir)
+    """[Phase 9] Parse and score a run -> scored.parquet (E2 also writes probe.parquet)."""
+    if run_dir.parent.name == "e2":
+        from optionverify.e2 import label as e2_label
+
+        out = e2_label.score_e2_run(run_dir, data_dir)
+    else:
+        out = score_mod.score_run(run_dir, data_dir)
     typer.secho(f"score OK -> {out}", fg=typer.colors.GREEN)
 
 
@@ -509,7 +514,18 @@ def analyze(
     failures_dir: Annotated[Path, typer.Option()] = Path("results/failures"),
     questions: Annotated[Path, typer.Option()] = Path("data/questions/questions.jsonl"),
 ) -> None:
-    """[Phase 12] E1 tables, main figure, and failure cases with event-clustered CIs."""
+    """[Phase 12/13] E1 or E2 tables and main figure with event-clustered CIs."""
+    if exp == "e2":
+        from optionverify.analysis import e2_report
+
+        scored, probe = e2_report.load_scored(run_dirs)
+        tables = e2_report.build_tables(scored, probe)
+        paths = e2_report.write_tables(tables, tables_dir)
+        paths += e2_report.main_figure(tables["summary"], figures_dir)
+        for p in paths:
+            typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
+        typer.echo(e2_report.follow_rates(tables["summary"]).round(3).to_string(index=False))
+        return
     if exp != "e1":
         _todo(f"analysis for {exp}")
     from optionverify.analysis import e1_report as report
