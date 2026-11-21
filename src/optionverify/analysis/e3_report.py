@@ -245,7 +245,7 @@ def risk_coverage_figure(curve: pd.DataFrame, out_dir: Path) -> list[Path]:
                 SYSTEM_LABEL[system].split(" ")[0],
                 (x, y),
                 textcoords="offset points",
-                xytext=(8, -4),
+                xytext=(7, 7),
                 fontsize=8,
                 color=ink,
             )
