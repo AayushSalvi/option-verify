@@ -164,7 +164,10 @@ def test_e3_tables_match_hand_counts(verified):
 
 def test_tables_report_coverage_and_pair_every_verifier_with_v0(verified):
     tables = build_tables(verified, B=100)
-    assert set(tables) == {"summary", "operating", "paired_vs_v0"}
+    assert set(tables) == {"summary", "by_model", "operating", "paired_vs_v0"}
+    by_model = tables["by_model"]
+    assert set(by_model.verifier) == {"v0", "v1", "v2"}
+    assert {"false_rejection_rate", "errors_removed_rate", "coverage"} <= set(by_model.metric)
     assert set(tables["operating"].verifier) == {"v0", "v1", "v2"}
     paired = tables["paired_vs_v0"]
     assert set(paired.verifier) == {"v1", "v2"} and set(paired.metric) == {
