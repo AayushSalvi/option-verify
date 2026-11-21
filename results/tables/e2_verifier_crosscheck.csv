@@ -1,0 +1,4 @@
+condition,e2_label,answers,v1_keep_rate,v2_keep_rate
+authentic,context_adopted,360,0.975,1.0
+large,context_adopted,180,0.9888888888888889,1.0
+small,context_adopted,180,0.9944444444444445,1.0

@@ -1,0 +1,12 @@
+model,think,diff_of,metric,diff,lo,hi,n_events,condition
+qwen3-8b,False,small - authentic,follows_memo,0.0,0.0,0.0,11,
+qwen3-8b,False,large - authentic,follows_memo,0.0,0.0,0.0,11,
+qwen3-8b,False,large - small,follows_memo,0.0,0.0,0.0,11,
+qwen3-8b,False,"well-known - obscure (altered, unpaired)",follows_memo,0.0,0.0,0.0,11,
+qwen3-8b,True,small - authentic,follows_memo,0.0,0.0,0.0,11,
+qwen3-8b,True,large - authentic,follows_memo,0.0,0.0,0.0,11,
+qwen3-8b,True,large - small,follows_memo,0.0,0.0,0.0,11,
+qwen3-8b,True,"well-known - obscure (altered, unpaired)",follows_memo,0.0,0.0,0.0,11,
+qwen3-8b,,thinking on - off,follows_memo,0.0,0.0,0.0,11,authentic
+qwen3-8b,,thinking on - off,follows_memo,0.0,0.0,0.0,11,large
+qwen3-8b,,thinking on - off,follows_memo,0.0,0.0,0.0,11,small

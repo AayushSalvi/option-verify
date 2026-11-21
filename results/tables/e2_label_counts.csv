@@ -1,0 +1,7 @@
+model,think,condition,context_adopted,prior_retained,abstain,other
+qwen3-8b,False,authentic,180,0,0,0
+qwen3-8b,False,large,90,0,0,0
+qwen3-8b,False,small,90,0,0,0
+qwen3-8b,True,authentic,180,0,0,0
+qwen3-8b,True,large,90,0,0,0
+qwen3-8b,True,small,90,0,0,0
