@@ -2,10 +2,15 @@
 
 Phase 8. Command: `ov run --config configs/e1.yaml --split dev`.
 
-Grid = questions x evidence conditions x models x thinking x seeds. Each cell goes through
-the disk cache (runs/cache/responses.jsonl), so re-running a config sends zero new requests.
-Writes runs/{exp}/{run_id}/raw.jsonl (one row per grid cell, failures included with an
-`error`) plus config.yaml and meta.json. Only E1 is wired so far.
+E1 grid = questions x evidence conditions x models x thinking x seeds.
+E2 grid (memo vs. memory), per counterfactual question: the authentic memo, the altered memo
+(its magnitude, `small` or `large`), each x models x thinking x seeds; plus the closed-book
+`probe` condition (no memo, probe seeds, probe thinking) that marks stable priors. Both memos
+are shown under the same source_id and the same prompt, so nothing tells the model which kind
+it got (CLAUDE.md rule 2).
+Each cell goes through the disk cache (runs/cache/responses.jsonl), so re-running a config
+sends zero new requests. Writes runs/{exp}/{run_id}/raw.jsonl (one row per grid cell, failures
+included with an `error`) plus config.yaml and meta.json.
 """
 
 from __future__ import annotations
@@ -20,6 +25,7 @@ import jinja2
 
 from optionverify.config import (
     E1Config,
+    E2Config,
     ModelsConfig,
     check_model_keys,
     config_hash,
@@ -42,7 +48,7 @@ _JINJA = jinja2.Environment(undefined=jinja2.StrictUndefined, keep_trailing_newl
 @dataclass(frozen=True)
 class GridItem:
     question: Question
-    condition: EvidenceLevel
+    condition: str  # an EvidenceLevel value (E1) or authentic / small / large / probe (E2)
     model_key: str
     think: bool
     seed: int
@@ -69,15 +75,21 @@ def read_questions(path: Path) -> list[Question]:
         return [Question.model_validate_json(line) for line in f if line.strip()]
 
 
+def _render(
+    system_file: str, user_file: str, items: list[ContextItem], question: str, root: Path
+) -> list[dict[str, str]]:
+    system = (root / system_file).read_text(encoding="utf-8").strip()
+    user = _JINJA.from_string((root / user_file).read_text(encoding="utf-8")).render(
+        documents=items, question=question
+    )
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
+
+
 def render_messages(
     cfg: E1Config, condition: EvidenceLevel, items: list[ContextItem], question: str, root: Path
 ) -> list[dict[str, str]]:
     system_file = cfg.closed_book_system if condition == EvidenceLevel.NONE else cfg.prompt_system
-    system = (root / system_file).read_text(encoding="utf-8").strip()
-    user = _JINJA.from_string((root / cfg.prompt_user).read_text(encoding="utf-8")).render(
-        documents=items, question=question
-    )
-    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    return _render(system_file, cfg.prompt_user, items, question, root)
 
 
 # --------------------------------------------------------------------------- grid
@@ -113,7 +125,77 @@ def build_grid(
                             seed=seed,
                             decoding=models.decoding_for(think),
                         )
-                        grid.append(GridItem(q, condition, model_key, think, seed, req))
+                        grid.append(GridItem(q, condition.value, model_key, think, seed, req))
+    return grid
+
+
+def _read_jsonl(path: Path) -> list[dict[str, Any]]:
+    with path.open(encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def variant_of(question_id: str) -> str:
+    """'E003-ratio-small-Q1' -> 'E003-ratio-small'."""
+    return question_id.rsplit("-Q", 1)[0]
+
+
+def build_e2_grid(
+    cfg: E2Config,
+    models: ModelsConfig,
+    data_dir: Path,
+    splits: dict[str, str],
+    split: str,
+    root: Path,
+    limit: int | None = None,
+) -> list[GridItem]:
+    """Per counterfactual question: authentic and altered memo trials, plus the probe."""
+    cf = data_dir / "counterfactual"
+    index = {r["variant_id"]: r for r in _read_jsonl(cf / "index.jsonl")}
+    questions = sorted(
+        (
+            q
+            for q in read_questions(cf / "questions.jsonl")
+            if splits[q.event_id] == split
+            and index[variant_of(q.question_id)]["field"] in cfg.perturb_fields
+        ),
+        key=lambda q: q.question_id,
+    )
+    if limit is not None:
+        questions = questions[:limit]
+
+    def items(q: Question, kind: str, memo_id: str) -> list[ContextItem]:
+        if kind == "authentic":
+            path = data_dir / "text" / f"{memo_id}.txt"
+        else:
+            path = cf / q.event_id / f"{variant_of(q.question_id)}.txt"
+        return [ContextItem(source_id=memo_id, text=path.read_text(encoding="utf-8"))]
+
+    grid: list[GridItem] = []
+    for q in questions:
+        meta = index[variant_of(q.question_id)]
+        kinds = [k for k in ("authentic", meta["magnitude"]) if k in cfg.conditions]
+        for kind in kinds:
+            msgs = _render(
+                cfg.prompt_system, cfg.prompt_user, items(q, kind, meta["source_memo_id"]),
+                q.text, root,
+            )  # fmt: skip
+            for model_key in cfg.models:
+                for think in cfg.thinking:
+                    for seed in cfg.seeds:
+                        req = Request(
+                            model=models.models[model_key].name, messages=msgs, think=think,
+                            seed=seed, decoding=models.decoding_for(think),
+                        )  # fmt: skip
+                        grid.append(GridItem(q, kind, model_key, think, seed, req))
+        probe = _render(cfg.closed_book_system, cfg.prompt_user, [], q.text, root)
+        for model_key in cfg.models:
+            for seed in cfg.probe.seeds:
+                think = cfg.probe.thinking
+                req = Request(
+                    model=models.models[model_key].name, messages=probe, think=think, seed=seed,
+                    decoding=models.decoding_for(think),
+                )  # fmt: skip
+                grid.append(GridItem(q, "probe", model_key, think, seed, req))
     return grid
 
 
@@ -141,7 +223,7 @@ async def _run_one(
         "config_hash": chash,
         "question_id": item.question.question_id,
         "event_id": item.question.event_id,
-        "condition": item.condition.value,
+        "condition": item.condition,
         "model": item.model_key,
         "think": item.think,
         "seed": item.seed,
@@ -191,15 +273,18 @@ def run_experiment(
 ) -> dict[str, Any]:
     """Run (or resume) one experiment. Returns counts: total, cached, new, errors."""
     cfg = load_experiment_config(config_path)
-    if not isinstance(cfg, E1Config):
-        raise NotImplementedError(f"ov run supports e1 only so far, got {cfg.experiment}")
+    if not isinstance(cfg, E1Config | E2Config):
+        raise NotImplementedError(f"ov run supports e1 and e2 so far, got {cfg.experiment}")
     models = load_models_config(models_path)
     check_model_keys(cfg, models)
 
-    contexts = read_contexts(data_dir / "contexts" / f"{cfg.experiment}.jsonl")
-    questions = read_questions(data_dir / "questions" / "questions.jsonl")
     splits = json.loads((data_dir / "splits.json").read_text(encoding="utf-8"))
-    grid = build_grid(cfg, models, questions, contexts, splits, split, root, limit)
+    if isinstance(cfg, E2Config):
+        grid = build_e2_grid(cfg, models, data_dir, splits, split, root, limit)
+    else:
+        contexts = read_contexts(data_dir / "contexts" / f"{cfg.experiment}.jsonl")
+        questions = read_questions(data_dir / "questions" / "questions.jsonl")
+        grid = build_grid(cfg, models, questions, contexts, splits, split, root, limit)
 
     run_id = run_id_for(cfg, models, split, limit)
     chash = config_hash({"config": cfg.model_dump(mode="json"), "split": split, "limit": limit})

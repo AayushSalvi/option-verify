@@ -488,14 +488,57 @@ def verify(
 def e3_report(
     run_dir: RunOpt,
     out_dir: Annotated[Path, typer.Option()] = Path("results/tables"),
+    figures_dir: Annotated[Path, typer.Option()] = Path("results/figures"),
+    config: Annotated[Path, typer.Option(help="E3 config.")] = Path("configs/e3.yaml"),
+    curve: Annotated[
+        bool, typer.Option(help="Also sweep V1 thresholds and draw the figure.")
+    ] = True,
 ) -> None:
     """[Phase 14] E3 tables with event-clustered CIs (run `ov verify` and `ov score` first)."""
     from optionverify.analysis import e3_report as report
 
-    tables = report.build_tables(report.load_verified(run_dir))
+    verified = report.load_verified(run_dir)
+    tables = report.build_tables(verified)
+    if curve:
+        cfg = config_mod.load_experiment_config(config)
+        tables["curve"] = report.build_curve(
+            run_dir, verified, operating_threshold=float(cfg.quote_match_threshold)
+        )
     for p in report.write_tables(tables, out_dir):
         typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
+    if curve:
+        for p in report.risk_coverage_figure(tables["curve"], figures_dir):
+            typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
     typer.echo(tables["operating"].round(3).to_string(index=False))
+
+
+@app.command("e2-report")
+def e2_report(
+    run_dir: RunOpt,
+    tables_dir: Annotated[Path, typer.Option()] = Path("results/tables"),
+    figures_dir: Annotated[Path, typer.Option()] = Path("results/figures"),
+    failures_dir: Annotated[Path, typer.Option()] = Path("results/failures"),
+) -> None:
+    """[Phase 13] E2 labels (memo vs. memory), tables with CIs, figure, failure cases, and
+    the V1/V2 cross-check on altered-memo answers."""
+    from optionverify.analysis import e2_report as report
+
+    tables, paths = report.report(
+        run_dir, tables_dir=tables_dir, figures_dir=figures_dir, failures_dir=failures_dir
+    )
+    for p in paths:
+        typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
+    s = tables["summary"]
+    s = s[(s["events"] == "all") & s["metric"].isin(["follows_memo", "prior_retained", "abstain"])]
+    s = s.assign(value=s.apply(lambda r: f"{r.point:.2f} [{r.lo:.2f}, {r.hi:.2f}]", axis=1))
+    typer.echo(
+        s.pivot_table(index=["model", "think", "condition"], columns="metric", values="value",
+                      aggfunc="first").to_string()
+    )  # fmt: skip
+    typer.echo("\nprobe (closed-book priors):")
+    typer.echo(tables["probe"].round(2).to_string(index=False))
+    typer.echo("\nverifier cross-check on these answers:")
+    typer.echo(tables["verifier_crosscheck"].round(2).to_string(index=False))
 
 
 @app.command()
