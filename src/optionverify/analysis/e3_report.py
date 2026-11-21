@@ -5,6 +5,7 @@
 Tables (results/tables/e3_*.csv):
   summary         coverage, selective risk, errors removed/kept, false rejection per
                   (model, think, condition, verifier)
+  by_model        the same metrics per (model, verifier), pooled over thinking and condition
   operating       (coverage, selective risk) per verifier: the risk-coverage points
   paired_vs_v0    each verifier minus V0 on coverage and selective risk, same events resampled
   curve           (coverage, selective risk) per model for V0, V2 and V1 at each quote-match
@@ -74,8 +75,17 @@ def build_tables(
                 {"verifier": v, "vs": "v0", "metric": metric, "diff": est.point,
                  "lo": est.lo, "hi": est.hi}
             )  # fmt: skip
+    by_model = []
+    for (model, ver), g in verified.groupby(["model", "verifier"], sort=True):
+        for name, metric in SUMMARY_METRICS.items():
+            est = bootstrap_ci(g, metric, B=B, seed=seed)
+            by_model.append(
+                {"model": model, "verifier": ver, "metric": name, "point": est.point,
+                 "lo": est.lo, "hi": est.hi, "n_events": est.n_events, "n_rows": est.n_rows}
+            )  # fmt: skip
     return {
         "summary": pd.DataFrame(summary),
+        "by_model": pd.DataFrame(by_model),
         "operating": operating,
         "paired_vs_v0": pd.DataFrame(paired),
     }
