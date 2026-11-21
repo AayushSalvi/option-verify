@@ -137,6 +137,7 @@ def test_tables_figure_failures_and_crosscheck(run_dir, tmp_path):
     assert all(p.exists() for p in main_figure(s, tmp_path / "fig", "qwen3-8b"))
     md = failure_cases(trials, tmp_path / "e2.md").read_text(encoding="utf-8")
     assert "E003-ratio-small" in md and "`2-for-1` -> `3-for-1`" in md
+    assert "## Followed a large edit" in md
     cross = verifier_crosscheck(trials, DATA, 90.0).set_index(["condition", "e2_label"])
     # V2 reads the altered memo, so it keeps the answer that matches the edit
     assert cross.loc[("small", "context_adopted"), "v2_keep_rate"] == 1.0

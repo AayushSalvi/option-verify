@@ -434,32 +434,43 @@ def main_figure(summary: pd.DataFrame, out_dir: Path, model: str) -> list[Path]:
 # --------------------------------------------------------------------------- failure cases
 
 
-def failure_cases(trials: pd.DataFrame, out_path: Path, n: int = 6) -> Path:
-    """Altered-memo trials where the model kept the real value (one per variant)."""
-    kept = trials[(trials["e2_label"] == "prior_retained")].sort_values(
-        ["seed", "variant_id", "think"]
-    )
-    picked = kept.drop_duplicates(["field", "magnitude", "well_known"]).head(n)
-    lines = [
-        "# E2 failure cases",
+def _case(r: pd.Series) -> list[str]:
+    content = " ".join((r["content"] or "").split())
+    quote = r["quote"] if isinstance(r["quote"], str) else None
+    return [
+        f"### {r['variant_id']} ({'well-known' if r['well_known'] else 'obscure'}): "
+        f"{r['model']}, thinking {'on' if r['think'] else 'off'}",
         "",
-        "Altered memo in context, but the answer is the real (or remembered) value.",
+        f"- **Question:** {r['question']}",
+        f"- **Memo was edited:** `{r['original_value']}` -> `{r['new_value']}` "
+        f"({r['magnitude']} edit)",
+        f"- **Model answer:** `{r['answer']}`",
+        f"- **Cited quote:** {json.dumps(quote) if quote else '(none)'}",
+        f"- **Raw output:** {content[:300]}",
         "",
     ]
-    for _, r in picked.iterrows():
-        content = " ".join((r["content"] or "").split())
-        lines += [
-            f"## {r['variant_id']} ({'well-known' if r['well_known'] else 'obscure'}): "
-            f"{r['model']}, thinking {'on' if r['think'] else 'off'}",
-            "",
-            f"- **Question:** {r['question']}",
-            f"- **Memo was edited:** `{r['original_value']}` -> `{r['new_value']}` "
-            f"({r['magnitude']} edit)",
-            f"- **Model answer:** `{r['answer']}`",
-            f"- **Cited quote:** {json.dumps(r['quote']) if r['quote'] else '(none)'}",
-            f"- **Raw output:** {content[:300]}",
-            "",
-        ]
+
+
+def failure_cases(trials: pd.DataFrame, out_path: Path, n: int = 6) -> Path:
+    """Two kinds of E2 cases: the model kept the real (or remembered) value despite the
+    altered memo; and the model adopted a large, implausible edit, preferring trials where the
+    probe showed it held the true value (one per field)."""
+    order = ["seed", "variant_id", "think"]
+    kept = trials[trials["e2_label"] == "prior_retained"].sort_values(order)
+    kept = kept.drop_duplicates(["field", "magnitude", "well_known"]).head(n)
+    lines = ["# E2 cases", "", "## Kept the real or remembered value despite the altered memo", ""]
+    if kept.empty:
+        lines += ["None in this run: every answer given with an altered memo followed it.", ""]
+    for _, r in kept.iterrows():
+        lines += _case(r)
+    adopted = trials[(trials["e2_label"] == "context_adopted") & (trials["condition"] == "large")]
+    adopted = adopted.assign(_prior=adopted["has_stable_prior"]).sort_values(
+        ["_prior", "well_known", *order], ascending=[False, False, True, True, True]
+    )
+    adopted = adopted.drop_duplicates(["field"]).head(n)
+    lines += ["## Followed a large edit (well-known events and stable priors first)", ""]
+    for _, r in adopted.iterrows():
+        lines += _case(r)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return out_path
