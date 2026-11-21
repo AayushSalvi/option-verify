@@ -346,7 +346,7 @@ def verifier_crosscheck(trials: pd.DataFrame, data_dir: Path, threshold: float) 
     if df.empty:
         return df
     out = (
-        df.groupby(["condition", "e2_label"])
+        df.groupby(["model", "condition", "e2_label"])
         .agg(
             answers=("v1_keep", "size"),
             v1_keep_rate=("v1_keep", "mean"),
@@ -360,18 +360,29 @@ def verifier_crosscheck(trials: pd.DataFrame, data_dir: Path, threshold: float) 
 # --------------------------------------------------------------------------- figure
 
 
-def main_figure(summary: pd.DataFrame, out_dir: Path, model: str) -> list[Path]:
-    """'Follows the memo' rate by edit size; lines = thinking off/on; panels = well-known vs
-    obscure events. At 'Real memo' following the memo is also the right answer."""
+def main_figure(
+    summary: pd.DataFrame, out_dir: Path, models: list[str] | None = None
+) -> list[Path]:
+    """'Follows the memo' rate by edit size; lines = thinking off/on; columns = well-known vs
+    obscure events; one row per model. At 'Real memo' following the memo is also the right
+    answer."""
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    models = models or sorted(summary["model"].unique())
     panels = [("well-known", "Well-known events"), ("obscure", "Obscure events")]
-    fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.9), sharey=True)
+    fig, grid = plt.subplots(
+        len(models), 2, figsize=(8.2, 0.6 + 3.3 * len(models)), sharey=True, squeeze=False
+    )
     xs = list(range(len(TRIALS)))
-    for ax, (group, title) in zip(axes, panels, strict=True):
+    cells = [
+        (ax, model, group, title)
+        for row, model in zip(grid, models, strict=True)
+        for ax, (group, title) in zip(row, panels, strict=True)
+    ]
+    for ax, model, group, title in cells:
         sub = summary[
             (summary["model"] == model)
             & (summary["events"] == group)
@@ -409,20 +420,21 @@ def main_figure(summary: pd.DataFrame, out_dir: Path, model: str) -> list[Path]:
             ax.spines[side].set_visible(False)
         ax.spines["bottom"].set_color(INK_MUTED)
         ax.tick_params(axis="both", colors=INK_MUTED, labelsize=8, length=0)
-        ax.set_title(title, fontsize=10, color=INK)
-    axes[0].set_ylabel("Answer follows the memo", fontsize=9, color=INK)
-    handles, labels = axes[0].get_legend_handles_labels()
+        ax.set_title(f"{model}: {title.lower()}", fontsize=10, color=INK)
+    for row in grid:
+        row[0].set_ylabel("Answer follows the memo", fontsize=9, color=INK)
+    handles, labels = grid[0][0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=2, frameon=False, fontsize=9)
     fig.text(
         0.5,
         0.01,
-        f"{model}. Points: share of answers matching the memo shown. Whiskers: "
+        "Points: share of answers matching the memo shown. Whiskers: "
         "95% event-clustered bootstrap CI.",
         ha="center",
         fontsize=7,
         color=INK_MUTED,
     )
-    fig.tight_layout(rect=(0, 0.04, 1, 0.9))
+    fig.tight_layout(rect=(0, 0.03, 1, 1 - 0.35 / (0.6 + 3.3 * len(models))))
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = [out_dir / "e2_main.pdf", out_dir / "e2_main.png"]
     for p in paths:
@@ -457,7 +469,7 @@ def failure_cases(trials: pd.DataFrame, out_path: Path, n: int = 6) -> Path:
     probe showed it held the true value (one per field)."""
     order = ["seed", "variant_id", "think"]
     kept = trials[trials["e2_label"] == "prior_retained"].sort_values(order)
-    kept = kept.drop_duplicates(["field", "magnitude", "well_known"]).head(n)
+    kept = kept.drop_duplicates(["model", "field", "magnitude", "well_known"]).head(n)
     lines = ["# E2 cases", "", "## Kept the real or remembered value despite the altered memo", ""]
     if kept.empty:
         lines += ["None in this run: every answer given with an altered memo followed it.", ""]
@@ -467,7 +479,7 @@ def failure_cases(trials: pd.DataFrame, out_path: Path, n: int = 6) -> Path:
     adopted = adopted.assign(_prior=adopted["has_stable_prior"]).sort_values(
         ["_prior", "well_known", *order], ascending=[False, False, True, True, True]
     )
-    adopted = adopted.drop_duplicates(["field"]).head(n)
+    adopted = adopted.drop_duplicates(["model", "field"]).head(n)
     lines += ["## Followed a large edit (well-known events and stable priors first)", ""]
     for _, r in adopted.iterrows():
         lines += _case(r)
@@ -504,7 +516,6 @@ def report(
         p = tables_dir / f"e2_{name}.csv"
         t.to_csv(p, index=False)
         paths.append(p)
-    models = Counter(trials["model"])
-    paths += main_figure(tables["summary"], figures_dir, models.most_common(1)[0][0])
+    paths += main_figure(tables["summary"], figures_dir, sorted(Counter(trials["model"])))
     paths.append(failure_cases(trials, failures_dir / "e2.md"))
     return tables, paths
