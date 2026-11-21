@@ -79,3 +79,7 @@ No frozen file has changed. Added after the tag, outside the frozen paths:
   output existed, then piloted on the 4 dev E2 events before the test run.
 - 2026-11-20: E3 risk-coverage curve (`analysis/e3_report.py`): V1 re-run on cached E1
   answers at several quote-match thresholds. The operating threshold stays 90 (configs/e3.yaml).
+- 2026-11-21: E2 extended to Qwen3-32B with `configs/e2_32b.yaml` (a copy of the frozen
+  `configs/e2.yaml` with the model changed; same prompts, parser and labels), after its own dev
+  trial; `configs/e2_both.yaml` rebuilds the combined run from the cache. E2 report handles
+  several models; E3 report adds a per-model table. No frozen file changed.
