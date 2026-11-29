@@ -161,10 +161,19 @@ uv sync --extra mcp       # add --extra agent / --extra v3 too if you use those 
 claude mcp add optionverify -- uv run --directory /path/to/option-verify ov mcp-serve
 ```
 
-Exposes the memo corpus (`list_memos`, `search_memos`, `read_memo`), the exact calculator
-(`adjusted_strike`, `adjusted_contracts`, `position_shares`) and the checkers (`check_answer`: V2
-and V1 against the cited memo) to any MCP client, e.g. Claude Code or Claude Desktop. All tools
-are read-only and reuse the experiment code. Not part of any experiment.
+Exposes to any MCP client (Claude Code, Claude Desktop), all read-only and reusing the
+experiment code; not part of any experiment:
+- `list_memos`, `search_memos`, `read_memo`: the memo corpus
+- `adjust_position(memo_id, contracts, strike)`: new contracts, strike and shares with the ratio,
+  strike rule and deliverable read from the memo by V2's extractor, never supplied by the model;
+  UNKNOWN with a note when the memo does not state a term cleanly
+- `check_answer(term, answer, source_id, quote?)`: V2 on one named term; V1 only with a quote
+- `adjusted_strike(strike, divisor | reduction)`, `adjusted_contracts`, `position_shares`: the bare
+  calculator
+
+v1.1 came from a live session: the model fed the calculator a contract ratio of 1 for NVDA's
+10-for-1 split (memo: 10), and `check_answer` misfired because it guessed the term from the
+question. `adjust_position` and the named `term` remove both failure modes.
 
 ## 6. Agent extension (optional)
 
