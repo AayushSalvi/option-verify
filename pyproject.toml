@@ -27,6 +27,10 @@ ov = "optionverify.cli:app"
 agent = [
     "langgraph>=1.2.22",
 ]
+v3 = [
+    "torch>=2.2",
+    "transformers>=4.40",
+]
 
 [dependency-groups]
 dev = [

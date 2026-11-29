@@ -1,0 +1,11 @@
+# Optional extra (EXPERIMENTS.md): ~300 FaithEval items (150 counterfactual + 150 unanswerable,
+# `ov faitheval-fetch`) through the E1 harness: same prompts and decoding as configs/e1.yaml,
+# 8B, thinking off and on. FaithEval has no dev/test split of ours; run it with --split test.
+experiment: faitheval
+split: test
+models: [qwen3-8b]
+thinking: [false, true]
+seeds: [0]
+prompt_system: prompts/answer_system.txt
+prompt_user: prompts/answer_user.j2
+concurrency: 32

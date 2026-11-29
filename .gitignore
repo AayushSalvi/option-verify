@@ -17,3 +17,7 @@ dist/
 # Experiment runs (raw generations, caches, scored outputs)
 runs/
 !results/figures/*.pdf
+
+# FaithEval subset (`ov faitheval-fetch`): the datasets declare no license, so it is fetched on
+# the machine that runs it, not redistributed here. meta.json pins the dataset revisions.
+data/faitheval/

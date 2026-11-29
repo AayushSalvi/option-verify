@@ -18,6 +18,9 @@ E4 grid (prompt wording) = questions x prompts x models x thinking x seeds, each
 documents as the E1 evidence level in the config (the frozen data/contexts/e1.jsonl). Only the
 system prompt differs between prompts. The row's `condition` is the prompt name, and the rows
 carry `context_source_ids` so `ov score` can rebuild the documents without an e4 contexts file.
+FaithEval grid (optional extra) = data/faitheval/items.jsonl x models x thinking x seeds, each item
+with its own context as the one document and the E1 prompts. The split is not used (FaithEval
+items are not ours); `event_id` is the item id, so each item is its own bootstrap cluster.
 """
 
 from __future__ import annotations
@@ -34,6 +37,7 @@ from optionverify.config import (
     E1Config,
     E2Config,
     E4Config,
+    FaithEvalConfig,
     ModelsConfig,
     check_model_keys,
     config_hash,
@@ -56,8 +60,17 @@ _JINJA = jinja2.Environment(undefined=jinja2.StrictUndefined, keep_trailing_newl
 
 
 @dataclass(frozen=True)
+class ExternalQuestion:
+    """A question that is not one of ours (FaithEval): just the fields a grid row needs."""
+
+    question_id: str
+    event_id: str
+    text: str
+
+
+@dataclass(frozen=True)
 class GridItem:
-    question: Question
+    question: Question | ExternalQuestion
     condition: str  # EvidenceLevel value (E1), authentic/small/large/probe (E2), prompt (E4)
     model_key: str
     think: bool
@@ -261,8 +274,39 @@ def build_e4_grid(
     return grid
 
 
+FAITHEVAL_SOURCE_ID = "1"  # each item has exactly one document
+
+
+def build_faitheval_grid(
+    cfg: FaithEvalConfig,
+    models: ModelsConfig,
+    data_dir: Path,
+    root: Path,
+    limit: int | None = None,
+) -> list[GridItem]:
+    items = _read_jsonl(data_dir / "faitheval" / "items.jsonl")
+    items = sorted(items, key=lambda r: r["item_id"])[:limit]
+    grid: list[GridItem] = []
+    for it in items:
+        q = ExternalQuestion(it["item_id"], it["item_id"], it["question"])
+        docs = [ContextItem(source_id=FAITHEVAL_SOURCE_ID, text=it["context"])]
+        msgs = _render(cfg.prompt_system, cfg.prompt_user, docs, q.text, root)
+        for model_key in cfg.models:
+            for think in cfg.thinking:
+                for seed in cfg.seeds:
+                    req = Request(
+                        model=models.models[model_key].name, messages=msgs, think=think,
+                        seed=seed, decoding=models.decoding_for(think),
+                    )  # fmt: skip
+                    grid.append(GridItem(q, it["set"], model_key, think, seed, req))
+    return grid
+
+
 def run_id_for(
-    cfg: E1Config | E2Config | E4Config, models: ModelsConfig, split: str, limit: int | None
+    cfg: E1Config | E2Config | E4Config | FaithEvalConfig,
+    models: ModelsConfig,
+    split: str,
+    limit: int | None,
 ) -> str:
     """Deterministic: the same (config, split, decoding, limit) always lands in the same folder.
     Endpoint URLs are excluded, so moving the server doesn't change the id."""
@@ -339,13 +383,15 @@ def run_experiment(
 ) -> dict[str, Any]:
     """Run (or resume) one experiment. Returns counts: total, cached, new, errors."""
     cfg = load_experiment_config(config_path)
-    if not isinstance(cfg, E1Config | E2Config | E4Config):
-        raise NotImplementedError(f"ov run supports e1, e2 and e4, got {cfg.experiment}")
+    if not isinstance(cfg, E1Config | E2Config | E4Config | FaithEvalConfig):
+        raise NotImplementedError(f"ov run supports e1, e2, e4, faitheval; got {cfg.experiment}")
     models = load_models_config(models_path)
     check_model_keys(cfg, models)
 
     splits = json.loads((data_dir / "splits.json").read_text(encoding="utf-8"))
-    if isinstance(cfg, E2Config):
+    if isinstance(cfg, FaithEvalConfig):
+        grid = build_faitheval_grid(cfg, models, data_dir, root, limit)
+    elif isinstance(cfg, E2Config):
         grid = build_e2_grid(cfg, models, data_dir, splits, split, root, limit)
     else:
         contexts = read_contexts(data_dir / "contexts" / "e1.jsonl")  # E4 reuses E1's documents

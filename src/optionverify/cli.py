@@ -28,7 +28,7 @@ app = typer.Typer(
     add_completion=False,
 )
 
-ExpOpt = Annotated[str, typer.Option("--exp", help="Experiment id: e1, e2, e3, or e4.")]
+ExpOpt = Annotated[str, typer.Option("--exp", help="Experiment id: e1, e2, e3, e4, or faitheval.")]
 RunOpt = Annotated[Path, typer.Option("--run", help="Run folder, e.g. runs/e1/<run_id>.")]
 EventArg = Annotated[str, typer.Argument(help="Event id, e.g. E007.")]
 
@@ -460,7 +460,12 @@ def score(
     data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
 ) -> None:
     """[Phase 9] Parse and score a run -> scored.parquet."""
-    out = score_mod.score_run(run_dir, data_dir)
+    if run_dir.parent.name == "faitheval":
+        from optionverify.faitheval import score as faitheval_score
+
+        out = faitheval_score.score_run(run_dir, data_dir)
+    else:
+        out = score_mod.score_run(run_dir, data_dir)
     typer.secho(f"score OK -> {out}", fg=typer.colors.GREEN)
 
 
@@ -509,6 +514,73 @@ def e3_report(
     if curve:
         for p in report.risk_coverage_figure(tables["curve"], figures_dir):
             typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
+    typer.echo(tables["operating"].round(3).to_string(index=False))
+
+
+@app.command("faitheval-fetch")
+def faitheval_fetch(
+    out_dir: Annotated[Path, typer.Option()] = Path("data/faitheval"),
+    n_per_set: Annotated[int, typer.Option(help="Items per set (2 sets).")] = 150,
+    seed: Annotated[int, typer.Option()] = 0,
+) -> None:
+    """[Optional] Sample FaithEval counterfactual + unanswerable items -> data/faitheval/."""
+    from optionverify.faitheval import data as fe_data
+
+    result = fe_data.make_subset(out_dir, n_per_set=n_per_set, seed=seed)
+    typer.secho(f"faitheval-fetch OK: {result['items']} items -> {result['path']}",
+                fg=typer.colors.GREEN)  # fmt: skip
+
+
+@app.command("v3-score")
+def v3_score(
+    run_dir: RunOpt,
+    model: Annotated[str, typer.Option(help="MiniCheck checkpoint.")] = (
+        "lytang/MiniCheck-RoBERTa-Large"
+    ),
+    device: Annotated[str | None, typer.Option(help="cuda / cpu (default: cuda if any).")] = None,
+    data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
+) -> None:
+    """[E3, optional] MiniCheck support scores for cached E1 answers -> v3_scores.parquet.
+    Needs `uv sync --extra v3`. Reads no labels."""
+    from optionverify.v3 import minicheck
+
+    scorer = minicheck.HFMiniCheck(model, device=device)
+    ok, bad = minicheck.self_check(scorer)
+    typer.echo(f"self-check: supported {ok:.3f} > contradicted {bad:.3f}")
+    out = minicheck.score_run(run_dir, scorer, data_dir=data_dir)
+    typer.secho(f"v3-score OK -> {out}", fg=typer.colors.GREEN)
+
+
+@app.command("v3-calibrate")
+def v3_calibrate(
+    run_dir: RunOpt,
+    out: Annotated[Path, typer.Option()] = Path("results/v3_threshold.json"),
+) -> None:
+    """[E3, optional] Pick the V3 threshold on a scored dev run (after v3-score, ov score)."""
+    from optionverify.analysis import v3_report
+
+    result = v3_report.calibrate(run_dir)
+    v3_report.write_threshold(result, out)
+    typer.secho(f"V3 threshold {result['threshold']} (dev, n_hallucinated="
+                f"{result['n_hallucinated']}, n_correct={result['n_correct']}) -> {out}",
+                fg=typer.colors.GREEN)  # fmt: skip
+
+
+@app.command("v3-report")
+def v3_report_cmd(
+    run_dir: RunOpt,
+    threshold_file: Annotated[Path, typer.Option()] = Path("results/v3_threshold.json"),
+    tables_dir: Annotated[Path, typer.Option()] = Path("results/tables"),
+    figures_dir: Annotated[Path, typer.Option()] = Path("results/figures"),
+) -> None:
+    """[E3, optional] V3 next to V0/V1/V2 on a test run (after ov verify, ov score, v3-score)."""
+    from optionverify.analysis import v3_report
+
+    tables = v3_report.build(run_dir, v3_report.read_threshold(threshold_file))
+    paths = v3_report.write_tables(tables, tables_dir)
+    paths += v3_report.figure(tables["curve"], figures_dir)
+    for p in paths:
+        typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
     typer.echo(tables["operating"].round(3).to_string(index=False))
 
 
@@ -582,6 +654,17 @@ def analyze(
 ) -> None:
     """[Phase 12/15] E1 or E4 tables, main figure, and failure cases with event-clustered CIs.
     (E2 and E3 have their own commands: e2-report, e3-report.)"""
+    if exp == "faitheval":
+        import pandas as pd
+
+        from optionverify.faitheval import report as fe_report
+
+        df = pd.concat([pd.read_parquet(d / "scored.parquet") for d in run_dirs])
+        tables = fe_report.build_tables(df)
+        for p in fe_report.write_tables(tables, tables_dir):
+            typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
+        typer.echo(tables["summary"].round(3).to_string(index=False))
+        return
     if exp == "e4":
         from optionverify.analysis import e4_report
 

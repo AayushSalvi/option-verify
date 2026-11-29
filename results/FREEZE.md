@@ -94,3 +94,12 @@ No frozen file has changed. Added after the tag, outside the frozen paths:
   same prompts and decoding). `inference/run.py` retrieves the top 5 over all memos from the
   question text; rows carry `context_source_ids` for the frozen scorer. `analysis/bm25_report.py`
   (`ov bm25-report`). E1 grid, contexts and run ids are unchanged. No frozen file changed.
+- 2026-11-28: V3 MiniCheck (optional E3 checker), before any MiniCheck score existed. Lives in
+  `src/optionverify/v3/` because `verify/` (with its `minicheck.py` stub) is frozen; added to the
+  gold-leak test. `configs/e3.yaml` is unchanged: V3 is applied by `ov v3-report` on top of the
+  V0-V2 verdicts. Threshold rule fixed up front: maximize errors removed minus false rejections
+  on dev, ties to 0.5. New optional extra `v3` (torch, transformers). No frozen file changed.
+- 2026-11-28: FaithEval subset (optional extra): `configs/faitheval.yaml` (E1 prompts and
+  decoding, 8B), `FaithEvalConfig`, grid in `inference/run.py` (reads only the items file),
+  `faitheval/` (fetch, score, tables), `ov faitheval-fetch`, and `ov score` / `ov analyze`
+  dispatch. The frozen parser is reused with no field. No frozen file changed.

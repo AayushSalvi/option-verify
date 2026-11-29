@@ -74,6 +74,22 @@ uv run ov verify --run runs/e1/<run_id>             # V0/V1/V2 verdicts -> verdi
 uv run ov e3-report --run runs/e1/<run_id>          # results/tables/e3_*.csv + e3_risk_coverage figure
 ```
 
+## 5a. V3 MiniCheck (optional E3 checker; GPU helps, CPU works)
+
+```bash
+uv sync --extra v3                                         # torch + transformers
+uv run ov v3-score --run runs/e1/<E1 dev run_id>           # self-check, then v3_scores.parquet
+uv run ov v3-calibrate --run runs/e1/<E1 dev run_id>       # results/v3_threshold.json (dev only)
+uv run ov v3-score --run runs/e1/<E1 test run_id>
+uv run ov v3-report --run runs/e1/<E1 test run_id>         # results/tables/e3_v3_*.csv + figure
+```
+
+Re-checks the saved E1 answers (correct, correct+4); nothing is regenerated. Claim = question +
+answer, document = the cited memo, `lytang/MiniCheck-RoBERTa-Large`. The threshold maximizes
+errors removed minus false rejections on dev (rule fixed in `analysis/v3_report.py`), and
+`v3-report` refuses a threshold that was not calibrated on a dev run. `ov verify` and `ov score`
+must already have run on the test run (they have, for E3).
+
 ## 5b. E2: memo vs. memory (GPU server)
 
 ```bash
@@ -113,6 +129,20 @@ differs. A prompt pair counts as compared at matched coverage only when the whol
 coverage difference lies within +/-5 points (`MATCH_MARGIN` in `analysis/e4_report.py`); the
 `verdict` column of `e4_paired.csv` says so. Lower risk at lower coverage is not a win.
 
+## 5d. FaithEval subset (optional; GPU server, 8B)
+
+```bash
+uv run ov faitheval-fetch                                   # data/faitheval/ (needs internet; ~20 s)
+uv run ov run --config configs/faitheval.yaml --split test  # 600 requests (300 items x 2 thinking)
+uv run ov score --run runs/faitheval/<run_id>
+uv run ov analyze --exp faitheval --run runs/faitheval/<run_id>   # results/tables/faitheval_*.csv
+```
+
+150 counterfactual (multiple choice; the context argues for an answer that contradicts common
+knowledge) + 150 unanswerable items, sampled with seed 0, through the E1 prompts. The answer key
+goes to `data/faitheval/answers.jsonl`, which only `faitheval/score.py` reads. Not committed:
+the datasets declare no license. `meta.json` pins the dataset revisions.
+
 ## 6. Agent extension (optional)
 
 ```bash
@@ -127,7 +157,6 @@ uv run ov agent-report --agent runs/agent/<run_id> --baseline runs/e1/<e1_run_id
 
 | Piece | State |
 |---|---|
-| V3 MiniCheck | Optional, not started. |
 
 ## Troubleshooting
 

@@ -145,8 +145,17 @@ class E4Config(_GenerationBase):
     prompt_user: str
 
 
+class FaithEvalConfig(_GenerationBase):
+    """Optional: a FaithEval subset through the E1 harness (data/faitheval/items.jsonl)."""
+
+    experiment: Literal["faitheval"]
+    prompt_system: str
+    prompt_user: str
+
+
 ExperimentConfig = Annotated[
-    E1Config | E2Config | E3Config | E4Config, Field(discriminator="experiment")
+    E1Config | E2Config | E3Config | E4Config | FaithEvalConfig,
+    Field(discriminator="experiment"),
 ]
 _experiment_adapter: TypeAdapter[ExperimentConfig] = TypeAdapter(ExperimentConfig)
 
@@ -161,7 +170,9 @@ def load_yaml(path: str | Path) -> dict[str, Any]:
     return data
 
 
-def load_experiment_config(path: str | Path) -> E1Config | E2Config | E3Config | E4Config:
+def load_experiment_config(
+    path: str | Path,
+) -> E1Config | E2Config | E3Config | E4Config | FaithEvalConfig:
     """Load configs/e*.yaml; the `experiment` key picks the config type."""
     return _experiment_adapter.validate_python(load_yaml(path))
 
