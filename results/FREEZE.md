@@ -111,5 +111,8 @@ No frozen file has changed. Added after the tag, outside the frozen paths:
   `ov agent-verify` apply V0/V1/V2 afterwards to a v0 run; `agent-report` compares agent+v0/v1/v2
   with single pass under the E4 matched-coverage rule and writes `results/failures/agent.md`.
   The frozen `prompts/agent_system.txt` is unchanged. No frozen file changed.
+- 2026-11-28: MCP server (`mcpserver/`, `ov mcp-serve`, optional extra `mcp`): read-only tools
+  over the corpus, calculator and checkers; in the gold-leak test. Not part of any experiment.
+  No frozen file changed.
 - 2026-11-28: `ov ask` demo (`ask.py`) and `scripts/reproduce_results.sh` (Phase 16). Neither
   changes how any result is produced. No frozen file changed.

@@ -31,6 +31,9 @@ v3 = [
     "torch>=2.2",
     "transformers>=4.40",
 ]
+mcp = [
+    "mcp>=2.3",
+]
 
 [dependency-groups]
 dev = [

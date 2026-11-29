@@ -154,6 +154,18 @@ bash scripts/reproduce_results.sh    # rebuild every committed table/figure from
 withholds it. `reproduce_results.sh` takes run ids from env vars (`E1_RUN`, `E2_RUN`, `E4_RUN`,
 `BM25_RUN`, `FAITHEVAL_RUN`, `V3=1`) and skips any run that is not there.
 
+## 5f. MCP server (optional demo; no GPU)
+
+```bash
+uv sync --extra mcp       # add --extra agent / --extra v3 too if you use those (uv sync keeps only listed extras)
+claude mcp add optionverify -- uv run --directory /path/to/option-verify ov mcp-serve
+```
+
+Exposes the memo corpus (`list_memos`, `search_memos`, `read_memo`), the exact calculator
+(`adjusted_strike`, `adjusted_contracts`, `position_shares`) and the checkers (`check_answer`: V2
+and V1 against the cited memo) to any MCP client, e.g. Claude Code or Claude Desktop. All tools
+are read-only and reuse the experiment code. Not part of any experiment.
+
 ## 6. Agent extension (optional)
 
 Needs `uv sync --extra agent` and the server started by `scripts/serve_8b.sh` (tool-call flags).
@@ -167,6 +179,8 @@ uv run ov run-agent --split dev --seeds 0 --verifier v0 --limit 20         # tin
 uv run ov run-agent --split dev --seeds 0 --verifier v0                    # dev check: read a few traces
 uv run ov run-agent --split test --seeds 0,1,2 --verifier v0               # ~137 x 3 questions, a few calls each
 uv run ov agent-verify --run runs/agent/<run_id>                            # V0/V1/V2 verdicts, no requests
+# then the same four steps with --think added (dev first; test only if dev looks sane), and
+# --baseline-think instead of --no-baseline-think in agent-report
 uv run ov score --run runs/agent/<run_id>
 uv run ov agent-report --agent runs/agent/<run_id> --baseline runs/e1/<bm25_test_run_id> \
     --baseline-condition bm25 --baseline-model qwen3-8b --no-baseline-think

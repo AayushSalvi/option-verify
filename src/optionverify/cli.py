@@ -579,6 +579,17 @@ def ask_cmd(
     typer.secho(f"answer:    {r.final}", bold=True)
 
 
+@app.command("mcp-serve")
+def mcp_serve(
+    data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
+) -> None:
+    """[Demo] Serve memo search, the calculator and the checkers over MCP (stdio).
+    Needs `uv sync --extra mcp`; an MCP client starts this, it prints nothing itself."""
+    from optionverify.mcpserver.server import build_server
+
+    build_server(data_dir.resolve()).run("stdio")
+
+
 @app.command("faitheval-fetch")
 def faitheval_fetch(
     out_dir: Annotated[Path, typer.Option()] = Path("data/faitheval"),

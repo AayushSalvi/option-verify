@@ -39,6 +39,7 @@ optionverify/
 │   │   └── perturb.py         # consistent field edits -> data/counterfactual/
 │   ├── ask.py                 # `ov ask` demo: BM25 -> answer -> V2 -> citation
 │   ├── agent/verify.py        # V0/V1/V2 applied afterwards to a `--verifier v0` agent run
+│   ├── mcpserver/server.py    # MCP server: memo search, calculator, V1/V2 checks as tools
 │   ├── faitheval/
 │   │   ├── data.py            # fetch + seeded subset; items and answer key in separate files
 │   │   ├── score.py           # labels in E1 terms (follows context / abstains)
