@@ -552,7 +552,26 @@ def analyze(
     failures_dir: Annotated[Path, typer.Option()] = Path("results/failures"),
     questions: Annotated[Path, typer.Option()] = Path("data/questions/questions.jsonl"),
 ) -> None:
-    """[Phase 12] E1 tables, main figure, and failure cases with event-clustered CIs."""
+    """[Phase 12/15] E1 or E4 tables, main figure, and failure cases with event-clustered CIs.
+    (E2 and E3 have their own commands: e2-report, e3-report.)"""
+    if exp == "e4":
+        from optionverify.analysis import e4_report
+
+        df = e4_report.load_scored(run_dirs)
+        tables = e4_report.build_tables(df)
+        paths = e4_report.write_tables(tables, tables_dir)
+        paths += e4_report.main_figure(tables["summary"], figures_dir)
+        paths.append(e4_report.failure_cases(df, run_dirs, questions, failures_dir / "e4.md"))
+        for p in paths:
+            typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
+        p = tables["paired"]
+        p = p[p["metric"] == "selective_risk"].assign(
+            risk_diff=lambda d: d.apply(lambda r: f"{r['diff']:+.2f} [{r.lo:+.2f}, {r.hi:+.2f}]",
+                                        axis=1)
+        )  # fmt: skip
+        typer.echo(p[["model", "think", "a", "b", "risk_diff", "matched_coverage", "verdict"]]
+                   .to_string(index=False))  # fmt: skip
+        return
     if exp != "e1":
         _todo(f"analysis for {exp}")
     from optionverify.analysis import e1_report as report

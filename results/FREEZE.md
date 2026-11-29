@@ -83,3 +83,9 @@ No frozen file has changed. Added after the tag, outside the frozen paths:
   `configs/e2.yaml` with the model changed; same prompts, parser and labels), after its own dev
   trial; `configs/e2_both.yaml` rebuilds the combined run from the cache. E2 report handles
   several models; E3 report adds a per-model table. No frozen file changed.
+- 2026-11-28: E4 wiring and analysis, before any E4 output existed. `inference/run.py` builds the
+  E4 grid from the frozen `configs/e4.yaml` and prompt files, with the E1 `correct` documents
+  (frozen `data/contexts/e1.jsonl`); rows carry `context_source_ids` so the frozen scorer
+  rebuilds the documents. `analysis/e4_report.py` (`ov analyze --exp e4`) fixes the
+  matched-coverage rule up front: the coverage-difference CI must lie within +/-5 points.
+  No frozen file changed.

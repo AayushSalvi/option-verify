@@ -84,6 +84,21 @@ uv run ov run --config configs/e2_both.yaml --split test  # combined run, all fr
 uv run ov e2-report --run runs/e2/<run_id>                # labels, tables, figure, cases, V1/V2 cross-check
 ```
 
+## 5c. E4: prompt wording (GPU server, 8B)
+
+```bash
+uv run ov run --config configs/e4.yaml --split dev --limit 5   # tiny first: 90 requests
+uv run ov run --config configs/e4.yaml --split dev             # dev trial: 38 questions x 3 prompts x 2 thinking x 3 seeds
+uv run ov score --run runs/e4/<run_id>
+uv run ov analyze --exp e4 --run runs/e4/<run_id>              # results/tables/e4_*.csv, figures/e4_main.*, failures/e4.md
+uv run ov run --config configs/e4.yaml --split test            # needs the freeze, like E1
+```
+
+Every prompt gets the same correct memo (the E1 `correct` documents); only the system prompt
+differs. A prompt pair counts as compared at matched coverage only when the whole 95% CI of the
+coverage difference lies within +/-5 points (`MATCH_MARGIN` in `analysis/e4_report.py`); the
+`verdict` column of `e4_paired.csv` says so. Lower risk at lower coverage is not a win.
+
 ## 6. Agent extension (optional)
 
 ```bash
@@ -98,7 +113,6 @@ uv run ov agent-report --agent runs/agent/<run_id> --baseline runs/e1/<e1_run_id
 
 | Piece | State |
 |---|---|
-| E4 prompts | The three prompt files and `configs/e4.yaml` exist; `ov run` runs E1 and E2 only, and there is no E4 report. |
 | BM25 end-to-end add-on | The index exists (`contexts/bm25.py`); the run and the retrieval-miss vs. generation-error split do not. |
 | V3 MiniCheck | Optional, not started. |
 

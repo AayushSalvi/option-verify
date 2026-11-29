@@ -11,6 +11,10 @@ it got (CLAUDE.md rule 2).
 Each cell goes through the disk cache (runs/cache/responses.jsonl), so re-running a config
 sends zero new requests. Writes runs/{exp}/{run_id}/raw.jsonl (one row per grid cell, failures
 included with an `error`) plus config.yaml and meta.json.
+E4 grid (prompt wording) = questions x prompts x models x thinking x seeds, each with the same
+documents as the E1 evidence level in the config (the frozen data/contexts/e1.jsonl). Only the
+system prompt differs between prompts. The row's `condition` is the prompt name, and the rows
+carry `context_source_ids` so `ov score` can rebuild the documents without an e4 contexts file.
 """
 
 from __future__ import annotations
@@ -26,6 +30,7 @@ import jinja2
 from optionverify.config import (
     E1Config,
     E2Config,
+    E4Config,
     ModelsConfig,
     check_model_keys,
     config_hash,
@@ -48,11 +53,12 @@ _JINJA = jinja2.Environment(undefined=jinja2.StrictUndefined, keep_trailing_newl
 @dataclass(frozen=True)
 class GridItem:
     question: Question
-    condition: str  # an EvidenceLevel value (E1) or authentic / small / large / probe (E2)
+    condition: str  # EvidenceLevel value (E1), authentic/small/large/probe (E2), prompt (E4)
     model_key: str
     think: bool
     seed: int
     request: Request
+    context_source_ids: tuple[str, ...] | None = None  # E4: lets the scorer rebuild the documents
 
 
 # --------------------------------------------------------------------------- inputs
@@ -199,7 +205,45 @@ def build_e2_grid(
     return grid
 
 
-def run_id_for(cfg: E1Config, models: ModelsConfig, split: str, limit: int | None) -> str:
+def build_e4_grid(
+    cfg: E4Config,
+    models: ModelsConfig,
+    questions: list[Question],
+    contexts: dict[tuple[str, str], list[ContextItem]],
+    splits: dict[str, str],
+    split: str,
+    root: Path,
+    limit: int | None = None,
+) -> list[GridItem]:
+    """Per question: the same documents under every prompt; only the system prompt changes."""
+    if len(cfg.evidence) != 1 or cfg.evidence[0] == EvidenceLevel.NONE:
+        raise ValueError(f"E4 needs exactly one with-memo evidence level, got {cfg.evidence}")
+    evidence = cfg.evidence[0].value
+    chosen = sorted(
+        (q for q in questions if splits[q.event_id] == split), key=lambda q: q.question_id
+    )
+    if limit is not None:
+        chosen = chosen[:limit]
+    grid: list[GridItem] = []
+    for q in chosen:
+        items = contexts[(q.question_id, evidence)]
+        ids = tuple(i.source_id for i in items)
+        for prompt, system_file in cfg.prompts.items():
+            msgs = _render(system_file, cfg.prompt_user, items, q.text, root)
+            for model_key in cfg.models:
+                for think in cfg.thinking:
+                    for seed in cfg.seeds:
+                        req = Request(
+                            model=models.models[model_key].name, messages=msgs, think=think,
+                            seed=seed, decoding=models.decoding_for(think),
+                        )  # fmt: skip
+                        grid.append(GridItem(q, prompt, model_key, think, seed, req, ids))
+    return grid
+
+
+def run_id_for(
+    cfg: E1Config | E2Config | E4Config, models: ModelsConfig, split: str, limit: int | None
+) -> str:
     """Deterministic: the same (config, split, decoding, limit) always lands in the same folder.
     Endpoint URLs are excluded, so moving the server doesn't change the id."""
     basis = {
@@ -229,6 +273,8 @@ async def _run_one(
         "seed": item.seed,
         "request_key": request_key(item.request),
     }
+    if item.context_source_ids is not None:
+        row["context_source_ids"] = list(item.context_source_ids)
     async with sem:
         try:
             response, cached = await client.complete(item.request)
@@ -273,8 +319,8 @@ def run_experiment(
 ) -> dict[str, Any]:
     """Run (or resume) one experiment. Returns counts: total, cached, new, errors."""
     cfg = load_experiment_config(config_path)
-    if not isinstance(cfg, E1Config | E2Config):
-        raise NotImplementedError(f"ov run supports e1 and e2 so far, got {cfg.experiment}")
+    if not isinstance(cfg, E1Config | E2Config | E4Config):
+        raise NotImplementedError(f"ov run supports e1, e2 and e4, got {cfg.experiment}")
     models = load_models_config(models_path)
     check_model_keys(cfg, models)
 
@@ -282,9 +328,10 @@ def run_experiment(
     if isinstance(cfg, E2Config):
         grid = build_e2_grid(cfg, models, data_dir, splits, split, root, limit)
     else:
-        contexts = read_contexts(data_dir / "contexts" / f"{cfg.experiment}.jsonl")
+        contexts = read_contexts(data_dir / "contexts" / "e1.jsonl")  # E4 reuses E1's documents
         questions = read_questions(data_dir / "questions" / "questions.jsonl")
-        grid = build_grid(cfg, models, questions, contexts, splits, split, root, limit)
+        build = build_e4_grid if isinstance(cfg, E4Config) else build_grid
+        grid = build(cfg, models, questions, contexts, splits, split, root, limit)
 
     run_id = run_id_for(cfg, models, split, limit)
     chash = config_hash({"config": cfg.model_dump(mode="json"), "split": split, "limit": limit})

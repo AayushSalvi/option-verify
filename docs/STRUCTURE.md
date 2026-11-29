@@ -53,6 +53,7 @@ optionverify/
 │       ├── bootstrap.py       # event-clustered bootstrap, paired differences
 │       ├── metrics.py         # coverage, risk, adoption, etc.
 │       ├── risk_coverage.py
+│       ├── e1_report.py  e2_report.py  e3_report.py  e4_report.py   # per-experiment tables + figure
 │       └── plots.py
 ├── tests/
 │   ├── fixtures/              # 2–3 tiny fake memos, gold, questions, model outputs
