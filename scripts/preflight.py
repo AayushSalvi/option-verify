@@ -59,6 +59,8 @@ def check_data(data: Path) -> list[str]:
     have = {(r["question_id"], r["condition"]) for r in ctx}
     for q in questions:
         for level in EvidenceLevel:
+            if level == EvidenceLevel.BM25:  # retrieved at run time, not stored
+                continue
             if (q["question_id"], level.value) not in have:
                 problems.append(f"no {level.value} context for {q['question_id']}")
                 break

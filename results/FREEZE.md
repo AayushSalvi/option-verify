@@ -89,3 +89,8 @@ No frozen file has changed. Added after the tag, outside the frozen paths:
   rebuilds the documents. `analysis/e4_report.py` (`ov analyze --exp e4`) fixes the
   matched-coverage rule up front: the coverage-difference CI must lie within +/-5 points.
   No frozen file changed.
+- 2026-11-28: E1 BM25 end-to-end add-on. New evidence level `bm25` in `schemas.py` and
+  `configs/e1_bm25.yaml` (the frozen `configs/e1.yaml` with 8B only and `evidence: [bm25]`;
+  same prompts and decoding). `inference/run.py` retrieves the top 5 over all memos from the
+  question text; rows carry `context_source_ids` for the frozen scorer. `analysis/bm25_report.py`
+  (`ov bm25-report`). E1 grid, contexts and run ids are unchanged. No frozen file changed.

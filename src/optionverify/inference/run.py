@@ -11,6 +11,9 @@ it got (CLAUDE.md rule 2).
 Each cell goes through the disk cache (runs/cache/responses.jsonl), so re-running a config
 sends zero new requests. Writes runs/{exp}/{run_id}/raw.jsonl (one row per grid cell, failures
 included with an `error`) plus config.yaml and meta.json.
+The E1 `bm25` evidence level (end-to-end add-on) retrieves the top-5 memos per question with BM25
+over every memo, authentic and distractor, using only the question text; those rows carry
+`context_source_ids` like E4's, because the frozen data/contexts/e1.jsonl has no bm25 entries.
 E4 grid (prompt wording) = questions x prompts x models x thinking x seeds, each with the same
 documents as the E1 evidence level in the config (the frozen data/contexts/e1.jsonl). Only the
 system prompt differs between prompts. The row's `condition` is the prompt name, and the rows
@@ -37,6 +40,8 @@ from optionverify.config import (
     load_experiment_config,
     load_models_config,
 )
+from optionverify.contexts.bm25 import TOP_K, MemoIndex
+from optionverify.contexts.build import load_corpus
 from optionverify.inference.client import (
     DiskCache,
     InferenceError,
@@ -98,6 +103,20 @@ def render_messages(
     return _render(system_file, cfg.prompt_user, items, question, root)
 
 
+def bm25_contexts(
+    questions: list[Question], data_dir: Path, k: int = TOP_K
+) -> dict[tuple[str, str], list[ContextItem]]:
+    """(question_id, 'bm25') -> the top-k memos for the question text, best first."""
+    texts = load_corpus(data_dir).texts
+    index = MemoIndex(texts)
+    return {
+        (q.question_id, EvidenceLevel.BM25.value): [
+            ContextItem(source_id=i, text=texts[i]) for i in index.retrieve(q.text, k)
+        ]
+        for q in questions
+    }
+
+
 # --------------------------------------------------------------------------- grid
 
 
@@ -121,6 +140,7 @@ def build_grid(
         for condition in cfg.evidence:
             items = contexts[(q.question_id, condition.value)]
             messages = render_messages(cfg, condition, items, q.text, root)
+            ids = tuple(i.source_id for i in items) if condition == EvidenceLevel.BM25 else None
             for model_key in cfg.models:
                 for think in cfg.thinking:
                     for seed in cfg.seeds:
@@ -131,7 +151,7 @@ def build_grid(
                             seed=seed,
                             decoding=models.decoding_for(think),
                         )
-                        grid.append(GridItem(q, condition.value, model_key, think, seed, req))
+                        grid.append(GridItem(q, condition.value, model_key, think, seed, req, ids))
     return grid
 
 
@@ -330,6 +350,8 @@ def run_experiment(
     else:
         contexts = read_contexts(data_dir / "contexts" / "e1.jsonl")  # E4 reuses E1's documents
         questions = read_questions(data_dir / "questions" / "questions.jsonl")
+        if isinstance(cfg, E1Config) and EvidenceLevel.BM25 in cfg.evidence:
+            contexts.update(bm25_contexts(questions, data_dir))
         build = build_e4_grid if isinstance(cfg, E4Config) else build_grid
         grid = build(cfg, models, questions, contexts, splits, split, root, limit)
 

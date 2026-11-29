@@ -54,6 +54,7 @@ optionverify/
 │       ├── metrics.py         # coverage, risk, adoption, etc.
 │       ├── risk_coverage.py
 │       ├── e1_report.py  e2_report.py  e3_report.py  e4_report.py   # per-experiment tables + figure
+│       ├── bm25_report.py     # E1 BM25 add-on: recall@5, retrieval misses vs. generation errors
 │       └── plots.py
 ├── tests/
 │   ├── fixtures/              # 2–3 tiny fake memos, gold, questions, model outputs

@@ -13,6 +13,7 @@ from rank_bm25 import BM25Okapi
 from optionverify.schemas import Question
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
+TOP_K = 5  # EXPERIMENTS.md E1 add-on: top-5 per question
 
 
 def tokenize(text: str) -> list[str]:

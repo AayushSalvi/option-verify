@@ -84,6 +84,20 @@ uv run ov run --config configs/e2_both.yaml --split test  # combined run, all fr
 uv run ov e2-report --run runs/e2/<run_id>                # labels, tables, figure, cases, V1/V2 cross-check
 ```
 
+## 5b'. E1 BM25 end-to-end add-on (GPU server, 8B)
+
+```bash
+uv run ov run --config configs/e1_bm25.yaml --split dev     # 228 requests (38 q x 2 thinking x 3 seeds)
+uv run ov run --config configs/e1_bm25.yaml --split test    # 822 requests
+uv run ov score --run runs/e1/<bm25_run_id>
+uv run ov bm25-report --run runs/e1/<bm25_run_id> --oracle runs/e1/<E1 test run_id>
+```
+
+Top-5 BM25 over every memo (authentic + distractors), query = question text. Writes
+`results/tables/e1_bm25_{summary,errors,vs_oracle}.csv`: recall@5, errors split into retrieval
+misses (memo not retrieved) and generation errors (memo retrieved, answer wrong), and bm25 minus
+the hand-given correct memo. Recall@5 is 100% on dev and 95.6% on test (retrieval only, no model).
+
 ## 5c. E4: prompt wording (GPU server, 8B)
 
 ```bash
@@ -113,7 +127,6 @@ uv run ov agent-report --agent runs/agent/<run_id> --baseline runs/e1/<e1_run_id
 
 | Piece | State |
 |---|---|
-| BM25 end-to-end add-on | The index exists (`contexts/bm25.py`); the run and the retrieval-miss vs. generation-error split do not. |
 | V3 MiniCheck | Optional, not started. |
 
 ## Troubleshooting

@@ -512,6 +512,34 @@ def e3_report(
     typer.echo(tables["operating"].round(3).to_string(index=False))
 
 
+@app.command("bm25-report")
+def bm25_report(
+    run_dir: RunOpt,
+    oracle: Annotated[
+        Path | None,
+        typer.Option(help="Scored E1 run with the `correct` condition, for bm25 - correct."),
+    ] = None,
+    data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
+    out_dir: Annotated[Path, typer.Option()] = Path("results/tables"),
+) -> None:
+    """[Phase 12] E1 BM25 add-on: recall@5, retrieval misses vs. generation errors (CIs)."""
+    import pandas as pd
+
+    from optionverify.analysis import bm25_report as report
+
+    oracle_df = pd.read_parquet(oracle / "scored.parquet") if oracle else None
+    tables = report.build_tables(report.load_bm25(run_dir, data_dir), oracle_df)
+    for p in report.write_tables(tables, out_dir):
+        typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
+    s = tables["errors"]
+    s = s.assign(value=s.apply(lambda r: f"{r.point:.2f} [{r.lo:.2f}, {r.hi:.2f}]", axis=1))
+    typer.echo(s.pivot_table(index=["model", "think"], columns="metric", values="value",
+                             aggfunc="first").T.to_string())  # fmt: skip
+    if "vs_oracle" in tables:
+        typer.echo("\nbm25 minus correct memo (paired):")
+        typer.echo(tables["vs_oracle"].round(3).to_string(index=False))
+
+
 @app.command("e2-report")
 def e2_report(
     run_dir: RunOpt,
