@@ -37,9 +37,6 @@ optionverify/
 │   │   └── bm25.py            # end-to-end retrieval for the E1 add-on
 │   ├── counterfactual/
 │   │   └── perturb.py         # consistent field edits -> data/counterfactual/
-│   ├── e2/
-│   │   ├── run.py             # E2 grid + closed-book probe (model side; no gold)
-│   │   └── label.py           # E2 scoring side: adopted / retained / abstain / other, stable priors
 │   ├── inference/
 │   │   ├── client.py          # OpenAI client to vLLM, thinking toggle, cache by request hash
 │   │   └── run.py             # expand config into request grid, batch, write raw.jsonl

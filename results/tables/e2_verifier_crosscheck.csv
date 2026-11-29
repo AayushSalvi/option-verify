@@ -1,0 +1,7 @@
+model,condition,e2_label,answers,v1_keep_rate,v2_keep_rate
+qwen3-32b,authentic,context_adopted,360,1.0,1.0
+qwen3-32b,large,context_adopted,180,1.0,1.0
+qwen3-32b,small,context_adopted,180,0.9944444444444445,1.0
+qwen3-8b,authentic,context_adopted,360,0.975,1.0
+qwen3-8b,large,context_adopted,180,0.9888888888888889,1.0
+qwen3-8b,small,context_adopted,180,0.9944444444444445,1.0

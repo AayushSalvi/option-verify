@@ -164,7 +164,10 @@ def test_e3_tables_match_hand_counts(verified):
 
 def test_tables_report_coverage_and_pair_every_verifier_with_v0(verified):
     tables = build_tables(verified, B=100)
-    assert set(tables) == {"summary", "operating", "paired_vs_v0"}
+    assert set(tables) == {"summary", "by_model", "operating", "paired_vs_v0"}
+    by_model = tables["by_model"]
+    assert set(by_model.verifier) == {"v0", "v1", "v2"}
+    assert {"false_rejection_rate", "errors_removed_rate", "coverage"} <= set(by_model.metric)
     assert set(tables["operating"].verifier) == {"v0", "v1", "v2"}
     paired = tables["paired_vs_v0"]
     assert set(paired.verifier) == {"v1", "v2"} and set(paired.metric) == {
@@ -172,3 +175,23 @@ def test_tables_report_coverage_and_pair_every_verifier_with_v0(verified):
         "selective_risk",
     }
     assert (paired[paired.metric == "coverage"]["diff"] <= 0).all()  # verifiers can only withhold
+
+
+def test_risk_coverage_curve_sweeps_v1_and_keeps_v0_v2_points(
+    verified, run_dir, data_dir, tmp_path
+):
+    from optionverify.analysis.e3_report import build_curve, risk_coverage_figure
+
+    curve = build_curve(
+        run_dir, verified, operating_threshold=90.0, thresholds=[50, 90, 100],
+        conditions=("correct",), data_dir=data_dir, B=200,
+    )  # fmt: skip
+    assert set(curve["system"]) == {"v0", "v1", "v2"}
+    v1 = curve[curve["system"] == "v1"].sort_values("threshold")
+    assert list(v1["threshold"]) == [50.0, 90.0, 100.0]
+    assert list(v1["operating"]) == [False, True, False]
+    assert (v1["coverage"].diff().dropna() <= 1e-9).all()  # stricter threshold, never more kept
+    v0 = curve[curve["system"] == "v0"].iloc[0]
+    assert v0["coverage"] >= v1["coverage"].max()
+    paths = risk_coverage_figure(curve, tmp_path / "fig")
+    assert all(p.exists() and p.stat().st_size > 1000 for p in paths)

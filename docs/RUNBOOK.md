@@ -71,7 +71,17 @@ The run is resumable: if it dies, rerun the same command.
 
 ```bash
 uv run ov verify --run runs/e1/<run_id>             # V0/V1/V2 verdicts -> verdicts.parquet
-uv run ov e3-report --run runs/e1/<run_id>          # results/tables/e3_*.csv
+uv run ov e3-report --run runs/e1/<run_id>          # results/tables/e3_*.csv + e3_risk_coverage figure
+```
+
+## 5b. E2: memo vs. memory (GPU server)
+
+```bash
+uv run ov run --config configs/e2.yaml --split dev        # dev trial, 8B
+uv run ov run --config configs/e2.yaml --split test       # 8B (needs the freeze, like E1)
+uv run ov run --config configs/e2_32b.yaml --split test   # 32B
+uv run ov run --config configs/e2_both.yaml --split test  # combined run, all from cache
+uv run ov e2-report --run runs/e2/<run_id>                # labels, tables, figure, cases, V1/V2 cross-check
 ```
 
 ## 6. Agent extension (optional)
@@ -84,29 +94,11 @@ uv run ov agent-report --agent runs/agent/<run_id> --baseline runs/e1/<e1_run_id
     --baseline-condition correct+4
 ```
 
-## 7. E2: memo vs. memory (needs the GPU server; the code is tested without one)
-
-```bash
-uv run ov run --config configs/e2.yaml --split dev       # 230 requests: 10 pairs, authentic/small/large + probe
-uv run ov score --run runs/e2/<run_id>                   # scored.parquet (trials) + probe.parquet (priors)
-uv run ov analyze --exp e2 --run runs/e2/<run_id>        # results/tables/e2_*.csv, results/figures/e2_main.*
-uv run ov run --config configs/e2.yaml --split test      # 690 requests (needs the freeze, like E1)
-```
-
-Per (event, field) pair, authentic / small / large get the same question and the same prompt, with
-the memo under the original memo's id. The probe asks the question closed-book five times. A stable
-prior is the same answer in 4 of 5. Read the output as: adoption (every edited trial) and prior
-retention (only pairs with a stable prior). "Stable prior" is observable answer agreement, not
-internal memory. The code lives in `src/optionverify/e2/`, outside the frozen directories, so
-adding or changing it never trips the freeze check. `tests/test_e2.py` drives all of this against
-stand-in models with fixed behavior. Not yet done: the V2 cross-check on E2 answers (E3).
-
-## 8. What is NOT runnable yet
+## 7. What is NOT runnable yet
 
 | Piece | State |
 |---|---|
-| E4 prompts | `ov run` runs E1 and E2 only. The three prompt files exist; the grid and report do not. |
-| `ov analyze` for E3/E4 | E1 and E2 have figures. E3 has tables only (`e3-report`); the risk-coverage figure needs `verdicts.parquet` from the run on the GPU box. |
+| E4 prompts | The three prompt files and `configs/e4.yaml` exist; `ov run` runs E1 and E2 only, and there is no E4 report. |
 | BM25 end-to-end add-on | The index exists (`contexts/bm25.py`); the run and the retrieval-miss vs. generation-error split do not. |
 | V3 MiniCheck | Optional, not started. |
 

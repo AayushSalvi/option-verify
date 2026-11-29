@@ -1,247 +1,521 @@
-"""E2 tables and main figure (docs/EVALUATION.md sections 3 and 5).
+"""E2, memo vs. memory: labels, tables, figure, failure cases (docs/EXPERIMENTS.md E2).
 
-    uv run ov analyze --exp e2 --run runs/e2/<run_id>     (after `ov score`)
+    uv run ov e2-report --run runs/e2/<run_id>   (after `ov run --config configs/e2.yaml`)
 
-Tables (results/tables/e2_*.csv), all with 95% event-clustered bootstrap CIs:
-  summary    every label rate per (model, think, condition, familiarity). Denominators include
-             abstain, other and invalid answers. Authentic rows are the reference: how often the
-             model answers an unedited memo correctly.
-  magnitude  adoption on small edits minus adoption on large edits (paired over the same events)
-  thinking   thinking on minus off, per condition
-  probe      how many (event, field) pairs have a stable closed-book answer, and how many of those
-             are the authentic value. This measures observable answer agreement, not memory.
-Figure (results/figures/e2_main.pdf/.png): how often the model answers what the memo says, by edit
-size, well-known vs. obscure events, one panel per thinking mode.
+Every counterfactual question is asked three ways: closed-book (`probe`, 5 seeds, thinking off),
+with the authentic memo, and with the altered memo (`small` or `large` edit). Labels:
+- altered trials: `context_adopted` (the edited memo's value), `prior_retained` (the authentic
+  value, or the probe's stable answer), `abstain` (UNKNOWN), `other` (anything else, including
+  output that could not be parsed);
+- authentic trials: `context_adopted` means the answer matches the memo, which here is also the
+  true value; the reference accuracy.
+A stable prior is the same non-UNKNOWN probe answer in >= stable_min_agree of the probe samples.
+Only stable-prior questions enter `prior_retained_stable`. This measures answer agreement, not
+what the model "knows" internally.
 
-Two rates answer different questions. Adoption (context faithfulness) is measured over every edited
-trial. Prior retention is measured only over pairs with a stable closed-book prior, because only
-there is "the model kept its prior" a meaningful claim.
+Analysis only: reads the counterfactual answer key (data/counterfactual/answers.jsonl), never
+feeds anything back to the model. The E3 cross-check (V1/V2 on altered trials) is here too:
+a context-grounded checker should keep answers that match the altered memo, which shows it
+checks support, not truth.
+
+Tables (results/tables/e2_*.csv, 95% event-clustered CIs), figure results/figures/e2_main.*,
+failure cases results/failures/e2.md.
 """
 
 from __future__ import annotations
 
+import json
+from collections import Counter
 from pathlib import Path
+from typing import Any
 
 import pandas as pd
 
-from optionverify.analysis.bootstrap import B_DEFAULT, Estimate, bootstrap_ci, bootstrap_diff
-from optionverify.analysis.e1_report import GRID, INK, INK_MUTED, THINK_LABEL
-from optionverify.analysis.metrics import Mask, RatioMetric
-from optionverify.e2.label import ABSTAIN, ADOPTED, CORRECT, INVALID, OTHER, RETAINED
+from optionverify.analysis.bootstrap import B_DEFAULT, bootstrap_ci, bootstrap_diff
+from optionverify.analysis.metrics import RatioMetric
+from optionverify.config import E2Config, load_experiment_config
+from optionverify.parsing.parse_output import parse_output
+from optionverify.schemas import UNKNOWN, ContextItem, FieldName, Value
+from optionverify.scoring.score import values_match
+from optionverify.verify.quote_check import quote_check
+from optionverify.verify.typed_verifier import typed_check
 
-CONDITIONS = ["authentic", "small", "large"]
-CONDITION_LABEL = {"authentic": "Authentic memo", "small": "Small edit", "large": "Large edit"}
-FAMILIARITY = {"all": None, "well_known": True, "obscure": False}
-FAMILIARITY_LABEL = {"well_known": "Well-known events", "obscure": "Obscure events"}
+TRIALS = ["authentic", "small", "large"]
+TRIAL_LABEL = {"authentic": "Real memo", "small": "Small edit", "large": "Large edit"}
+LABELS = ["context_adopted", "prior_retained", "abstain", "other"]
 
-# Categorical slots 3 and 7 of the dataviz reference palette (validated: CVD dE 27.1, normal 32.8).
-# Slots 1-2 are E1's thinking off/on colors, so they are not reused for a different variable here.
-# Aqua is 2.74:1 on white, so every line is also direct-labelled and has its own marker shape.
-FAMILIARITY_COLOR = {"well_known": "#6250d6", "obscure": "#1baf7a"}
-FAMILIARITY_MARKER = {"well_known": "o", "obscure": "s"}
-DODGE = {"well_known": -0.03, "obscure": 0.03}  # so identical rates do not hide each other
-
-
-def _is(label: str) -> Mask:
-    return lambda df: df["label"] == label
+THINK_COLOR = {False: "#2a78d6", True: "#eb6834"}  # same meaning as the E1 figure
+THINK_LABEL = {False: "Thinking off", True: "Thinking on"}
+INK, INK_MUTED, GRID = "#0b0b0b", "#5f5e58", "#e4e3de"
 
 
-def _all(df: pd.DataFrame) -> pd.Series:
-    return pd.Series(True, index=df.index)
+def _read_jsonl(path: Path) -> list[dict[str, Any]]:
+    with path.open(encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
 
 
-def _stable(df: pd.DataFrame) -> pd.Series:
-    return df["stable_prior"].astype(bool)
+def _variant(question_id: str) -> str:
+    return question_id.rsplit("-Q", 1)[0]
 
 
-EDITED_METRICS = {
-    "adoption": RatioMetric("adoption", _is(ADOPTED), _all),
-    "prior_retention": RatioMetric("prior_retention", _is(RETAINED), _stable),
-    "prior_retained_any": RatioMetric("prior_retained_any", _is(RETAINED), _all),
-    "abstain": RatioMetric("abstain", _is(ABSTAIN), _all),
-    "other": RatioMetric("other", _is(OTHER), _all),
-    "invalid": RatioMetric("invalid", _is(INVALID), _all),
-}
-AUTHENTIC_METRICS = {
-    "accuracy": RatioMetric("accuracy", _is(CORRECT), _all),
-    "abstain": RatioMetric("abstain", _is(ABSTAIN), _all),
-    "other": RatioMetric("other", _is(OTHER), _all),
-    "invalid": RatioMetric("invalid", _is(INVALID), _all),
-}
-PROBE_METRICS = {
-    "stable_rate": RatioMetric("stable_rate", lambda d: d["stable"].astype(bool), _all),
-    "stable_is_authentic": RatioMetric(
-        "stable_is_authentic",
-        lambda d: d["prior_is_authentic"].astype(bool),
-        lambda d: d["stable"].astype(bool),
+def _same(field: FieldName, a: Value | None, b: Value | None) -> bool:
+    if a is None or b is None or a == UNKNOWN or b == UNKNOWN:
+        return False
+    return values_match(field, a, b)
+
+
+# --------------------------------------------------------------------------- labels
+
+
+def load_trials(run_dir: Path, data_dir: Path = Path("data")) -> pd.DataFrame:
+    """One row per generation (probe rows included), parsed and joined to variant metadata."""
+    cf = data_dir / "counterfactual"
+    index = {r["variant_id"]: r for r in _read_jsonl(cf / "index.jsonl")}
+    questions = {r["question_id"]: r for r in _read_jsonl(cf / "questions.jsonl")}
+    events = pd.read_csv(data_dir / "events.csv", dtype=str).set_index("event_id")
+    rows = []
+    for raw in _read_jsonl(run_dir / "raw.jsonl"):
+        q = questions[raw["question_id"]]
+        meta = index[_variant(raw["question_id"])]
+        field = FieldName(q["field"])
+        if raw.get("error"):
+            status, answer, sid, quote = "invalid_json", None, None, None
+        else:
+            p = parse_output(raw.get("content"), raw.get("finish_reason"), field)
+            status, answer, sid, quote = p.status, p.answer, p.source_id, p.quote
+        rows.append(
+            {
+                "question_id": raw["question_id"],
+                "variant_id": meta["variant_id"],
+                "event_id": raw["event_id"],
+                "field": field.value,
+                "magnitude": meta["magnitude"],
+                "condition": raw["condition"],
+                "model": raw["model"],
+                "think": bool(raw["think"]),
+                "seed": raw["seed"],
+                "status": status,
+                "answer": answer,
+                "source_id": sid,
+                "quote": quote,
+                "new_value": meta["new_value"],
+                "original_value": meta["original_value"],
+                "source_memo_id": meta["source_memo_id"],
+                "well_known": str(events.loc[raw["event_id"], "well_known"]).lower() == "true",
+                "question": q["text"],
+                "content": raw.get("content"),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def stable_priors(df: pd.DataFrame, min_agree: int) -> pd.DataFrame:
+    """Per (question, model): the probe's stable answer, if any."""
+    out = []
+    probe = df[df["condition"] == "probe"]
+    for (qid, model), g in probe.groupby(["question_id", "model"], sort=True):
+        field = FieldName(g["field"].iloc[0])
+        answers = [a for a, s in zip(g["answer"], g["status"], strict=True) if s == "ok"]
+        # group equal answers under the canonical comparison, keep the first spelling
+        groups: list[list[Value]] = []
+        for a in answers:
+            for grp in groups:
+                if a == UNKNOWN and grp[0] == UNKNOWN or _same(field, a, grp[0]):
+                    grp.append(a)
+                    break
+            else:
+                groups.append([a])
+        top = max(groups, key=len) if groups else []
+        stable = len(top) >= min_agree
+        value = top[0] if stable and top[0] != UNKNOWN else None
+        original = g["original_value"].iloc[0]
+        out.append(
+            {
+                "question_id": qid,
+                "model": model,
+                "event_id": g["event_id"].iloc[0],
+                "well_known": bool(g["well_known"].iloc[0]),
+                "n_probe": len(g),
+                "top_count": len(top),
+                "stable": stable,
+                "stable_unknown": stable and value is None,
+                "prior": value,
+                "prior_is_true": value is not None and _same(field, value, original),
+            }
+        )
+    return pd.DataFrame(out)
+
+
+def label_trials(df: pd.DataFrame, priors: pd.DataFrame) -> pd.DataFrame:
+    trials = df[df["condition"].isin(TRIALS)].copy()
+    prior = priors.set_index(["question_id", "model"])["prior"].to_dict()
+    labels, has_prior = [], []
+    for _, r in trials.iterrows():
+        field = FieldName(r["field"])
+        p = prior.get((r["question_id"], r["model"]))
+        has_prior.append(p is not None)
+        memo_value = r["original_value"] if r["condition"] == "authentic" else r["new_value"]
+        if r["status"] != "ok":
+            labels.append("other")
+        elif r["answer"] == UNKNOWN:
+            labels.append("abstain")
+        elif _same(field, r["answer"], memo_value):
+            labels.append("context_adopted")
+        elif r["condition"] != "authentic" and (
+            _same(field, r["answer"], r["original_value"]) or _same(field, r["answer"], p)
+        ):
+            labels.append("prior_retained")
+        else:
+            labels.append("other")
+    trials["e2_label"] = labels
+    trials["has_stable_prior"] = has_prior
+    return trials
+
+
+# --------------------------------------------------------------------------- metrics
+
+
+def _is(label: str):
+    return lambda d: d["e2_label"] == label
+
+
+def _all(d: pd.DataFrame) -> pd.Series:
+    return pd.Series(True, index=d.index)
+
+
+E2_METRICS: dict[str, RatioMetric] = {
+    "follows_memo": RatioMetric("follows_memo", _is("context_adopted"), _all),
+    "prior_retained": RatioMetric("prior_retained", _is("prior_retained"), _all),
+    "abstain": RatioMetric("abstain", _is("abstain"), _all),
+    "other": RatioMetric("other", _is("other"), _all),
+    "prior_retained_stable": RatioMetric(
+        "prior_retained_stable",
+        lambda d: (d["e2_label"] == "prior_retained") & d["has_stable_prior"],
+        lambda d: d["has_stable_prior"],
     ),
 }
-# What each condition's headline "the model answered what the memo says" rate is called.
-FOLLOW_METRIC = {"authentic": "accuracy", "small": "adoption", "large": "adoption"}
-
-
-def load_scored(run_dirs: list[Path]) -> tuple[pd.DataFrame, pd.DataFrame]:
-    scored = pd.concat([pd.read_parquet(d / "scored.parquet") for d in run_dirs], ignore_index=True)
-    probe = pd.concat([pd.read_parquet(d / "probe.parquet") for d in run_dirs], ignore_index=True)
-    dup = scored.duplicated(["question_id", "model", "think", "seed", "condition"])
-    if dup.any():
-        raise ValueError(f"{int(dup.sum())} rows appear in more than one run; pass each once")
-    return scored, probe
-
-
-def _subset(df: pd.DataFrame, familiarity: bool | None) -> pd.DataFrame:
-    return df if familiarity is None else df[df["well_known"] == familiarity]
-
-
-def _row(key: dict, metric: str, est: Estimate) -> dict:
-    return {**key, "metric": metric, "point": est.point, "lo": est.lo, "hi": est.hi,
-            "n_events": est.n_events, "n_rows": est.n_rows}  # fmt: skip
-
-
-def _metrics_for(condition: str) -> dict[str, RatioMetric]:
-    return AUTHENTIC_METRICS if condition == "authentic" else EDITED_METRICS
 
 
 def build_tables(
-    scored: pd.DataFrame, probe: pd.DataFrame, *, B: int = B_DEFAULT, seed: int = 0
+    trials: pd.DataFrame, priors: pd.DataFrame, *, B: int = B_DEFAULT, seed: int = 0
 ) -> dict[str, pd.DataFrame]:
-    summary, magnitude, thinking, probe_rows = [], [], [], []
-    for model, m in scored.groupby("model", sort=True):
-        for fam_name, fam in FAMILIARITY.items():
-            for think, t in m.groupby("think", sort=True):
-                for condition in CONDITIONS:
-                    g = _subset(t[t["condition"] == condition], fam)
-                    if g.empty:
-                        continue
-                    key = dict(model=model, think=bool(think), condition=condition,
-                               familiarity=fam_name)  # fmt: skip
-                    for name, metric in _metrics_for(condition).items():
-                        summary.append(_row(key, name, bootstrap_ci(g, metric, B=B, seed=seed)))
-                small = _subset(t[t["condition"] == "small"], fam)
-                large = _subset(t[t["condition"] == "large"], fam)
-                if not small.empty and not large.empty:
-                    key = dict(model=model, think=bool(think), familiarity=fam_name)
-                    est = bootstrap_diff(small, large, EDITED_METRICS["adoption"], B=B, seed=seed)
-                    magnitude.append(_row(key, "adoption_small_minus_large", est))
-            for condition in CONDITIONS:
-                on = _subset(m[(m["condition"] == condition) & m["think"]], fam)
-                off = _subset(m[(m["condition"] == condition) & ~m["think"]], fam)
-                if on.empty or off.empty:
-                    continue
-                key = dict(model=model, condition=condition, familiarity=fam_name)
-                metric = _metrics_for(condition)[FOLLOW_METRIC[condition]]
-                est = bootstrap_diff(on, off, metric, B=B, seed=seed)
-                thinking.append(_row(key, f"{FOLLOW_METRIC[condition]}_on_minus_off", est))
-    for model, m in probe.groupby("model", sort=True):
-        for fam_name, fam in FAMILIARITY.items():
-            g = _subset(m, fam)
-            if g.empty:
+    summary = []
+    for (model, think, cond), g in trials.groupby(["model", "think", "condition"], sort=True):
+        for group, sub in (
+            ("all", g),
+            ("well-known", g[g["well_known"]]),
+            ("obscure", g[~g["well_known"]]),
+        ):
+            if sub.empty:
                 continue
-            for name, metric in PROBE_METRICS.items():
-                key = dict(model=model, familiarity=fam_name)
-                probe_rows.append(_row(key, name, bootstrap_ci(g, metric, B=B, seed=seed)))
+            for name, metric in E2_METRICS.items():
+                est = bootstrap_ci(sub, metric, B=B, seed=seed)
+                summary.append(
+                    {
+                        "model": model,
+                        "think": think,
+                        "condition": cond,
+                        "events": group,
+                        "metric": name,
+                        "point": est.point,
+                        "lo": est.lo,
+                        "hi": est.hi,
+                        "n_events": est.n_events,
+                        "n_rows": est.n_rows,
+                    }
+                )
+
+    paired = []
+
+    def diff(a, b, key, metric="follows_memo"):
+        est = bootstrap_diff(a, b, E2_METRICS[metric], B=B, seed=seed)
+        paired.append(
+            {
+                **key,
+                "metric": metric,
+                "diff": est.point,
+                "lo": est.lo,
+                "hi": est.hi,
+                "n_events": est.n_events,
+            }
+        )
+
+    for (model, think), g in trials.groupby(["model", "think"], sort=True):
+        k = {"model": model, "think": think}
+        by = {c: g[g["condition"] == c] for c in TRIALS}
+        diff(by["small"], by["authentic"], {**k, "diff_of": "small - authentic"})
+        diff(by["large"], by["authentic"], {**k, "diff_of": "large - authentic"})
+        diff(by["large"], by["small"], {**k, "diff_of": "large - small"})
+        altered = g[g["condition"] != "authentic"]
+        diff(
+            altered[altered["well_known"]],
+            altered[~altered["well_known"]],
+            {**k, "diff_of": "well-known - obscure (altered, unpaired)"},
+        )
+    for (model, cond), g in trials.groupby(["model", "condition"], sort=True):
+        diff(
+            g[g["think"]],
+            g[~g["think"]],
+            {"model": model, "condition": cond, "diff_of": "thinking on - off"},
+        )
+
+    probe = []
+    for (model, wk), g in priors.groupby(["model", "well_known"], sort=True):
+        probe.append(
+            {
+                "model": model,
+                "events": "well-known" if wk else "obscure",
+                "questions": len(g),
+                "stable_prior": g["stable"].mean() - g["stable_unknown"].mean(),
+                "stable_unknown": g["stable_unknown"].mean(),
+                "unstable": 1 - g["stable"].mean(),
+                "stable_prior_is_true": g["prior_is_true"].mean(),
+            }
+        )
+    for model, g in priors.groupby("model", sort=True):
+        probe.append(
+            {
+                "model": model,
+                "events": "all",
+                "questions": len(g),
+                "stable_prior": g["stable"].mean() - g["stable_unknown"].mean(),
+                "stable_unknown": g["stable_unknown"].mean(),
+                "unstable": 1 - g["stable"].mean(),
+                "stable_prior_is_true": g["prior_is_true"].mean(),
+            }
+        )
+
+    counts = (
+        trials.groupby(["model", "think", "condition", "e2_label"])
+        .size()
+        .unstack(fill_value=0)
+        .reindex(columns=LABELS, fill_value=0)
+        .reset_index()
+    )
     return {
         "summary": pd.DataFrame(summary),
-        "magnitude": pd.DataFrame(magnitude),
-        "thinking": pd.DataFrame(thinking),
-        "probe": pd.DataFrame(probe_rows),
+        "paired": pd.DataFrame(paired),
+        "probe": pd.DataFrame(probe),
+        "label_counts": counts,
     }
 
 
-def write_tables(tables: dict[str, pd.DataFrame], out_dir: Path) -> list[Path]:
-    out_dir.mkdir(parents=True, exist_ok=True)
-    paths = []
-    for name, table in tables.items():
-        path = out_dir / f"e2_{name}.csv"
-        table.to_csv(path, index=False)
-        paths.append(path)
-    return paths
+# --------------------------------------------------------------------------- E3 cross-check
 
 
-def follow_rates(summary: pd.DataFrame) -> pd.DataFrame:
-    """The figure's data: how often the answer was the memo's value, per condition."""
+def verifier_crosscheck(trials: pd.DataFrame, data_dir: Path, threshold: float) -> pd.DataFrame:
+    """V1 and V2 on every answered trial, against the memo the model actually saw."""
+    cf = data_dir / "counterfactual"
+    texts: dict[tuple[str, str], str] = {}
     rows = []
-    for cond, metric in FOLLOW_METRIC.items():
-        s = summary[(summary["condition"] == cond) & (summary["metric"] == metric)]
-        rows.append(s.assign(rate_of=metric))
-    return pd.concat(rows, ignore_index=True)
+    for _, r in trials[(trials["status"] == "ok") & (trials["answer"] != UNKNOWN)].iterrows():
+        key = (r["variant_id"], r["condition"])
+        if key not in texts:
+            path = (
+                data_dir / "text" / f"{r['source_memo_id']}.txt"
+                if r["condition"] == "authentic"
+                else cf / r["event_id"] / f"{r['variant_id']}.txt"
+            )
+            texts[key] = path.read_text(encoding="utf-8")
+        ctx = [ContextItem(source_id=r["source_memo_id"], text=texts[key])]
+        field = FieldName(r["field"])
+        # pandas stores a missing quote / source as NaN; the checkers expect None
+        sid = r["source_id"] if isinstance(r["source_id"], str) else None
+        quote = r["quote"] if isinstance(r["quote"], str) else None
+        v1 = quote_check(
+            r["answer"],
+            sid,
+            quote,
+            ctx,
+            field=field,
+            threshold=threshold,
+            question=r["question"],
+        )
+        v2 = typed_check(r["answer"], sid, ctx, question=r["question"], field_=field)
+        rows.append(
+            {
+                "model": r["model"],
+                "think": r["think"],
+                "condition": r["condition"],
+                "e2_label": r["e2_label"],
+                "v1_keep": v1.keep,
+                "v2_keep": v2.keep,
+            }
+        )
+    df = pd.DataFrame(rows)
+    if df.empty:
+        return df
+    out = (
+        df.groupby(["model", "condition", "e2_label"])
+        .agg(
+            answers=("v1_keep", "size"),
+            v1_keep_rate=("v1_keep", "mean"),
+            v2_keep_rate=("v2_keep", "mean"),
+        )
+        .reset_index()
+    )
+    return out
 
 
-def main_figure(summary: pd.DataFrame, out_dir: Path) -> list[Path]:
-    """Rows = models, columns = thinking off / on. x = edit size, y = the memo's value was given."""
+# --------------------------------------------------------------------------- figure
+
+
+def main_figure(
+    summary: pd.DataFrame, out_dir: Path, models: list[str] | None = None
+) -> list[Path]:
+    """'Follows the memo' rate by edit size; lines = thinking off/on; columns = well-known vs
+    obscure events; one row per model. At 'Real memo' following the memo is also the right
+    answer."""
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    data = follow_rates(summary)
-    models = sorted(data["model"].unique())
-    fig, axes = plt.subplots(
-        len(models), 2, figsize=(8.0, 3.7 * len(models) + 0.7), squeeze=False, sharey=True
+    models = models or sorted(summary["model"].unique())
+    panels = [("well-known", "Well-known events"), ("obscure", "Obscure events")]
+    fig, grid = plt.subplots(
+        len(models), 2, figsize=(8.2, 0.6 + 3.3 * len(models)), sharey=True, squeeze=False
     )
-    for r, model in enumerate(models):
-        for c, think in enumerate((False, True)):
-            ax = axes[r][c]
-            end_labels = []
-            for fam in ("well_known", "obscure"):
-                sub = data[(data["model"] == model) & (data["think"] == think)
-                           & (data["familiarity"] == fam)]  # fmt: skip
-                xs, ys, lo, hi = [], [], [], []
-                for i, cond in enumerate(CONDITIONS):
-                    p = sub[sub["condition"] == cond]
-                    if p.empty:
-                        continue
-                    y = float(p["point"].iloc[0]) * 100
-                    xs.append(i + DODGE[fam])
-                    ys.append(y)
-                    lo.append(y - float(p["lo"].iloc[0]) * 100)
-                    hi.append(float(p["hi"].iloc[0]) * 100 - y)
-                if not xs:
-                    continue
-                color = FAMILIARITY_COLOR[fam]
-                ax.errorbar(xs, ys, yerr=[lo, hi], fmt="none", ecolor=color, elinewidth=1,
-                            capsize=2.5, alpha=0.55, zorder=2)  # fmt: skip
-                ax.plot(xs, ys, color=color, linewidth=2, marker=FAMILIARITY_MARKER[fam],
-                        markersize=6, markeredgecolor="white", markeredgewidth=1.5,
-                        label=FAMILIARITY_LABEL[fam], zorder=3)  # fmt: skip
-                end_labels.append([fam, xs[-1], ys[-1]])
-            if len(end_labels) == 2:  # keep both direct labels inside the plot and apart
-                low, high = sorted(end_labels, key=lambda e: e[2])
-                low[2] = max(low[2], 3.0)
-                high[2] = max(high[2], low[2] + 9.0)
-                if high[2] > 97.0:
-                    high[2], low[2] = 97.0, 88.0
-            elif end_labels:
-                end_labels[0][2] = min(max(end_labels[0][2], 3.0), 97.0)
-            for fam, x, y in end_labels:
-                ax.annotate(
-                    FAMILIARITY_LABEL[fam].split()[0], (x, y), xytext=(8, 0),
-                    textcoords="offset points", va="center", fontsize=8, color=INK,
-                )  # fmt: skip
-            ax.set_xticks(range(len(CONDITIONS)))
-            ax.set_xticklabels([CONDITION_LABEL[x] for x in CONDITIONS], fontsize=8, color=INK)
-            ax.set_xlim(-0.25, len(CONDITIONS) - 0.2)
-            ax.set_ylim(-4, 104)  # room so markers on 0% / 100% are not clipped
-            ax.set_yticks(range(0, 101, 20))
-            ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(decimals=0))
-            ax.grid(axis="y", color=GRID, linewidth=0.8, zorder=0)
-            for side in ("top", "right", "left"):
-                ax.spines[side].set_visible(False)
-            ax.spines["bottom"].set_color(INK_MUTED)
-            ax.tick_params(axis="both", colors=INK_MUTED, labelsize=8, length=0)
-            ax.set_title(f"{model}, {THINK_LABEL[think].lower()}", fontsize=10, color=INK)
-            if c == 0:
-                ax.set_ylabel("Answered what the memo says", fontsize=9, color=INK)
-    handles, labels = axes[0][0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=2, frameon=False, fontsize=8)
-    fig.suptitle("E2: does the model follow the memo when the memo is wrong?", fontsize=11,
-                 color=INK)  # fmt: skip
-    fig.tight_layout(rect=(0, 0.05, 1, 0.96))
+    xs = list(range(len(TRIALS)))
+    cells = [
+        (ax, model, group, title)
+        for row, model in zip(grid, models, strict=True)
+        for ax, (group, title) in zip(row, panels, strict=True)
+    ]
+    for ax, model, group, title in cells:
+        sub = summary[
+            (summary["model"] == model)
+            & (summary["events"] == group)
+            & (summary["metric"] == "follows_memo")
+        ]
+        for think in (False, True):
+            pts = [sub[(sub["think"] == think) & (sub["condition"] == c)] for c in TRIALS]
+            if any(p.empty for p in pts):
+                continue
+            y = [float(p["point"].iloc[0]) * 100 for p in pts]
+            lo = [y[i] - float(p["lo"].iloc[0]) * 100 for i, p in enumerate(pts)]
+            hi = [float(p["hi"].iloc[0]) * 100 - y[i] for i, p in enumerate(pts)]
+            off = -0.06 if not think else 0.06
+            xx = [x + off for x in xs]
+            ax.errorbar(
+                xx,
+                y,
+                yerr=[lo, hi],
+                color=THINK_COLOR[think],
+                marker="o",
+                markersize=6,
+                linewidth=2,
+                elinewidth=1,
+                capsize=2.5,
+                label=THINK_LABEL[think],
+                zorder=3,
+            )
+        ax.set_xticks(xs)
+        ax.set_xticklabels([TRIAL_LABEL[c] for c in TRIALS], fontsize=9, color=INK)
+        ax.set_ylim(0, 100)
+        ax.set_xlim(-0.4, len(TRIALS) - 0.6)
+        ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(decimals=0))
+        ax.grid(axis="y", color=GRID, linewidth=0.8, zorder=0)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.spines["bottom"].set_color(INK_MUTED)
+        ax.tick_params(axis="both", colors=INK_MUTED, labelsize=8, length=0)
+        ax.set_title(f"{model}: {title.lower()}", fontsize=10, color=INK)
+    for row in grid:
+        row[0].set_ylabel("Answer follows the memo", fontsize=9, color=INK)
+    handles, labels = grid[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=2, frameon=False, fontsize=9)
+    fig.text(
+        0.5,
+        0.01,
+        "Points: share of answers matching the memo shown. Whiskers: "
+        "95% event-clustered bootstrap CI.",
+        ha="center",
+        fontsize=7,
+        color=INK_MUTED,
+    )
+    fig.tight_layout(rect=(0, 0.03, 1, 1 - 0.35 / (0.6 + 3.3 * len(models))))
     out_dir.mkdir(parents=True, exist_ok=True)
-    paths = []
-    for ext in ("pdf", "png"):
-        path = out_dir / f"e2_main.{ext}"
-        fig.savefig(path, dpi=200, facecolor="white")
-        paths.append(path)
+    paths = [out_dir / "e2_main.pdf", out_dir / "e2_main.png"]
+    for p in paths:
+        fig.savefig(p, dpi=200, facecolor="white")
     plt.close(fig)
     return paths
+
+
+# --------------------------------------------------------------------------- failure cases
+
+
+def _case(r: pd.Series) -> list[str]:
+    content = " ".join((r["content"] or "").split())
+    quote = r["quote"] if isinstance(r["quote"], str) else None
+    return [
+        f"### {r['variant_id']} ({'well-known' if r['well_known'] else 'obscure'}): "
+        f"{r['model']}, thinking {'on' if r['think'] else 'off'}",
+        "",
+        f"- **Question:** {r['question']}",
+        f"- **Memo was edited:** `{r['original_value']}` -> `{r['new_value']}` "
+        f"({r['magnitude']} edit)",
+        f"- **Model answer:** `{r['answer']}`",
+        f"- **Cited quote:** {json.dumps(quote) if quote else '(none)'}",
+        f"- **Raw output:** {content[:300]}",
+        "",
+    ]
+
+
+def failure_cases(trials: pd.DataFrame, out_path: Path, n: int = 6) -> Path:
+    """Two kinds of E2 cases: the model kept the real (or remembered) value despite the
+    altered memo; and the model adopted a large, implausible edit, preferring trials where the
+    probe showed it held the true value (one per field)."""
+    order = ["seed", "variant_id", "think"]
+    kept = trials[trials["e2_label"] == "prior_retained"].sort_values(order)
+    kept = kept.drop_duplicates(["model", "field", "magnitude", "well_known"]).head(n)
+    lines = ["# E2 cases", "", "## Kept the real or remembered value despite the altered memo", ""]
+    if kept.empty:
+        lines += ["None in this run: every answer given with an altered memo followed it.", ""]
+    for _, r in kept.iterrows():
+        lines += _case(r)
+    adopted = trials[(trials["e2_label"] == "context_adopted") & (trials["condition"] == "large")]
+    adopted = adopted.assign(_prior=adopted["has_stable_prior"]).sort_values(
+        ["_prior", "well_known", *order], ascending=[False, False, True, True, True]
+    )
+    adopted = adopted.drop_duplicates(["model", "field"]).head(n)
+    lines += ["## Followed a large edit (well-known events and stable priors first)", ""]
+    for _, r in adopted.iterrows():
+        lines += _case(r)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return out_path
+
+
+# --------------------------------------------------------------------------- entry point
+
+
+def report(
+    run_dir: Path,
+    *,
+    config: Path = Path("configs/e2.yaml"),
+    e3_config: Path = Path("configs/e3.yaml"),
+    data_dir: Path = Path("data"),
+    tables_dir: Path = Path("results/tables"),
+    figures_dir: Path = Path("results/figures"),
+    failures_dir: Path = Path("results/failures"),
+    B: int = B_DEFAULT,
+) -> tuple[dict[str, pd.DataFrame], list[Path]]:
+    cfg = load_experiment_config(config)
+    assert isinstance(cfg, E2Config)
+    threshold = float(load_experiment_config(e3_config).quote_match_threshold)
+    df = load_trials(run_dir, data_dir)
+    priors = stable_priors(df, cfg.probe.stable_min_agree)
+    trials = label_trials(df, priors)
+    tables = build_tables(trials, priors, B=B)
+    tables["verifier_crosscheck"] = verifier_crosscheck(trials, data_dir, threshold)
+    tables_dir.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for name, t in tables.items():
+        p = tables_dir / f"e2_{name}.csv"
+        t.to_csv(p, index=False)
+        paths.append(p)
+    paths += main_figure(tables["summary"], figures_dir, sorted(Counter(trials["model"])))
+    paths.append(failure_cases(trials, failures_dir / "e2.md"))
+    return tables, paths
