@@ -20,10 +20,10 @@ V3=${V3:-0}                         # 1 once results/v3_threshold.json and v3_sc
 step() { echo; echo "== $*"; }
 have() { [[ -n "$1" && -d "$1" ]] || { echo "   skipped: run folder '${1:-<unset>}' not found"; return 1; }; }
 
-step "E1 tables, figure, failure cases"
+step "E1 tables (incl. by event type), figure, failure cases"
 have "$E1_RUN" && uv run ov analyze --exp e1 --run "$E1_RUN"
 
-step "E3 tables, risk-coverage curve and figure"
+step "E3 tables (incl. by event type), risk-coverage curve and figure, failure cases"
 have "$E1_RUN" && uv run ov e3-report --run "$E1_RUN"
 
 step "E2 tables, figure, failure cases, verifier cross-check"

@@ -71,7 +71,7 @@ The run is resumable: if it dies, rerun the same command.
 
 ```bash
 uv run ov verify --run runs/e1/<run_id>             # V0/V1/V2 verdicts -> verdicts.parquet
-uv run ov e3-report --run runs/e1/<run_id>          # results/tables/e3_*.csv + e3_risk_coverage figure
+uv run ov e3-report --run runs/e1/<run_id>          # results/tables/e3_*.csv + e3_risk_coverage figure + failures/e3.md
 ```
 
 ## 5a. V3 MiniCheck (optional E3 checker; GPU helps, CPU works)

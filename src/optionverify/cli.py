@@ -498,12 +498,16 @@ def e3_report(
     curve: Annotated[
         bool, typer.Option(help="Also sweep V1 thresholds and draw the figure.")
     ] = True,
+    failures_dir: Annotated[Path, typer.Option()] = Path("results/failures"),
+    data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
 ) -> None:
     """[Phase 14] E3 tables with event-clustered CIs (run `ov verify` and `ov score` first)."""
+    from optionverify.analysis import breakdowns
     from optionverify.analysis import e3_report as report
 
     verified = report.load_verified(run_dir)
     tables = report.build_tables(verified)
+    tables["by_event_type"] = breakdowns.e3_by_event_type(verified, data_dir)
     if curve:
         cfg = config_mod.load_experiment_config(config)
         tables["curve"] = report.build_curve(
@@ -514,6 +518,10 @@ def e3_report(
     if curve:
         for p in report.risk_coverage_figure(tables["curve"], figures_dir):
             typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
+    cases = report.failure_cases(
+        verified, data_dir / "questions" / "questions.jsonl", failures_dir / "e3.md"
+    )
+    typer.secho(f"wrote {cases}", fg=typer.colors.GREEN)
     typer.echo(tables["operating"].round(3).to_string(index=False))
 
 
@@ -677,6 +685,7 @@ def analyze(
     figures_dir: Annotated[Path, typer.Option()] = Path("results/figures"),
     failures_dir: Annotated[Path, typer.Option()] = Path("results/failures"),
     questions: Annotated[Path, typer.Option()] = Path("data/questions/questions.jsonl"),
+    data_dir: Annotated[Path, typer.Option(help="Data folder (events.csv).")] = Path("data"),
 ) -> None:
     """[Phase 12/15] E1 or E4 tables, main figure, and failure cases with event-clustered CIs.
     (E2 and E3 have their own commands: e2-report, e3-report.)"""
@@ -711,10 +720,12 @@ def analyze(
         return
     if exp != "e1":
         _todo(f"analysis for {exp}")
+    from optionverify.analysis import breakdowns
     from optionverify.analysis import e1_report as report
 
     df = report.load_scored(run_dirs)
     tables = report.build_tables(df)
+    tables["by_event_type"] = breakdowns.e1_by_event_type(df, data_dir)
     paths = report.write_tables(tables, tables_dir)
     paths += report.main_figure(tables["summary"], figures_dir)
     paths.append(report.failure_cases(df, run_dirs, questions, failures_dir / "e1.md"))

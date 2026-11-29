@@ -13,6 +13,8 @@ Tables (results/tables/e3_*.csv):
                   frozen operating threshold (configs/e3.yaml) is marked; the sweep only shows
                   the trade-off, it was not used to pick the threshold.
 Figure: results/figures/e3_risk_coverage.pdf/.png.
+Failure cases (results/failures/e3.md): wrong answers V2 kept, correct answers V2 withheld, and
+correct answers V1 withheld that V2 kept, each with both checkers' reasons.
 """
 
 from __future__ import annotations
@@ -288,3 +290,60 @@ def risk_coverage_figure(curve: pd.DataFrame, out_dir: Path) -> list[Path]:
         fig.savefig(p, dpi=200, facecolor="white")
     plt.close(fig)
     return paths
+
+
+# --------------------------------------------------------------------------- failure cases
+
+CASE_KINDS = [
+    ("Wrong answers V2 kept", "v2", "hallucinated", False),
+    ("Correct answers V2 withheld", "v2", "correct", True),
+    ("Correct answers V1 withheld (V2 kept them)", "v1", "correct", True),
+]
+
+
+def failure_cases(
+    verified: pd.DataFrame, questions_path: Path, out_path: Path, n_per_kind: int = 2
+) -> Path:
+    """Up to `n_per_kind` cases of each kind in CASE_KINDS, one per field, seed 0 first."""
+    questions = {q["question_id"]: q for q in _jsonl(questions_path)}
+    case_key = [k for k in KEY if k != "run_id"] + ["run_id"]
+    reasons = verified.pivot_table(index=case_key, columns="verifier", values="reason",
+                                   aggfunc="first")  # fmt: skip
+    withheld = verified.pivot_table(index=case_key, columns="verifier", values="withheld",
+                                    aggfunc="first")  # fmt: skip
+    # apply_verdicts replaces a withheld answer with UNKNOWN; V0 keeps the model's own answer.
+    asserted = verified[verified["verifier"] == "v0"].set_index(case_key)["answer"]
+    lines = ["# E3 failure cases", "",
+             "From the test answers with a memo in context (seed 0 first; one per field per "
+             "kind). A checker verifies support in the cited memo, not truth.", ""]  # fmt: skip
+    for title, verifier, before, was_withheld in CASE_KINDS:
+        sub = verified[(verified["verifier"] == verifier)
+                       & (verified["correctness_before"] == before)
+                       & (verified["withheld"] == was_withheld)]  # fmt: skip
+        if verifier == "v1" and "v2" in withheld.columns:
+            v2_kept = ~withheld["v2"].reindex(sub.set_index(case_key).index).fillna(True)
+            sub = sub[v2_kept.to_numpy()]
+        sub = sub.sort_values(["seed", "question_id", "model", "think", "condition"])
+        picked = sub.drop_duplicates("field").head(n_per_kind)
+        lines += [f"## {title}", ""]
+        if picked.empty:
+            lines += ["None in this run.", ""]
+        for _, r in picked.iterrows():
+            q = questions[r["question_id"]]
+            why = reasons.loc[tuple(r[k] for k in case_key)]
+            lines += [
+                f"### {r['question_id']} ({q['qtype']}, {r['field']}): {r['model']}, thinking "
+                f"{'on' if r['think'] else 'off'}, {r['condition']}",
+                "",
+                f"- **Question:** {q['text']}",
+                f"- **Gold:** `{r['gold_value']}`",
+                f"- **Model answer:** `{asserted.get(tuple(r[k] for k in case_key), r['answer'])}`"
+                f"; cited `{r['cited_source_id']}`",
+                f"- **Cited quote:** {json.dumps(r['quote']) if r['quote'] else '(none)'}",
+                f"- **V1:** {why.get('v1', 'n/a')}",
+                f"- **V2:** {why.get('v2', 'n/a')}",
+                "",
+            ]
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return out_path

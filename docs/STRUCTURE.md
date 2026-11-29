@@ -61,6 +61,7 @@ optionverify/
 │       ├── metrics.py         # coverage, risk, adoption, etc.
 │       ├── risk_coverage.py
 │       ├── e1_report.py  e2_report.py  e3_report.py  e4_report.py   # per-experiment tables + figure
+│       ├── breakdowns.py      # per-event-type tables for E1 and E3 (exploratory)
 │       ├── bm25_report.py     # E1 BM25 add-on: recall@5, retrieval misses vs. generation errors
 │       └── v3_report.py       # V3 dev calibration, V3 next to V0/V1/V2 on test
 │       └── plots.py
