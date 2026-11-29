@@ -103,3 +103,5 @@ No frozen file has changed. Added after the tag, outside the frozen paths:
   decoding, 8B), `FaithEvalConfig`, grid in `inference/run.py` (reads only the items file),
   `faitheval/` (fetch, score, tables), `ov faitheval-fetch`, and `ov score` / `ov analyze`
   dispatch. The frozen parser is reused with no field. No frozen file changed.
+- 2026-11-28: `ov ask` demo (`ask.py`) and `scripts/reproduce_results.sh` (Phase 16). Neither
+  changes how any result is produced. No frozen file changed.

@@ -143,6 +143,17 @@ knowledge) + 150 unanswerable items, sampled with seed 0, through the E1 prompts
 goes to `data/faitheval/answers.jsonl`, which only `faitheval/score.py` reads. Not committed:
 the datasets declare no license. `meta.json` pins the dataset revisions.
 
+## 5e. Demo and reproduction
+
+```bash
+uv run ov ask "How many shares does each adjusted ROL contract deliver after the 2015 split?"
+bash scripts/reproduce_results.sh    # rebuild every committed table/figure from runs/, then git diff results/
+```
+
+`ov ask` = BM25 top-5 -> answer (E1 prompt) -> V2 check -> answer with citation, or UNKNOWN if V2
+withholds it. `reproduce_results.sh` takes run ids from env vars (`E1_RUN`, `E2_RUN`, `E4_RUN`,
+`BM25_RUN`, `FAITHEVAL_RUN`, `V3=1`) and skips any run that is not there.
+
 ## 6. Agent extension (optional)
 
 ```bash

@@ -37,6 +37,7 @@ optionverify/
 │   │   └── bm25.py            # end-to-end retrieval for the E1 add-on
 │   ├── counterfactual/
 │   │   └── perturb.py         # consistent field edits -> data/counterfactual/
+│   ├── ask.py                 # `ov ask` demo: BM25 -> answer -> V2 -> citation
 │   ├── faitheval/
 │   │   ├── data.py            # fetch + seeded subset; items and answer key in separate files
 │   │   ├── score.py           # labels in E1 terms (follows context / abstains)

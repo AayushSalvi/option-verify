@@ -517,6 +517,32 @@ def e3_report(
     typer.echo(tables["operating"].round(3).to_string(index=False))
 
 
+@app.command("ask")
+def ask_cmd(
+    question: Annotated[str, typer.Argument(help="A question about an option adjustment.")],
+    model: Annotated[str, typer.Option(help="Key in configs/models.yaml.")] = "qwen3-8b",
+    think: Annotated[bool, typer.Option(help="Enable thinking.")] = False,
+    models: Annotated[Path, typer.Option(help="Model endpoints and decoding.")] = Path(
+        "configs/models.yaml"
+    ),
+) -> None:
+    """[Demo] BM25 top-5 -> answer -> V2 check -> answer with citation (needs a vLLM server)."""
+    from optionverify.ask import ask
+
+    r = ask(question, model_key=model, think=think, models_path=models)
+    typer.echo(f"retrieved: {', '.join(r.retrieved)}")
+    if r.status != "ok":
+        typer.secho(f"model output unusable ({r.status})", fg=typer.colors.RED)
+        raise typer.Exit(code=1)
+    typer.echo(f"model:     {r.model_answer}  (cites {r.source_id})")
+    if r.quote:
+        typer.echo(f"quote:     {r.quote}")
+    kept = r.v2 is not None and r.v2.keep
+    typer.secho(f"V2:        {'kept' if kept else 'withheld'} ({r.v2.reason if r.v2 else ''})",
+                fg=typer.colors.GREEN if kept else typer.colors.YELLOW)  # fmt: skip
+    typer.secho(f"answer:    {r.final}", bold=True)
+
+
 @app.command("faitheval-fetch")
 def faitheval_fetch(
     out_dir: Annotated[Path, typer.Option()] = Path("data/faitheval"),
