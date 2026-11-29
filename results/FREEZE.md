@@ -106,5 +106,10 @@ No frozen file has changed. Added after the tag, outside the frozen paths:
 - 2026-11-28: Per-event-type breakdowns (`analysis/breakdowns.py`): `ov analyze --exp e1` also
   writes `e1_by_event_type.csv`, `ov e3-report` writes `e3_by_event_type.csv` and
   `results/failures/e3.md`. Existing tables are computed exactly as before. No frozen file changed.
+- 2026-11-28: Agent extension, before any agent run: the graph's checker is now a choice
+  (`--verifier v0|v1|v2`, default v1 as before, same run ids); `agent/verify.py` +
+  `ov agent-verify` apply V0/V1/V2 afterwards to a v0 run; `agent-report` compares agent+v0/v1/v2
+  with single pass under the E4 matched-coverage rule and writes `results/failures/agent.md`.
+  The frozen `prompts/agent_system.txt` is unchanged. No frozen file changed.
 - 2026-11-28: `ov ask` demo (`ask.py`) and `scripts/reproduce_results.sh` (Phase 16). Neither
   changes how any result is produced. No frozen file changed.

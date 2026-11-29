@@ -156,13 +156,26 @@ withholds it. `reproduce_results.sh` takes run ids from env vars (`E1_RUN`, `E2_
 
 ## 6. Agent extension (optional)
 
+Needs `uv sync --extra agent` and the server started by `scripts/serve_8b.sh` (tool-call flags).
+The agent runs once with no checker (`--verifier v0`); V1 and V2 are then applied to the same
+answers (`agent-verify`), as E3 does for single-pass answers. The baseline is the BM25 single-pass
+run (5b'): same retriever, same model, no tools.
+
 ```bash
-uv run ov run-agent --split dev --model qwen3-8b --seeds 0 --limit 20   # tiny first
-uv run ov run-agent --split dev --model qwen3-8b --seeds 0
+uv run python scripts/check_tool_calling.py --model qwen3-8b --trials 10   # go/no-go
+uv run ov run-agent --split dev --seeds 0 --verifier v0 --limit 20         # tiny first
+uv run ov run-agent --split dev --seeds 0 --verifier v0                    # dev check: read a few traces
+uv run ov run-agent --split test --seeds 0,1,2 --verifier v0               # ~137 x 3 questions, a few calls each
+uv run ov agent-verify --run runs/agent/<run_id>                            # V0/V1/V2 verdicts, no requests
 uv run ov score --run runs/agent/<run_id>
-uv run ov agent-report --agent runs/agent/<run_id> --baseline runs/e1/<e1_run_id> \
-    --baseline-condition correct+4
+uv run ov agent-report --agent runs/agent/<run_id> --baseline runs/e1/<bm25_test_run_id> \
+    --baseline-condition bm25 --baseline-model qwen3-8b --no-baseline-think
 ```
+
+Writes `results/tables/agent_*.csv` (tool use, status mix, operating points for agent+v0/v1/v2
+and single pass, paired differences with the E4 matched-coverage rule, what each checker
+withheld) and `results/failures/agent.md`. The trace of every node is in
+`runs/agent/<run_id>/trace.jsonl`.
 
 ## 7. What is NOT runnable yet
 

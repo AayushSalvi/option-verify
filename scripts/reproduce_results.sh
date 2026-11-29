@@ -15,6 +15,7 @@ E2_RUN=${E2_RUN:-runs/e2/e2-test-0ca53f8703}
 E4_RUN=${E4_RUN:-}                  # runs/e4/e4-test-...
 BM25_RUN=${BM25_RUN:-}              # runs/e1/e1-test-... (configs/e1_bm25.yaml)
 FAITHEVAL_RUN=${FAITHEVAL_RUN:-}    # runs/faitheval/faitheval-test-...
+AGENT_RUN=${AGENT_RUN:-}            # runs/agent/agent-test-... (a --verifier v0 run)
 V3=${V3:-0}                         # 1 once results/v3_threshold.json and v3_scores exist
 
 step() { echo; echo "== $*"; }
@@ -37,6 +38,10 @@ have "$BM25_RUN" && uv run ov bm25-report --run "$BM25_RUN" --oracle "$E1_RUN"
 
 step "V3 MiniCheck (optional)"
 if [[ "$V3" == 1 ]]; then uv run ov v3-report --run "$E1_RUN"; else echo "   skipped: V3=0"; fi
+
+step "Agent vs. single pass (BM25 baseline)"
+have "$AGENT_RUN" && have "$BM25_RUN" && uv run ov agent-report --agent "$AGENT_RUN" \
+  --baseline "$BM25_RUN" --baseline-condition bm25 --baseline-model qwen3-8b --no-baseline-think
 
 step "FaithEval (optional)"
 have "$FAITHEVAL_RUN" && uv run ov analyze --exp faitheval --run "$FAITHEVAL_RUN"

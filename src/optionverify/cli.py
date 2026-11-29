@@ -400,6 +400,9 @@ def run_agent_cmd(
     seeds: Annotated[str, typer.Option(help="Comma-separated seeds.")] = "0",
     limit: Annotated[int | None, typer.Option(help="Only the first N questions.")] = None,
     concurrency: Annotated[int, typer.Option(help="Parallel questions.")] = 4,
+    verifier: Annotated[
+        str, typer.Option(help="Checker in the graph: v0 (none; apply V1/V2 later), v1, v2.")
+    ] = "v1",
     allow_unfrozen: AllowUnfrozen = False,
 ) -> None:
     """[Agent] Run the tool-using agent over a split -> runs/agent/{run_id}/raw.jsonl."""
@@ -423,6 +426,7 @@ def run_agent_cmd(
         make_toolbox(),
         model_key=model, think=think, seeds=seed_list, split=split,
         system_prompt=load_system_prompt(), limit=limit, concurrency=concurrency,
+        verifier=verifier,
     )  # fmt: skip
     typer.secho(
         f"run-agent {summary['run_id']}: {summary['total']} rows ({summary['new']} new, "
@@ -439,8 +443,11 @@ def agent_report(
     baseline_model: Annotated[str | None, typer.Option()] = None,
     baseline_think: Annotated[bool | None, typer.Option()] = None,
     out_dir: Annotated[Path, typer.Option()] = Path("results/tables"),
+    failures_dir: Annotated[Path, typer.Option()] = Path("results/failures"),
+    questions: Annotated[Path, typer.Option()] = Path("data/questions/questions.jsonl"),
 ) -> None:
-    """[Agent] Tool-use metrics and risk-coverage comparison vs. single-pass E1."""
+    """[Agent] Tool-use metrics and risk-coverage comparison vs. single-pass E1. Uses
+    verdicts.parquet from `ov agent-verify` when present (agent+v0/v1/v2)."""
     import pandas as pd
 
     from optionverify.analysis import agent_report as report
@@ -448,10 +455,31 @@ def agent_report(
     base = None
     if baseline is not None:
         base = report.load_baseline(baseline, baseline_condition, baseline_model, baseline_think)
-    tables = report.build_report(pd.read_parquet(agent / "scored.parquet"), base)
-    for p in report.write_report(tables, out_dir):
+    scored = pd.read_parquet(agent / "scored.parquet")
+    vpath = agent / "verdicts.parquet"
+    verdicts = pd.read_parquet(vpath) if vpath.exists() else None
+    tables = report.build_report(scored, base, verdicts=verdicts)
+    paths = report.write_report(tables, out_dir)
+    paths.append(report.failure_cases(scored, verdicts, agent / "raw.jsonl", questions,
+                                      failures_dir / "agent.md"))  # fmt: skip
+    for p in paths:
         typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
     typer.echo(tables["operating_points"].round(3).to_string(index=False))
+    if "paired_vs_single_pass" in tables:
+        p = tables["paired_vs_single_pass"]
+        typer.echo(p[p["metric"] == "selective_risk"][["system", "diff", "lo", "hi",
+                   "matched_coverage", "verdict"]].round(3).to_string(index=False))  # fmt: skip
+
+
+@app.command("agent-verify")
+def agent_verify(
+    run_dir: RunOpt,
+    data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
+) -> None:
+    """[Agent] V0/V1/V2 verdicts on a `--verifier v0` agent run -> verdicts.parquet."""
+    from optionverify.agent.verify import verify_agent_run
+
+    typer.secho(f"agent-verify OK -> {verify_agent_run(run_dir, data_dir)}", fg=typer.colors.GREEN)
 
 
 @app.command()
