@@ -14,8 +14,8 @@ from optionverify.mcpserver.server import build_server  # noqa: E402
 DATA = REPO_ROOT / "data"
 ROL_Q = ("After the adjustment for the ROL stock split announced in January 2015, how many "
          "shares does each adjusted contract deliver?")  # fmt: skip
-TOOLS = {"list_memos", "search_memos", "read_memo", "adjust_position", "adjusted_strike",
-         "adjusted_contracts", "position_shares", "check_answer"}  # fmt: skip
+TOOLS = {"list_memos", "search_memos", "read_memo", "memo_terms", "adjust_position",
+         "adjusted_strike", "adjusted_contracts", "position_shares", "check_answer"}  # fmt: skip
 
 
 @pytest.fixture(scope="module")
@@ -42,6 +42,25 @@ def test_memo_tools(server):
     assert len(hits) == 3 and "36337" in [h["source_id"] for h in hits]
     assert "Rollins" in call(server, "read_memo", {"source_id": "36337"})["text"]
     assert "error" in call(server, "read_memo", {"source_id": "nope"})
+
+
+def test_memo_terms_reads_every_term(server):
+    """The term a live summary got wrong (AMZN contracts per original) is in the output."""
+    amzn = call(server, "memo_terms", {"memo_id": "50496"})
+    assert amzn["event"]["ticker"] == "AMZN" and amzn["stated_two_ways"] == []
+    assert amzn["terms"]["contracts_per_original"] == 20
+    assert amzn["terms"]["strike_divisor_or_reduction"] == "divide by 20"
+    assert set(amzn["terms"]) == {
+        "adjustment_ratio", "new_deliverable_shares", "cash_in_lieu", "strike_changes",
+        "strike_divisor_or_reduction", "new_multiplier", "contracts_per_original",
+        "new_option_symbol", "effective_date",
+    }  # fmt: skip
+    ge = call(server, "memo_terms", {"memo_id": "48921"})
+    assert ge["terms"]["new_deliverable_shares"] == "UNKNOWN"
+    assert ge["stated_two_ways"] == ["new_deliverable_shares"]
+    look_alike = call(server, "memo_terms", {"memo_id": "43914"})
+    assert look_alike["event"] is None and "terms" in look_alike
+    assert "error" in call(server, "memo_terms", {"memo_id": "x"})
 
 
 def test_calculator_tools(server):

@@ -164,6 +164,8 @@ claude mcp add optionverify -- uv run --directory /path/to/option-verify ov mcp-
 Exposes to any MCP client (Claude Code, Claude Desktop), all read-only and reusing the
 experiment code; not part of any experiment:
 - `list_memos`, `search_memos`, `read_memo`: the memo corpus
+- `memo_terms(memo_id)`: every contract term V2's extractor reads from a memo (UNKNOWN when not
+  stated or stated two ways); the starting point for summaries
 - `adjust_position(memo_id, contracts, strike)`: new contracts, strike and shares with the ratio,
   strike rule and deliverable read from the memo by V2's extractor, never supplied by the model;
   UNKNOWN with a note when the memo does not state a term cleanly
@@ -173,7 +175,9 @@ experiment code; not part of any experiment:
 
 v1.1 came from a live session: the model fed the calculator a contract ratio of 1 for NVDA's
 10-for-1 split (memo: 10), and `check_answer` misfired because it guessed the term from the
-question. `adjust_position` and the named `term` remove both failure modes.
+question. `adjust_position` and the named `term` remove both failure modes. v1.2 adds
+`memo_terms`: in the second session the model summarized the AMZN memo by reading it and said
+the contract count does not change (memo: contract multiplier 20).
 
 ## 6. Agent extension (optional)
 

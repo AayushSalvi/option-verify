@@ -9,6 +9,8 @@ Tools (all read-only; the same code paths as the experiments, nothing re-impleme
   list_memos         the authentic OCC memos (ticker, event type, dates) from data/events.csv
   search_memos       BM25 over every memo, authentic and distractor (the E1 retriever)
   read_memo          full memo text
+  memo_terms         every contract term V2's extractor reads from a memo; terms the memo does
+                     not state, or states two ways, come back UNKNOWN
   adjust_position    a position's new contracts, strike and shares, from the memo's own terms
                      (read with V2's extractor) and the exact calculator; the model supplies
                      only the position, never the ratio, divisor or deliverable
@@ -40,7 +42,9 @@ from optionverify.verify.typed_verifier import typed_check
 
 INSTRUCTIONS = (
     "Tools for OCC information memos on stock splits and dividends. Find a memo with "
-    "search_memos or list_memos and read it with read_memo. For what happens to a position "
+    "search_memos or list_memos. To describe or summarize a memo, start from memo_terms (the "
+    "contract terms read out of the memo) and use read_memo for context; state a term the tool "
+    "gives as UNKNOWN as not confirmed. For what happens to a position "
     "(contracts, strike, shares), call adjust_position: it reads the terms from the memo "
     "itself, so do not work out ratios or contract counts yourself. Before stating a single "
     "contract term, call check_answer with the matching `term`. If a tool returns UNKNOWN or "
@@ -114,7 +118,8 @@ def build_server(data_dir: Path = Path("data")) -> MCPServer:
             for r in csv.DictReader(f)
         ]  # fmt: skip
 
-    server = MCPServer("optionverify", instructions=INSTRUCTIONS, version="1.1")
+    event_of = {e["memo_id"]: e for e in events}
+    server = MCPServer("optionverify", instructions=INSTRUCTIONS, version="1.2")
 
     def unknown_memo(memo_id: str) -> dict[str, Any] | None:
         return None if memo_id in texts else {"error": f"unknown memo id {memo_id!r}"}
@@ -133,6 +138,24 @@ def build_server(data_dir: Path = Path("data")) -> MCPServer:
     def read_memo(source_id: str) -> dict[str, Any]:
         """Full text of one memo by its id (e.g. "36337")."""
         return box.read_memo(source_id)
+
+    @server.tool(annotations=READ_ONLY)
+    def memo_terms(memo_id: str) -> dict[str, Any]:
+        """All contract terms read out of one memo: adjustment ratio, deliverable shares,
+        cash in lieu, whether strikes change, strike rule, multiplier, contracts per original
+        (the memo's "Contract Multiplier"), new symbol and effective date. Start any summary of
+        a memo here. UNKNOWN means not confirmed: the memo does not state it, or states it two
+        ways (listed in `stated_two_ways`)."""
+        if err := unknown_memo(memo_id):
+            return err
+        ex = extract_fields(texts[memo_id])
+        terms = {n.value: v if (v := ex.get(n)) is not None else UNKNOWN for n in FieldName}
+        return {
+            "memo_id": memo_id,
+            "event": event_of.get(memo_id),  # None for a look-alike (distractor) memo
+            "terms": terms,
+            "stated_two_ways": sorted(n.value for n in ex.conflicts),
+        }
 
     @server.tool(annotations=READ_ONLY)
     def adjust_position(
