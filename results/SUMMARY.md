@@ -456,7 +456,8 @@ What the stable answers were:
 Source: `results/tables/e2_verifier_crosscheck.csv`.
 
 ### E2 findings
-1. **The memo always won.** Both models followed the memo in all 2,880 test answers: real or
+1. **The memo always won.** Both models followed the memo in all 1,440 memo-conditioned test
+   answers (720 per model, 720 of them with an altered memo): real or
    altered, small or large edit, thinking off or on, well-known or obscure event. No answer kept
    the real value, fell back on a remembered value, or abstained. The E2 hypotheses (adoption
    falls as edits grow; well-known events resist) are not supported: there is no variation to
