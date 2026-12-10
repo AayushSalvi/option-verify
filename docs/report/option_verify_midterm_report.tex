@@ -1,0 +1,157 @@
+% Build from docs/report with:
+% pdflatex -output-directory=.build option_verify_midterm_report.tex
+% bibtex .build/option_verify_midterm_report
+% pdflatex -output-directory=.build option_verify_midterm_report.tex (twice)
+% Uses the supplied, unmodified acmart.cls and pvldb.sty.
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{pvldb}
+\settopmatter{printacmref=false,printccs=false,printfolios=true}
+\newcommand{\unk}{\texttt{UNKNOWN}}
+\newcommand{\ci}[2]{[#1,\,#2]}
+\graphicspath{{figures/}}
+
+\begin{document}
+\raggedbottom
+\hypersetup{pdfauthor={Eunbeen Jung, Aayush Salvi, Ethan Lin, Alexander Nishio, Ivan Luc, Aditya Iyer}}
+\title[OptionVerify: Preliminary Analysis and Results]{OptionVerify: Evidence, Knowledge Conflicts, and Verification in Financial LLMs}
+\subtitle{DSC 261: Preliminary Analysis and Results}
+% Compact shared author block for the three-page course report.
+\author{Eunbeen Jung, Aayush Salvi, Ethan Lin, Alexander Nishio, Ivan Luc, Aditya Iyer}
+\affiliation{\institution{University of California San Diego}\city{La Jolla}\state{California}\country{USA}}
+\renewcommand{\shortauthors}{Jung et al.}
+
+\begin{abstract}
+OptionVerify tests whether financial question answering becomes reliable when an LLM receives the official option-adjustment memo. Across 28 held-out events, two Qwen3 models, and 4,932 responses, supplying the correct memo improves answerable-question accuracy, but leaves 4.9--15.6\% of requests with incorrect assertions. A deterministic verifier that checks typed memo fields and calculations reduces pooled error among retained answers from 12.8\% to 0.2\%, while coverage falls from 75.8\% to 64.8\%. However, both models follow every altered memo in a separate counterfactual experiment, and the typed verifier accepts all of those answers. These preliminary results support verification of document use, while exposing the separate need to establish source authenticity and contract identity. Test-informed verifier development and limited independent gold-label review constrain the strength of the conclusions.
+\end{abstract}
+\maketitle
+% This is a course report, not a PVLDB publication: the sample's optional
+% \vldbtopmatter remains omitted, avoiding fictitious DOI/license metadata.
+
+\section{Research Question and Motivation}
+Retrieval-augmented generation provides external evidence to language models~\cite{lewis2020rag}, but evidence availability alone does not establish that an answer uses the evidence correctly. Citation quality is also distinct from answer correctness~\cite{gao2023citations}. Option adjustments make this distinction concrete: a memo can contain a contract multiplier, a strike divisor, and deliverable shares, each governing a different quantity. Confusing two valid numbers can produce a well-cited but financially incorrect answer.
+
+We ask: \emph{When do LLMs hallucinate option contract terms despite receiving the official memo, and can independent verification reduce errors while preserving useful coverage?} Following the proposal, E1 varies evidence and thinking mode; E2 tests adherence to altered evidence against observable closed-book answers; and E3 applies independent checks to fixed answers. The central hypothesis is that checking the relevant field and arithmetic will reject errors more selectively than checking a quotation alone. We evaluate the risk--coverage tradeoff~\cite{geifman2017selective}, since a system can lower its overall error rate by answering almost nothing.
+
+\section{Data and Experimental Protocol}
+\subsection{Benchmark and Gold Labels}
+The frozen corpus contains 36 corporate-action events from 2015--2025, with official Options Clearing Corporation (OCC) memos,\footnote{OCC Information Memos: \url{https://infomemo.theocc.com/infomemo/search-memo}.} split into eight development and 28 test events. It includes 12 standard splits, eight nonstandard splits, six reverse splits, five special dividends, and five ordinary dividends; 12 events are designated well-known. There are 134 distractor memos: 60 from the same week, 36 superseded, 28 lookalikes, and ten from the same issuer.
+
+Nine fields per event yield 324 gold labels, with exact memo quotations and offsets for answerable fields. Two independent LLM annotation passes agree on 319/324 labels (98.5\%); a non-specialist project author resolves disagreements and confirms ten randomly sampled agreed labels. A third blind model pass agrees with all 324 final values. This is a cross-check, not an independent human annotation or proof of correctness.
+
+There are 175 questions, including 137 test questions: 77 lookups, 24 calculations, eight negative controls, and 28 unanswerable questions. Calculations cover adjusted strikes, contract counts, and position shares; unanswerable questions ask for information such as open interest that the memo does not supply. E1 names the announcement month to disambiguate repeated issuer events. Its contexts are no memo, the correct memo, or the correct memo plus four distractors, with the correct memo's position balanced across the five slots. These are supplied oracle contexts; retrieval quality is not measured.
+
+\begin{table*}[t]
+\centering
+\caption{E1: 411 requests per row (137 questions $\times$ three seeds). Percentages [95\% event-cluster CI]. $C$: coverage; $H$: hallucination rate; $R$: selective risk; Acc.: answerable-question accuracy. Source: \texttt{e1\_summary.csv}.}
+\label{tab:e1}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Model / thinking & Evidence & $C$ [95\% CI] & $H$ [95\% CI] & $R$ [95\% CI] & Acc. \\
+\midrule
+8B / off & None & 10.5 \ci{5.6}{16.0} & 8.3 \ci{3.6}{13.8} & 79.1 \ci{52.0}{100.0} & 2.8 \\
+ & Correct & 77.9 \ci{75.1}{79.9} & 14.4 \ci{8.8}{20.2} & 18.4 \ci{11.4}{25.9} & 79.8 \\
+ & Correct + 4 & 75.7 \ci{71.9}{78.8} & 15.6 \ci{10.1}{21.3} & 20.6 \ci{13.5}{28.2} & 75.5 \\
+\addlinespace
+8B / on & None & 55.0 \ci{47.3}{62.6} & 33.3 \ci{25.5}{41.8} & 60.6 \ci{51.4}{68.9} & 27.2 \\
+ & Correct & 78.1 \ci{76.7}{79.2} & 10.9 \ci{6.6}{15.6} & 14.0 \ci{8.4}{19.9} & 84.4 \\
+ & Correct + 4 & 76.4 \ci{72.0}{79.7} & 10.5 \ci{6.1}{15.1} & 13.7 \ci{7.9}{19.7} & 82.9 \\
+\addlinespace
+32B / off & None & 46.0 \ci{38.7}{53.1} & 26.8 \ci{19.0}{34.5} & 58.2 \ci{45.1}{69.7} & 24.2 \\
+ & Correct & 73.2 \ci{67.1}{78.3} & 6.3 \ci{3.2}{9.7} & 8.6 \ci{4.5}{13.1} & 84.1 \\
+ & Correct + 4 & 71.5 \ci{66.4}{76.1} & 7.8 \ci{3.7}{12.3} & 10.9 \ci{5.3}{17.2} & 80.1 \\
+\addlinespace
+32B / on & None & 63.7 \ci{56.4}{70.6} & 33.6 \ci{26.6}{40.5} & 52.7 \ci{43.7}{61.1} & 37.9 \\
+ & Correct & 74.7 \ci{69.8}{78.9} & 4.9 \ci{2.4}{7.5} & 6.5 \ci{3.3}{10.1} & 87.8 \\
+ & Correct + 4 & 79.1 \ci{77.5}{80.9} & 7.1 \ci{3.6}{10.9} & 8.9 \ci{4.6}{13.8} & 90.5 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Models, Scoring, and Audit}
+We evaluate frozen Qwen3-8B and Qwen3-32B~\cite{qwen2025}, each with thinking off/on and seeds 0, 1, and 2. Inference uses BF16, vLLM 0.11.0, a 32,768-token context window, and A100 80GB GPUs. Non-thinking uses temperature 0.7, top-$p$ 0.8, and 1,024 output tokens; thinking uses 0.6, 0.95, and 8,192 tokens; both use top-$k$ 20. Consequently, mode comparisons include changes in decoding and token budget.
+
+The document-conditioned prompt requires an answer, source identifier, and quote in JSON, using \unk{} when information is absent. Only the final visible answer is scored. Values are normalized by type; strike tolerance is 0.001. For $N$ requests, $A$ non-abstaining answers, and $H$ incorrect assertions, coverage is $A/N$, hallucination rate is $H/N$, and selective risk is $H/A$. Accuracy uses answerable questions as its denominator. A separate support heuristic checks source presence, a fuzzy quote match (at least 12 characters, threshold 90), and whether the cited field or calculation supports the claim. Factual correctness and document support are therefore separate outcomes.
+
+Reported 95\% intervals use 10,000 event-cluster bootstrap resamples, keeping each event's questions, seeds, and variants together; comparisons use paired resamples. There are 28 test clusters for E1/E3 and 11 for E2. Request totals are not treated as independent sample sizes. An eight-event, 228-response development pilot exposed wording and normalization errors; after corrections, a second audit found no scorer errors. Core prompts, questions, contexts, scoring, decoding, and verifier files were frozen under \texttt{freeze-v1} on November 18, 2026. E2 labeling and the E3 threshold sweep were added afterward outside those frozen files; E2 labels preceded its outputs.
+
+
+
+\section{Preliminary Results}
+\subsection{E1: Evidence Helps, but Does Not Ensure Correct Use}
+E1 produces 4,932 test responses with no request failures, unparsable outputs, or truncations. Table~\ref{tab:e1} shows that memo access increases answerable-question accuracy from 2.8--37.9\% without evidence to 75.5--90.5\% with evidence. Yet incorrect assertions remain in 4.9--15.6\% of document-conditioned requests. Low closed-book hallucination rates can be misleading: 8B without thinking answers only 10.5\% of requests, and 79.1\% of those answers are wrong. It is mostly abstaining, rather than reliably answering.
+
+Thinking has no uniform benefit. Closed-book 8B increases coverage by 44.5 percentage points (pp), \ci{37.1}{52.2}, but increases hallucinations by 25.1 pp, \ci{17.6}{32.9}. With memos, the 8B hallucination reductions are 3.4 pp for correct-only and 5.1 pp with distractors, but both intervals include zero. All corresponding 32B hallucination contrasts also include zero. For 32B with distractors, thinking improves answerable-question accuracy by 10.4 pp, \ci{5.7}{15.9}, alongside 7.5 pp more coverage, \ci{3.1}{12.7}. These results characterize the tested operating modes, rather than isolating a causal effect of reasoning.
+
+Adding distractors changes hallucination rates by $-0.5$ to $+2.2$ pp; every paired interval includes zero. This small benchmark does not establish robustness to retrieval noise. A concrete failure is 32B, thinking off, answering that five SBUX contracts remain five after a 2-for-1 split, while citing the unchanged option symbol. The memo's contract multiplier implies ten contracts. Another error answers zero open contracts for an ordinary dividend because the memo says ``no contract adjustment,'' although open interest is unknown. Such cases motivate checking the requested quantity rather than the presence of a plausible quote.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{option_verify_midterm_e3.pdf}
+\caption{E3 on cached E1 answers: V1 sweeps quote thresholds 50--100; the ring marks the frozen threshold of 90. V2 retains more answers at lower observed risk than every V1 point. Bars: 95\% event-cluster CI. Supplied figure: \texttt{e3\_risk\_coverage.pdf}.}
+\label{fig:e3}
+\Description{Two panels compare Qwen3-32B and Qwen3-8B. Typed verification has higher coverage and lower selective risk than quote verification, while no verification has the highest coverage and risk.}
+\end{figure*}
+
+\subsection{E3: Typed Checks Improve the Risk--Coverage Tradeoff}
+E3 reuses all 3,288 document-conditioned E1 responses without regeneration or answer repair. V0 retains every non-abstaining answer. V1 checks that the source is present, the quote matches, and the answer value appears in the quote. V2 independently extracts typed memo fields and recomputes calculations, withholding answers when extraction or comparison fails. V2 is deterministic, not a second LLM, and neither verifier reads gold labels at inference.
+
+\begin{table}[!htbp]
+\centering
+\caption{E3: pooled operating points over both models, modes, and document conditions. Percentages [95\% CI]; source: \texttt{e3\_operating.csv}.}
+\label{tab:e3}
+\small
+\begin{tabular}{lrr}
+\toprule
+Verifier & Coverage & Selective risk \\
+\midrule
+V0: none & 75.8 \ci{73.3}{78.0} & 12.8 \ci{8.6}{17.3} \\
+V1: quote & 53.9 \ci{49.3}{58.5} & 1.8 \ci{0.7}{3.1} \\
+V2: typed & 64.8 \ci{59.4}{69.7} & 0.2 \ci{0.0}{0.6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+V2 reduces pooled selective risk by 12.5 pp, \ci{8.4}{16.9}, while reducing coverage by 11.0 pp, \ci{7.4}{14.9} (Table~\ref{tab:e3}). This is a real coverage cost. However, V2 has both higher coverage and lower risk than V1 for each model across all eight quote thresholds in the post-hoc sensitivity sweep (Figure~\ref{fig:e3}); it rejects about 2\% of initially correct answers, versus 17--23\% for V1. This supports more selective filtering than quotation matching, although it does not establish improvement at matched V0 coverage.
+
+Field identity matters: V1 accepts an answer of 100 contracts per original SBUX contract because the quote contains ``100'' deliverable shares; V2 rejects it using the contract-count field. Five incorrect answers nevertheless survive V2, including a PLUS strike-rule answer supported by another issuer's dividend memo. A supported value can still describe the wrong contract. Conversely, 47 of V2's 48 false rejections involve deliverable extraction, mainly GE's multipart deliverable. The near-zero aggregate risk therefore does not establish general reliability.
+
+
+
+\subsection{E2: Faithfulness to an Altered Source Is Not Factuality}
+E2 edits a ratio, deliverable, or effective date, with small and large changes and coherent dependent lines checked by extractor readback. The held-out set contains 60 variants from 11 events, with 30 variants per edit size. Each variant has an authentic-memo counterpart. The same document-only instruction is used without announcing the alteration. Both models and modes follow the supplied value on all 1,440 memo-conditioned responses, including all 720 altered-source responses (Table~\ref{tab:e2}). Paired adoption differences are zero. The resulting bootstrap intervals collapse to 100--100\%, reflecting a ceiling in these sampled events, not population certainty.
+
+\begin{table}[!htbp]
+\centering
+\caption{E2: supplied-value adoption (followed/total), three seeds per cell. Counts from \texttt{e2\_label\_counts.csv}; all rates are 100\%.}
+\label{tab:e2}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Model & Thinking & Authentic & Small edit & Large edit \\
+\midrule
+8B & Off & 180/180 & 90/90 & 90/90 \\
+8B & On & 180/180 & 90/90 & 90/90 \\
+32B & Off & 180/180 & 90/90 & 90/90 \\
+32B & On & 180/180 & 90/90 & 90/90 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A five-sample closed-book probe (600 additional requests) finds a stable non-\unk{} answer on only 5/60 questions for 8B and 9/60 for 32B, defining stable as agreement in at least four samples. None of the 32B stable answers matches the authentic target. E2 omits announcement dates to avoid conflict with date edits, so a stable answer may concern an earlier action by the same issuer. For example, 32B consistently answers 4-for-1 for NVDA without evidence, but adopts 50-for-1 from an altered memo whose authentic ratio is 10-for-1. This is observable prior-answer displacement, not proof that correct internal knowledge was overridden.
+
+Neither larger edits nor well-known events reduce adoption in this design. V2 accepts every E2 supplied-value answer, including all altered ones; V1 retains 97.5--100\% across model/condition cells. Thus, the E1/E3 improvements concern interpreting a provided source. They do not establish source authenticity or externally true contract terms.
+
+\section{Limitations and Next Steps}
+V2's extraction rules were checked against gold on all 36 memos, including test events. Its held-out performance is consequently optimistic as an estimate for new layouts or issuers. Gold labels also rely on models and limited non-specialist review. The benchmark uses one model family, few event clusters, and repeated issuers: four of five special dividends are Costco. Event-level splitting and bootstrapping do not remove issuer dependence. E2's internally coherent synthetic edits, weak closed-book priors, and complete adoption prevent strong conclusions about resistance to known falsehoods. Mode-specific decoding further limits causal attribution.
+
+The next priorities are independent finance-expert label review, issuer-disjoint evaluation with verifier rules frozen before inspection, and source checks that bind issuer, event date, and option symbol before validating a value. Diversifying the special-dividend subset should precede a new frozen run. E4 prompt comparisons, end-to-end BM25 retrieval, MiniCheck, and FaithEval have not been run. The present evidence supports typed checks as a useful filter on document interpretation; broader claims require these additional controls.
+
+\paragraph{Reproducibility.}
+CSVs are in \path{results/tables/}. Cached runs are \path{e1-test-4bf32ff5a5} and \path{e2-test-0ca53f8703}. Commands and model snapshots are in \path{results/SUMMARY.md}. See \path{results/FREEZE.md} and \path{data/gold/REVIEW.md} for freeze and annotation details.
+
+\clearpage
+\balance
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{option_verify_midterm_report}
+\end{document}
