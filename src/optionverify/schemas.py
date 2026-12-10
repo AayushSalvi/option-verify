@@ -88,6 +88,7 @@ class EvidenceLevel(StrEnum):
     NONE = "none"
     CORRECT = "correct"
     CORRECT_PLUS_4 = "correct+4"
+    BM25 = "bm25"  # E1 end-to-end add-on: top-5 BM25 hits over all memos, nothing hand-picked
 
 
 class DistractorKind(StrEnum):

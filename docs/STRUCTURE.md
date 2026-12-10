@@ -37,6 +37,15 @@ optionverify/
 │   │   └── bm25.py            # end-to-end retrieval for the E1 add-on
 │   ├── counterfactual/
 │   │   └── perturb.py         # consistent field edits -> data/counterfactual/
+│   ├── ask.py                 # `ov ask` demo: BM25 -> answer -> V2 -> citation
+│   ├── agent/verify.py        # V0/V1/V2 applied afterwards to a `--verifier v0` agent run
+│   ├── mcpserver/server.py    # MCP server: memo search, calculator, V1/V2 checks as tools
+│   ├── faitheval/
+│   │   ├── data.py            # fetch + seeded subset; items and answer key in separate files
+│   │   ├── score.py           # labels in E1 terms (follows context / abstains)
+│   │   └── report.py          # tables with item-clustered CIs
+│   ├── v3/
+│   │   └── minicheck.py       # V3 MiniCheck scores on cached E1 answers (outside frozen verify/)
 │   ├── inference/
 │   │   ├── client.py          # OpenAI client to vLLM, thinking toggle, cache by request hash
 │   │   └── run.py             # expand config into request grid, batch, write raw.jsonl
@@ -53,6 +62,10 @@ optionverify/
 │       ├── bootstrap.py       # event-clustered bootstrap, paired differences
 │       ├── metrics.py         # coverage, risk, adoption, etc.
 │       ├── risk_coverage.py
+│       ├── e1_report.py  e2_report.py  e3_report.py  e4_report.py   # per-experiment tables + figure
+│       ├── breakdowns.py      # per-event-type tables for E1 and E3 (exploratory)
+│       ├── bm25_report.py     # E1 BM25 add-on: recall@5, retrieval misses vs. generation errors
+│       └── v3_report.py       # V3 dev calibration, V3 next to V0/V1/V2 on test
 │       └── plots.py
 ├── tests/
 │   ├── fixtures/              # 2–3 tiny fake memos, gold, questions, model outputs

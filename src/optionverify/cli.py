@@ -28,7 +28,7 @@ app = typer.Typer(
     add_completion=False,
 )
 
-ExpOpt = Annotated[str, typer.Option("--exp", help="Experiment id: e1, e2, e3, or e4.")]
+ExpOpt = Annotated[str, typer.Option("--exp", help="Experiment id: e1, e2, e3, e4, or faitheval.")]
 RunOpt = Annotated[Path, typer.Option("--run", help="Run folder, e.g. runs/e1/<run_id>.")]
 EventArg = Annotated[str, typer.Argument(help="Event id, e.g. E007.")]
 
@@ -400,6 +400,9 @@ def run_agent_cmd(
     seeds: Annotated[str, typer.Option(help="Comma-separated seeds.")] = "0",
     limit: Annotated[int | None, typer.Option(help="Only the first N questions.")] = None,
     concurrency: Annotated[int, typer.Option(help="Parallel questions.")] = 4,
+    verifier: Annotated[
+        str, typer.Option(help="Checker in the graph: v0 (none; apply V1/V2 later), v1, v2.")
+    ] = "v1",
     allow_unfrozen: AllowUnfrozen = False,
 ) -> None:
     """[Agent] Run the tool-using agent over a split -> runs/agent/{run_id}/raw.jsonl."""
@@ -423,6 +426,7 @@ def run_agent_cmd(
         make_toolbox(),
         model_key=model, think=think, seeds=seed_list, split=split,
         system_prompt=load_system_prompt(), limit=limit, concurrency=concurrency,
+        verifier=verifier,
     )  # fmt: skip
     typer.secho(
         f"run-agent {summary['run_id']}: {summary['total']} rows ({summary['new']} new, "
@@ -439,8 +443,11 @@ def agent_report(
     baseline_model: Annotated[str | None, typer.Option()] = None,
     baseline_think: Annotated[bool | None, typer.Option()] = None,
     out_dir: Annotated[Path, typer.Option()] = Path("results/tables"),
+    failures_dir: Annotated[Path, typer.Option()] = Path("results/failures"),
+    questions: Annotated[Path, typer.Option()] = Path("data/questions/questions.jsonl"),
 ) -> None:
-    """[Agent] Tool-use metrics and risk-coverage comparison vs. single-pass E1."""
+    """[Agent] Tool-use metrics and risk-coverage comparison vs. single-pass E1. Uses
+    verdicts.parquet from `ov agent-verify` when present (agent+v0/v1/v2)."""
     import pandas as pd
 
     from optionverify.analysis import agent_report as report
@@ -448,10 +455,31 @@ def agent_report(
     base = None
     if baseline is not None:
         base = report.load_baseline(baseline, baseline_condition, baseline_model, baseline_think)
-    tables = report.build_report(pd.read_parquet(agent / "scored.parquet"), base)
-    for p in report.write_report(tables, out_dir):
+    scored = pd.read_parquet(agent / "scored.parquet")
+    vpath = agent / "verdicts.parquet"
+    verdicts = pd.read_parquet(vpath) if vpath.exists() else None
+    tables = report.build_report(scored, base, verdicts=verdicts)
+    paths = report.write_report(tables, out_dir)
+    paths.append(report.failure_cases(scored, verdicts, agent / "raw.jsonl", questions,
+                                      failures_dir / "agent.md"))  # fmt: skip
+    for p in paths:
         typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
     typer.echo(tables["operating_points"].round(3).to_string(index=False))
+    if "paired_vs_single_pass" in tables:
+        p = tables["paired_vs_single_pass"]
+        typer.echo(p[p["metric"] == "selective_risk"][["system", "diff", "lo", "hi",
+                   "matched_coverage", "verdict"]].round(3).to_string(index=False))  # fmt: skip
+
+
+@app.command("agent-verify")
+def agent_verify(
+    run_dir: RunOpt,
+    data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
+) -> None:
+    """[Agent] V0/V1/V2 verdicts on a `--verifier v0` agent run -> verdicts.parquet."""
+    from optionverify.agent.verify import verify_agent_run
+
+    typer.secho(f"agent-verify OK -> {verify_agent_run(run_dir, data_dir)}", fg=typer.colors.GREEN)
 
 
 @app.command()
@@ -460,7 +488,12 @@ def score(
     data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
 ) -> None:
     """[Phase 9] Parse and score a run -> scored.parquet."""
-    out = score_mod.score_run(run_dir, data_dir)
+    if run_dir.parent.name == "faitheval":
+        from optionverify.faitheval import score as faitheval_score
+
+        out = faitheval_score.score_run(run_dir, data_dir)
+    else:
+        out = score_mod.score_run(run_dir, data_dir)
     typer.secho(f"score OK -> {out}", fg=typer.colors.GREEN)
 
 
@@ -493,12 +526,16 @@ def e3_report(
     curve: Annotated[
         bool, typer.Option(help="Also sweep V1 thresholds and draw the figure.")
     ] = True,
+    failures_dir: Annotated[Path, typer.Option()] = Path("results/failures"),
+    data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
 ) -> None:
     """[Phase 14] E3 tables with event-clustered CIs (run `ov verify` and `ov score` first)."""
+    from optionverify.analysis import breakdowns
     from optionverify.analysis import e3_report as report
 
     verified = report.load_verified(run_dir)
     tables = report.build_tables(verified)
+    tables["by_event_type"] = breakdowns.e3_by_event_type(verified, data_dir)
     if curve:
         cfg = config_mod.load_experiment_config(config)
         tables["curve"] = report.build_curve(
@@ -509,7 +546,143 @@ def e3_report(
     if curve:
         for p in report.risk_coverage_figure(tables["curve"], figures_dir):
             typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
+    cases = report.failure_cases(
+        verified, data_dir / "questions" / "questions.jsonl", failures_dir / "e3.md"
+    )
+    typer.secho(f"wrote {cases}", fg=typer.colors.GREEN)
     typer.echo(tables["operating"].round(3).to_string(index=False))
+
+
+@app.command("ask")
+def ask_cmd(
+    question: Annotated[str, typer.Argument(help="A question about an option adjustment.")],
+    model: Annotated[str, typer.Option(help="Key in configs/models.yaml.")] = "qwen3-8b",
+    think: Annotated[bool, typer.Option(help="Enable thinking.")] = False,
+    models: Annotated[Path, typer.Option(help="Model endpoints and decoding.")] = Path(
+        "configs/models.yaml"
+    ),
+) -> None:
+    """[Demo] BM25 top-5 -> answer -> V2 check -> answer with citation (needs a vLLM server)."""
+    from optionverify.ask import ask
+
+    r = ask(question, model_key=model, think=think, models_path=models)
+    typer.echo(f"retrieved: {', '.join(r.retrieved)}")
+    if r.status != "ok":
+        typer.secho(f"model output unusable ({r.status})", fg=typer.colors.RED)
+        raise typer.Exit(code=1)
+    typer.echo(f"model:     {r.model_answer}  (cites {r.source_id})")
+    if r.quote:
+        typer.echo(f"quote:     {r.quote}")
+    kept = r.v2 is not None and r.v2.keep
+    typer.secho(f"V2:        {'kept' if kept else 'withheld'} ({r.v2.reason if r.v2 else ''})",
+                fg=typer.colors.GREEN if kept else typer.colors.YELLOW)  # fmt: skip
+    typer.secho(f"answer:    {r.final}", bold=True)
+
+
+@app.command("mcp-serve")
+def mcp_serve(
+    data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
+) -> None:
+    """[Demo] Serve memo search, the calculator and the checkers over MCP (stdio).
+    Needs `uv sync --extra mcp`; an MCP client starts this, it prints nothing itself."""
+    from optionverify.mcpserver.server import build_server
+
+    build_server(data_dir.resolve()).run("stdio")
+
+
+@app.command("faitheval-fetch")
+def faitheval_fetch(
+    out_dir: Annotated[Path, typer.Option()] = Path("data/faitheval"),
+    n_per_set: Annotated[int, typer.Option(help="Items per set (2 sets).")] = 150,
+    seed: Annotated[int, typer.Option()] = 0,
+) -> None:
+    """[Optional] Sample FaithEval counterfactual + unanswerable items -> data/faitheval/."""
+    from optionverify.faitheval import data as fe_data
+
+    result = fe_data.make_subset(out_dir, n_per_set=n_per_set, seed=seed)
+    typer.secho(f"faitheval-fetch OK: {result['items']} items -> {result['path']}",
+                fg=typer.colors.GREEN)  # fmt: skip
+
+
+@app.command("v3-score")
+def v3_score(
+    run_dir: RunOpt,
+    model: Annotated[str, typer.Option(help="MiniCheck checkpoint.")] = (
+        "lytang/MiniCheck-RoBERTa-Large"
+    ),
+    device: Annotated[str | None, typer.Option(help="cuda / cpu (default: cuda if any).")] = None,
+    data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
+) -> None:
+    """[E3, optional] MiniCheck support scores for cached E1 answers -> v3_scores.parquet.
+    Needs `uv sync --extra v3`. Reads no labels."""
+    from optionverify.v3 import minicheck
+
+    scorer = minicheck.HFMiniCheck(model, device=device)
+    ok, bad = minicheck.self_check(scorer)
+    typer.echo(f"self-check: supported {ok:.3f} > contradicted {bad:.3f}")
+    out = minicheck.score_run(run_dir, scorer, data_dir=data_dir)
+    typer.secho(f"v3-score OK -> {out}", fg=typer.colors.GREEN)
+
+
+@app.command("v3-calibrate")
+def v3_calibrate(
+    run_dir: RunOpt,
+    out: Annotated[Path, typer.Option()] = Path("results/v3_threshold.json"),
+) -> None:
+    """[E3, optional] Pick the V3 threshold on a scored dev run (after v3-score, ov score)."""
+    from optionverify.analysis import v3_report
+
+    result = v3_report.calibrate(run_dir)
+    v3_report.write_threshold(result, out)
+    typer.secho(f"V3 threshold {result['threshold']} (dev, n_hallucinated="
+                f"{result['n_hallucinated']}, n_correct={result['n_correct']}) -> {out}",
+                fg=typer.colors.GREEN)  # fmt: skip
+
+
+@app.command("v3-report")
+def v3_report_cmd(
+    run_dir: RunOpt,
+    threshold_file: Annotated[Path, typer.Option()] = Path("results/v3_threshold.json"),
+    tables_dir: Annotated[Path, typer.Option()] = Path("results/tables"),
+    figures_dir: Annotated[Path, typer.Option()] = Path("results/figures"),
+) -> None:
+    """[E3, optional] V3 next to V0/V1/V2 on a test run (after ov verify, ov score, v3-score)."""
+    from optionverify.analysis import v3_report
+
+    tables = v3_report.build(run_dir, v3_report.read_threshold(threshold_file))
+    paths = v3_report.write_tables(tables, tables_dir)
+    paths += v3_report.figure(tables["curve"], figures_dir)
+    for p in paths:
+        typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
+    typer.echo(tables["operating"].round(3).to_string(index=False))
+
+
+@app.command("bm25-report")
+def bm25_report(
+    run_dir: RunOpt,
+    oracle: Annotated[
+        Path | None,
+        typer.Option(help="Scored E1 run with the `correct` condition, for bm25 - correct."),
+    ] = None,
+    data_dir: Annotated[Path, typer.Option(help="Data folder.")] = Path("data"),
+    out_dir: Annotated[Path, typer.Option()] = Path("results/tables"),
+) -> None:
+    """[Phase 12] E1 BM25 add-on: recall@5, retrieval misses vs. generation errors (CIs)."""
+    import pandas as pd
+
+    from optionverify.analysis import bm25_report as report
+
+    oracle_df = pd.read_parquet(oracle / "scored.parquet") if oracle else None
+    tables = report.build_tables(report.load_bm25(run_dir, data_dir), oracle_df)
+    for p in report.write_tables(tables, out_dir):
+        typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
+    s = tables["errors"]
+    s = s.assign(value=s.apply(lambda r: f"{r.point:.2f} [{r.lo:.2f}, {r.hi:.2f}]", axis=1))
+    typer.echo(s.pivot_table(index=["model", "think"], columns="metric", values="value",
+                             aggfunc="first").T.to_string())  # fmt: skip
+    if "vs_oracle" in tables:
+        typer.echo("\nbm25 minus correct memo (paired):")
+        typer.echo(tables["vs_oracle"].round(3).to_string(index=False))
 
 
 @app.command("e2-report")
@@ -551,14 +724,47 @@ def analyze(
     figures_dir: Annotated[Path, typer.Option()] = Path("results/figures"),
     failures_dir: Annotated[Path, typer.Option()] = Path("results/failures"),
     questions: Annotated[Path, typer.Option()] = Path("data/questions/questions.jsonl"),
+    data_dir: Annotated[Path, typer.Option(help="Data folder (events.csv).")] = Path("data"),
 ) -> None:
-    """[Phase 12] E1 tables, main figure, and failure cases with event-clustered CIs."""
+    """[Phase 12/15] E1 or E4 tables, main figure, and failure cases with event-clustered CIs.
+    (E2 and E3 have their own commands: e2-report, e3-report.)"""
+    if exp == "faitheval":
+        import pandas as pd
+
+        from optionverify.faitheval import report as fe_report
+
+        df = pd.concat([pd.read_parquet(d / "scored.parquet") for d in run_dirs])
+        tables = fe_report.build_tables(df)
+        for p in fe_report.write_tables(tables, tables_dir):
+            typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
+        typer.echo(tables["summary"].round(3).to_string(index=False))
+        return
+    if exp == "e4":
+        from optionverify.analysis import e4_report
+
+        df = e4_report.load_scored(run_dirs)
+        tables = e4_report.build_tables(df)
+        paths = e4_report.write_tables(tables, tables_dir)
+        paths += e4_report.main_figure(tables["summary"], figures_dir)
+        paths.append(e4_report.failure_cases(df, run_dirs, questions, failures_dir / "e4.md"))
+        for p in paths:
+            typer.secho(f"wrote {p}", fg=typer.colors.GREEN)
+        p = tables["paired"]
+        p = p[p["metric"] == "selective_risk"].assign(
+            risk_diff=lambda d: d.apply(lambda r: f"{r['diff']:+.2f} [{r.lo:+.2f}, {r.hi:+.2f}]",
+                                        axis=1)
+        )  # fmt: skip
+        typer.echo(p[["model", "think", "a", "b", "risk_diff", "matched_coverage", "verdict"]]
+                   .to_string(index=False))  # fmt: skip
+        return
     if exp != "e1":
         _todo(f"analysis for {exp}")
+    from optionverify.analysis import breakdowns
     from optionverify.analysis import e1_report as report
 
     df = report.load_scored(run_dirs)
     tables = report.build_tables(df)
+    tables["by_event_type"] = breakdowns.e1_by_event_type(df, data_dir)
     paths = report.write_tables(tables, tables_dir)
     paths += report.main_figure(tables["summary"], figures_dir)
     paths.append(report.failure_cases(df, run_dirs, questions, failures_dir / "e1.md"))

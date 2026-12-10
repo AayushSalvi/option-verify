@@ -71,27 +71,143 @@ The run is resumable: if it dies, rerun the same command.
 
 ```bash
 uv run ov verify --run runs/e1/<run_id>             # V0/V1/V2 verdicts -> verdicts.parquet
-uv run ov e3-report --run runs/e1/<run_id>          # results/tables/e3_*.csv
+uv run ov e3-report --run runs/e1/<run_id>          # results/tables/e3_*.csv + e3_risk_coverage figure + failures/e3.md
 ```
+
+## 5a. V3 MiniCheck (optional E3 checker; GPU helps, CPU works)
+
+```bash
+uv sync --extra v3                                         # torch + transformers
+uv run ov v3-score --run runs/e1/<E1 dev run_id>           # self-check, then v3_scores.parquet
+uv run ov v3-calibrate --run runs/e1/<E1 dev run_id>       # results/v3_threshold.json (dev only)
+uv run ov v3-score --run runs/e1/<E1 test run_id>
+uv run ov v3-report --run runs/e1/<E1 test run_id>         # results/tables/e3_v3_*.csv + figure
+```
+
+Re-checks the saved E1 answers (correct, correct+4); nothing is regenerated. Claim = question +
+answer, document = the cited memo, `lytang/MiniCheck-RoBERTa-Large`. The threshold maximizes
+errors removed minus false rejections on dev (rule fixed in `analysis/v3_report.py`), and
+`v3-report` refuses a threshold that was not calibrated on a dev run. `ov verify` and `ov score`
+must already have run on the test run (they have, for E3).
+
+## 5b. E2: memo vs. memory (GPU server)
+
+```bash
+uv run ov run --config configs/e2.yaml --split dev        # dev trial, 8B
+uv run ov run --config configs/e2.yaml --split test       # 8B (needs the freeze, like E1)
+uv run ov run --config configs/e2_32b.yaml --split test   # 32B
+uv run ov run --config configs/e2_both.yaml --split test  # combined run, all from cache
+uv run ov e2-report --run runs/e2/<run_id>                # labels, tables, figure, cases, V1/V2 cross-check
+```
+
+## 5b'. E1 BM25 end-to-end add-on (GPU server, 8B)
+
+```bash
+uv run ov run --config configs/e1_bm25.yaml --split dev     # 228 requests (38 q x 2 thinking x 3 seeds)
+uv run ov run --config configs/e1_bm25.yaml --split test    # 822 requests
+uv run ov score --run runs/e1/<bm25_run_id>
+uv run ov bm25-report --run runs/e1/<bm25_run_id> --oracle runs/e1/<E1 test run_id>
+```
+
+Top-5 BM25 over every memo (authentic + distractors), query = question text. Writes
+`results/tables/e1_bm25_{summary,errors,vs_oracle}.csv`: recall@5, errors split into retrieval
+misses (memo not retrieved) and generation errors (memo retrieved, answer wrong), and bm25 minus
+the hand-given correct memo. Recall@5 is 100% on dev and 95.6% on test (retrieval only, no model).
+
+## 5c. E4: prompt wording (GPU server, 8B)
+
+```bash
+uv run ov run --config configs/e4.yaml --split dev --limit 5   # tiny first: 90 requests
+uv run ov run --config configs/e4.yaml --split dev             # dev trial: 38 questions x 3 prompts x 2 thinking x 3 seeds
+uv run ov score --run runs/e4/<run_id>
+uv run ov analyze --exp e4 --run runs/e4/<run_id>              # results/tables/e4_*.csv, figures/e4_main.*, failures/e4.md
+uv run ov run --config configs/e4.yaml --split test            # needs the freeze, like E1
+```
+
+Every prompt gets the same correct memo (the E1 `correct` documents); only the system prompt
+differs. A prompt pair counts as compared at matched coverage only when the whole 95% CI of the
+coverage difference lies within +/-5 points (`MATCH_MARGIN` in `analysis/e4_report.py`); the
+`verdict` column of `e4_paired.csv` says so. Lower risk at lower coverage is not a win.
+
+## 5d. FaithEval subset (optional; GPU server, 8B)
+
+```bash
+uv run ov faitheval-fetch                                   # data/faitheval/ (needs internet; ~20 s)
+uv run ov run --config configs/faitheval.yaml --split test  # 600 requests (300 items x 2 thinking)
+uv run ov score --run runs/faitheval/<run_id>
+uv run ov analyze --exp faitheval --run runs/faitheval/<run_id>   # results/tables/faitheval_*.csv
+```
+
+150 counterfactual (multiple choice; the context argues for an answer that contradicts common
+knowledge) + 150 unanswerable items, sampled with seed 0, through the E1 prompts. The answer key
+goes to `data/faitheval/answers.jsonl`, which only `faitheval/score.py` reads. Not committed:
+the datasets declare no license. `meta.json` pins the dataset revisions.
+
+## 5e. Demo and reproduction
+
+```bash
+uv run ov ask "How many shares does each adjusted ROL contract deliver after the 2015 split?"
+bash scripts/reproduce_results.sh    # rebuild every committed table/figure from runs/, then git diff results/
+```
+
+`ov ask` = BM25 top-5 -> answer (E1 prompt) -> V2 check -> answer with citation, or UNKNOWN if V2
+withholds it. `reproduce_results.sh` takes run ids from env vars (`E1_RUN`, `E2_RUN`, `E4_RUN`,
+`BM25_RUN`, `FAITHEVAL_RUN`, `V3=1`) and skips any run that is not there.
+
+## 5f. MCP server (optional demo; no GPU)
+
+```bash
+uv sync --extra mcp       # add --extra agent / --extra v3 too if you use those (uv sync keeps only listed extras)
+claude mcp add optionverify -- uv run --directory /path/to/option-verify ov mcp-serve
+```
+
+Exposes to any MCP client (Claude Code, Claude Desktop), all read-only and reusing the
+experiment code; not part of any experiment:
+- `list_memos`, `search_memos`, `read_memo`: the memo corpus
+- `memo_terms(memo_id)`: every contract term V2's extractor reads from a memo (UNKNOWN when not
+  stated or stated two ways); the starting point for summaries
+- `adjust_position(memo_id, contracts, strike)`: new contracts, strike and shares with the ratio,
+  strike rule and deliverable read from the memo by V2's extractor, never supplied by the model;
+  UNKNOWN with a note when the memo does not state a term cleanly
+- `check_answer(term, answer, source_id, quote?)`: V2 on one named term; V1 only with a quote
+- `adjusted_strike(strike, divisor | reduction)`, `adjusted_contracts`, `position_shares`: the bare
+  calculator
+
+v1.1 came from a live session: the model fed the calculator a contract ratio of 1 for NVDA's
+10-for-1 split (memo: 10), and `check_answer` misfired because it guessed the term from the
+question. `adjust_position` and the named `term` remove both failure modes. v1.2 adds
+`memo_terms`: in the second session the model summarized the AMZN memo by reading it and said
+the contract count does not change (memo: contract multiplier 20).
 
 ## 6. Agent extension (optional)
 
+Needs `uv sync --extra agent` and the server started by `scripts/serve_8b.sh` (tool-call flags).
+The agent runs once with no checker (`--verifier v0`); V1 and V2 are then applied to the same
+answers (`agent-verify`), as E3 does for single-pass answers. The baseline is the BM25 single-pass
+run (5b'): same retriever, same model, no tools.
+
 ```bash
-uv run ov run-agent --split dev --model qwen3-8b --seeds 0 --limit 20   # tiny first
-uv run ov run-agent --split dev --model qwen3-8b --seeds 0
+uv run python scripts/check_tool_calling.py --model qwen3-8b --trials 10   # go/no-go
+uv run ov run-agent --split dev --seeds 0 --verifier v0 --limit 20         # tiny first
+uv run ov run-agent --split dev --seeds 0 --verifier v0                    # dev check: read a few traces
+uv run ov run-agent --split test --seeds 0,1,2 --verifier v0               # ~137 x 3 questions, a few calls each
+uv run ov agent-verify --run runs/agent/<run_id>                            # V0/V1/V2 verdicts, no requests
+# then the same four steps with --think added (dev first; test only if dev looks sane), and
+# --baseline-think instead of --no-baseline-think in agent-report
 uv run ov score --run runs/agent/<run_id>
-uv run ov agent-report --agent runs/agent/<run_id> --baseline runs/e1/<e1_run_id> \
-    --baseline-condition correct+4
+uv run ov agent-report --agent runs/agent/<run_id> --baseline runs/e1/<bm25_test_run_id> \
+    --baseline-condition bm25 --baseline-model qwen3-8b --no-baseline-think
 ```
+
+Writes `results/tables/agent_*.csv` (tool use, status mix, operating points for agent+v0/v1/v2
+and single pass, paired differences with the E4 matched-coverage rule, what each checker
+withheld) and `results/failures/agent.md`. The trace of every node is in
+`runs/agent/<run_id>/trace.jsonl`.
 
 ## 7. What is NOT runnable yet
 
 | Piece | State |
 |---|---|
-| E2 run + closed-book probe | Counterfactual memos exist (`data/counterfactual/`, `ov make-counterfactuals`), but `ov run` only runs E1. The E2 grid, probe and adoption labels still need building. |
-| E4 prompts | `ov run` only runs E1. |
-| `ov analyze` (figures) | Stub. Metrics and CIs exist as tables (`e3-report`, `agent-report`); the plotting code does not. |
-| V3 MiniCheck | Optional, not started. |
 
 ## Troubleshooting
 

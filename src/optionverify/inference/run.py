@@ -11,6 +11,16 @@ it got (CLAUDE.md rule 2).
 Each cell goes through the disk cache (runs/cache/responses.jsonl), so re-running a config
 sends zero new requests. Writes runs/{exp}/{run_id}/raw.jsonl (one row per grid cell, failures
 included with an `error`) plus config.yaml and meta.json.
+The E1 `bm25` evidence level (end-to-end add-on) retrieves the top-5 memos per question with BM25
+over every memo, authentic and distractor, using only the question text; those rows carry
+`context_source_ids` like E4's, because the frozen data/contexts/e1.jsonl has no bm25 entries.
+E4 grid (prompt wording) = questions x prompts x models x thinking x seeds, each with the same
+documents as the E1 evidence level in the config (the frozen data/contexts/e1.jsonl). Only the
+system prompt differs between prompts. The row's `condition` is the prompt name, and the rows
+carry `context_source_ids` so `ov score` can rebuild the documents without an e4 contexts file.
+FaithEval grid (optional extra) = data/faitheval/items.jsonl x models x thinking x seeds, each item
+with its own context as the one document and the E1 prompts. The split is not used (FaithEval
+items are not ours); `event_id` is the item id, so each item is its own bootstrap cluster.
 """
 
 from __future__ import annotations
@@ -26,12 +36,16 @@ import jinja2
 from optionverify.config import (
     E1Config,
     E2Config,
+    E4Config,
+    FaithEvalConfig,
     ModelsConfig,
     check_model_keys,
     config_hash,
     load_experiment_config,
     load_models_config,
 )
+from optionverify.contexts.bm25 import TOP_K, MemoIndex
+from optionverify.contexts.build import load_corpus
 from optionverify.inference.client import (
     DiskCache,
     InferenceError,
@@ -46,13 +60,23 @@ _JINJA = jinja2.Environment(undefined=jinja2.StrictUndefined, keep_trailing_newl
 
 
 @dataclass(frozen=True)
+class ExternalQuestion:
+    """A question that is not one of ours (FaithEval): just the fields a grid row needs."""
+
+    question_id: str
+    event_id: str
+    text: str
+
+
+@dataclass(frozen=True)
 class GridItem:
-    question: Question
-    condition: str  # an EvidenceLevel value (E1) or authentic / small / large / probe (E2)
+    question: Question | ExternalQuestion
+    condition: str  # EvidenceLevel value (E1), authentic/small/large/probe (E2), prompt (E4)
     model_key: str
     think: bool
     seed: int
     request: Request
+    context_source_ids: tuple[str, ...] | None = None  # E4: lets the scorer rebuild the documents
 
 
 # --------------------------------------------------------------------------- inputs
@@ -92,6 +116,20 @@ def render_messages(
     return _render(system_file, cfg.prompt_user, items, question, root)
 
 
+def bm25_contexts(
+    questions: list[Question], data_dir: Path, k: int = TOP_K
+) -> dict[tuple[str, str], list[ContextItem]]:
+    """(question_id, 'bm25') -> the top-k memos for the question text, best first."""
+    texts = load_corpus(data_dir).texts
+    index = MemoIndex(texts)
+    return {
+        (q.question_id, EvidenceLevel.BM25.value): [
+            ContextItem(source_id=i, text=texts[i]) for i in index.retrieve(q.text, k)
+        ]
+        for q in questions
+    }
+
+
 # --------------------------------------------------------------------------- grid
 
 
@@ -115,6 +153,7 @@ def build_grid(
         for condition in cfg.evidence:
             items = contexts[(q.question_id, condition.value)]
             messages = render_messages(cfg, condition, items, q.text, root)
+            ids = tuple(i.source_id for i in items) if condition == EvidenceLevel.BM25 else None
             for model_key in cfg.models:
                 for think in cfg.thinking:
                     for seed in cfg.seeds:
@@ -125,7 +164,7 @@ def build_grid(
                             seed=seed,
                             decoding=models.decoding_for(think),
                         )
-                        grid.append(GridItem(q, condition.value, model_key, think, seed, req))
+                        grid.append(GridItem(q, condition.value, model_key, think, seed, req, ids))
     return grid
 
 
@@ -199,7 +238,76 @@ def build_e2_grid(
     return grid
 
 
-def run_id_for(cfg: E1Config, models: ModelsConfig, split: str, limit: int | None) -> str:
+def build_e4_grid(
+    cfg: E4Config,
+    models: ModelsConfig,
+    questions: list[Question],
+    contexts: dict[tuple[str, str], list[ContextItem]],
+    splits: dict[str, str],
+    split: str,
+    root: Path,
+    limit: int | None = None,
+) -> list[GridItem]:
+    """Per question: the same documents under every prompt; only the system prompt changes."""
+    if len(cfg.evidence) != 1 or cfg.evidence[0] == EvidenceLevel.NONE:
+        raise ValueError(f"E4 needs exactly one with-memo evidence level, got {cfg.evidence}")
+    evidence = cfg.evidence[0].value
+    chosen = sorted(
+        (q for q in questions if splits[q.event_id] == split), key=lambda q: q.question_id
+    )
+    if limit is not None:
+        chosen = chosen[:limit]
+    grid: list[GridItem] = []
+    for q in chosen:
+        items = contexts[(q.question_id, evidence)]
+        ids = tuple(i.source_id for i in items)
+        for prompt, system_file in cfg.prompts.items():
+            msgs = _render(system_file, cfg.prompt_user, items, q.text, root)
+            for model_key in cfg.models:
+                for think in cfg.thinking:
+                    for seed in cfg.seeds:
+                        req = Request(
+                            model=models.models[model_key].name, messages=msgs, think=think,
+                            seed=seed, decoding=models.decoding_for(think),
+                        )  # fmt: skip
+                        grid.append(GridItem(q, prompt, model_key, think, seed, req, ids))
+    return grid
+
+
+FAITHEVAL_SOURCE_ID = "1"  # each item has exactly one document
+
+
+def build_faitheval_grid(
+    cfg: FaithEvalConfig,
+    models: ModelsConfig,
+    data_dir: Path,
+    root: Path,
+    limit: int | None = None,
+) -> list[GridItem]:
+    items = _read_jsonl(data_dir / "faitheval" / "items.jsonl")
+    items = sorted(items, key=lambda r: r["item_id"])[:limit]
+    grid: list[GridItem] = []
+    for it in items:
+        q = ExternalQuestion(it["item_id"], it["item_id"], it["question"])
+        docs = [ContextItem(source_id=FAITHEVAL_SOURCE_ID, text=it["context"])]
+        msgs = _render(cfg.prompt_system, cfg.prompt_user, docs, q.text, root)
+        for model_key in cfg.models:
+            for think in cfg.thinking:
+                for seed in cfg.seeds:
+                    req = Request(
+                        model=models.models[model_key].name, messages=msgs, think=think,
+                        seed=seed, decoding=models.decoding_for(think),
+                    )  # fmt: skip
+                    grid.append(GridItem(q, it["set"], model_key, think, seed, req))
+    return grid
+
+
+def run_id_for(
+    cfg: E1Config | E2Config | E4Config | FaithEvalConfig,
+    models: ModelsConfig,
+    split: str,
+    limit: int | None,
+) -> str:
     """Deterministic: the same (config, split, decoding, limit) always lands in the same folder.
     Endpoint URLs are excluded, so moving the server doesn't change the id."""
     basis = {
@@ -229,6 +337,8 @@ async def _run_one(
         "seed": item.seed,
         "request_key": request_key(item.request),
     }
+    if item.context_source_ids is not None:
+        row["context_source_ids"] = list(item.context_source_ids)
     async with sem:
         try:
             response, cached = await client.complete(item.request)
@@ -273,18 +383,23 @@ def run_experiment(
 ) -> dict[str, Any]:
     """Run (or resume) one experiment. Returns counts: total, cached, new, errors."""
     cfg = load_experiment_config(config_path)
-    if not isinstance(cfg, E1Config | E2Config):
-        raise NotImplementedError(f"ov run supports e1 and e2 so far, got {cfg.experiment}")
+    if not isinstance(cfg, E1Config | E2Config | E4Config | FaithEvalConfig):
+        raise NotImplementedError(f"ov run supports e1, e2, e4, faitheval; got {cfg.experiment}")
     models = load_models_config(models_path)
     check_model_keys(cfg, models)
 
     splits = json.loads((data_dir / "splits.json").read_text(encoding="utf-8"))
-    if isinstance(cfg, E2Config):
+    if isinstance(cfg, FaithEvalConfig):
+        grid = build_faitheval_grid(cfg, models, data_dir, root, limit)
+    elif isinstance(cfg, E2Config):
         grid = build_e2_grid(cfg, models, data_dir, splits, split, root, limit)
     else:
-        contexts = read_contexts(data_dir / "contexts" / f"{cfg.experiment}.jsonl")
+        contexts = read_contexts(data_dir / "contexts" / "e1.jsonl")  # E4 reuses E1's documents
         questions = read_questions(data_dir / "questions" / "questions.jsonl")
-        grid = build_grid(cfg, models, questions, contexts, splits, split, root, limit)
+        if isinstance(cfg, E1Config) and EvidenceLevel.BM25 in cfg.evidence:
+            contexts.update(bm25_contexts(questions, data_dir))
+        build = build_e4_grid if isinstance(cfg, E4Config) else build_grid
+        grid = build(cfg, models, questions, contexts, splits, split, root, limit)
 
     run_id = run_id_for(cfg, models, split, limit)
     chash = config_hash({"config": cfg.model_dump(mode="json"), "split": split, "limit": limit})

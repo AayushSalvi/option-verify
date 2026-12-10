@@ -83,3 +83,36 @@ No frozen file has changed. Added after the tag, outside the frozen paths:
   `configs/e2.yaml` with the model changed; same prompts, parser and labels), after its own dev
   trial; `configs/e2_both.yaml` rebuilds the combined run from the cache. E2 report handles
   several models; E3 report adds a per-model table. No frozen file changed.
+- 2026-11-28: E4 wiring and analysis, before any E4 output existed. `inference/run.py` builds the
+  E4 grid from the frozen `configs/e4.yaml` and prompt files, with the E1 `correct` documents
+  (frozen `data/contexts/e1.jsonl`); rows carry `context_source_ids` so the frozen scorer
+  rebuilds the documents. `analysis/e4_report.py` (`ov analyze --exp e4`) fixes the
+  matched-coverage rule up front: the coverage-difference CI must lie within +/-5 points.
+  No frozen file changed.
+- 2026-11-28: E1 BM25 end-to-end add-on. New evidence level `bm25` in `schemas.py` and
+  `configs/e1_bm25.yaml` (the frozen `configs/e1.yaml` with 8B only and `evidence: [bm25]`;
+  same prompts and decoding). `inference/run.py` retrieves the top 5 over all memos from the
+  question text; rows carry `context_source_ids` for the frozen scorer. `analysis/bm25_report.py`
+  (`ov bm25-report`). E1 grid, contexts and run ids are unchanged. No frozen file changed.
+- 2026-11-28: V3 MiniCheck (optional E3 checker), before any MiniCheck score existed. Lives in
+  `src/optionverify/v3/` because `verify/` (with its `minicheck.py` stub) is frozen; added to the
+  gold-leak test. `configs/e3.yaml` is unchanged: V3 is applied by `ov v3-report` on top of the
+  V0-V2 verdicts. Threshold rule fixed up front: maximize errors removed minus false rejections
+  on dev, ties to 0.5. New optional extra `v3` (torch, transformers). No frozen file changed.
+- 2026-11-28: FaithEval subset (optional extra): `configs/faitheval.yaml` (E1 prompts and
+  decoding, 8B), `FaithEvalConfig`, grid in `inference/run.py` (reads only the items file),
+  `faitheval/` (fetch, score, tables), `ov faitheval-fetch`, and `ov score` / `ov analyze`
+  dispatch. The frozen parser is reused with no field. No frozen file changed.
+- 2026-11-28: Per-event-type breakdowns (`analysis/breakdowns.py`): `ov analyze --exp e1` also
+  writes `e1_by_event_type.csv`, `ov e3-report` writes `e3_by_event_type.csv` and
+  `results/failures/e3.md`. Existing tables are computed exactly as before. No frozen file changed.
+- 2026-11-28: Agent extension, before any agent run: the graph's checker is now a choice
+  (`--verifier v0|v1|v2`, default v1 as before, same run ids); `agent/verify.py` +
+  `ov agent-verify` apply V0/V1/V2 afterwards to a v0 run; `agent-report` compares agent+v0/v1/v2
+  with single pass under the E4 matched-coverage rule and writes `results/failures/agent.md`.
+  The frozen `prompts/agent_system.txt` is unchanged. No frozen file changed.
+- 2026-11-28: MCP server (`mcpserver/`, `ov mcp-serve`, optional extra `mcp`): read-only tools
+  over the corpus, calculator and checkers; in the gold-leak test. Not part of any experiment.
+  No frozen file changed.
+- 2026-11-28: `ov ask` demo (`ask.py`) and `scripts/reproduce_results.sh` (Phase 16). Neither
+  changes how any result is produced. No frozen file changed.
