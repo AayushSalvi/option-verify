@@ -25,11 +25,22 @@ COMMANDS = [
 ]
 
 
+# Subpackages that need an optional extra, and the module that extra installs.
+OPTIONAL_EXTRAS = {
+    "optionverify.agent": "langgraph",  # uv sync --extra agent
+    "optionverify.mcpserver": "mcp",  # uv sync --extra mcp
+}
+
+
 def test_every_module_imports():
-    has_langgraph = importlib.util.find_spec("langgraph") is not None
     for mod in pkgutil.walk_packages(optionverify.__path__, prefix="optionverify."):
-        if mod.name.startswith("optionverify.agent") and not has_langgraph:
-            continue  # optional extra: uv sync --extra agent
+        needs = [
+            dep
+            for pkg, dep in OPTIONAL_EXTRAS.items()
+            if mod.name == pkg or mod.name.startswith(pkg + ".")
+        ]
+        if any(importlib.util.find_spec(dep) is None for dep in needs):
+            continue
         importlib.import_module(mod.name)
 
 
